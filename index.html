@@ -1,4 +1,5 @@
-{`<!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="es">
 
 <head>
@@ -14,6 +15,7 @@ content="Manual de prácticas de Biotecnología de Especies Animales. Producció
 /* =====================================
    COLORES INSTITUCIONALES
 ===================================== */
+
 :root {
     --naranja: #FF5900;
     --naranja-oscuro: #B93E00;
@@ -26,6 +28,7 @@ content="Manual de prácticas de Biotecnología de Especies Animales. Producció
 /* =====================================
    ESTILOS GENERALES
 ===================================== */
+
 * {
     box-sizing: border-box;
 }
@@ -52,28 +55,9 @@ a:focus-visible {
 }
 
 /* =====================================
-   ACCESIBILIDAD
-===================================== */
-.saltar-contenido {
-    position: absolute;
-    top: -100px;
-    left: 15px;
-    z-index: 1000;
-    background: var(--cafe);
-    color: white;
-    padding: 12px 18px;
-    border-radius: 8px;
-    font-weight: bold;
-}
-
-.saltar-contenido:focus {
-    top: 10px;
-    color: white;
-}
-
-/* =====================================
    ENCABEZADO
 ===================================== */
+
 header {
     background: white;
     text-align: center;
@@ -130,6 +114,7 @@ header h1 {
 /* =====================================
    NAVEGACIÓN
 ===================================== */
+
 nav {
     display: flex;
     justify-content: center;
@@ -154,6 +139,7 @@ nav a:hover {
 /* =====================================
    CONTENIDO PRINCIPAL
 ===================================== */
+
 main {
     max-width: 1050px;
     margin: 35px auto;
@@ -163,6 +149,7 @@ main {
 /* =====================================
    BIENVENIDA
 ===================================== */
+
 .intro {
     background: white;
     padding: 30px;
@@ -183,6 +170,7 @@ h2 {
 /* =====================================
    OBJETIVOS GENERALES
 ===================================== */
+
 .objetivos {
     background: white;
     padding: 30px;
@@ -219,6 +207,7 @@ h2 {
 /* =====================================
    MÓDULOS
 ===================================== */
+
 .modulo {
     margin-top: 40px;
 }
@@ -231,6 +220,7 @@ h2 {
 /* =====================================
    OBJETIVOS POR MÓDULO
 ===================================== */
+
 .objetivos-modulo {
     background: #FFF8F3;
     border-left: 4px solid var(--naranja);
@@ -255,6 +245,7 @@ h2 {
 /* =====================================
    TABLA DE EVIDENCIAS
 ===================================== */
+
 .tabla-scroll {
     overflow-x: auto;
 }
@@ -287,6 +278,7 @@ h2 {
 /* =====================================
    TARJETAS DE PRÁCTICAS
 ===================================== */
+
 .tarjetas {
     display: grid;
     grid-template-columns: repeat(
@@ -327,19 +319,14 @@ h2 {
 .practica h3 {
     color: var(--cafe);
     font-size: 18px;
-    margin: 15px 0 12px;
-}
-
-.descripcion-practica {
-    font-size: 14px;
-    color: #62564D;
-    margin: 0 0 25px;
+    margin: 15px 0 25px;
     flex-grow: 1;
 }
 
 /* =====================================
    BOTONES
 ===================================== */
+
 .boton {
     display: inline-block;
     background: var(--naranja-oscuro);
@@ -357,6 +344,7 @@ h2 {
 /* =====================================
    PIE DE PÁGINA
 ===================================== */
+
 footer {
     background: white;
     text-align: center;
@@ -370,7 +358,9 @@ footer {
 /* =====================================
    DISEÑO RESPONSIVO
 ===================================== */
+
 @media (max-width: 600px) {
+
     header {
         padding: 25px 15px;
     }
@@ -407,6 +397,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     html {
         scroll-behavior: auto;
     }
@@ -415,18 +406,16 @@ footer {
         transition: none;
     }
 }
+
 </style>
 </head>
 
 <body>
 
-#contenido
-    Saltar al contenido principal
-</a>
-
 <!-- =====================================
      PORTADA
 ===================================== -->
+
 <header>
 
 <img
@@ -456,19 +445,33 @@ footer {
 </p>
 
 <nav aria-label="Navegación principal">
-    #objetivosObjetivos</a>
-    #evidenciasEvaluación</a>
-    #recombinantesProteínas recombinantes</a>
-    #purificacionPurificación de proteínas</a>
+
+    #objetivos
+        Objetivos
+    </a>
+
+    #evidencias
+        Evaluación
+    </a>
+
+    #recombinantes
+        Proteínas recombinantes
+    </a>
+
+    #purificacion
+        Purificación de proteínas
+    </a>
+
 </nav>
 
 </header>
 
-<main id="contenido" tabindex="-1">
+<main>
 
 <!-- =====================================
      BIENVENIDA
 ===================================== -->
+
 <section class="intro">
 
 <h2>
@@ -484,25 +487,26 @@ genética y bioquímica de proteínas.
 </p>
 
 <p>
-A través de dos módulos experimentales, los
-estudiantes conocerán metodologías relacionadas
-con la producción de proteínas recombinantes
-y la purificación de proteínas de origen biológico.
+A través de dos módulos experimentales,
+los estudiantes conocerán metodologías
+relacionadas con la producción de proteínas
+recombinantes y la purificación de proteínas
+de origen biológico.
 </p>
 
 <p>
-Estas actividades permitirán comprender la
-importancia de las herramientas biotecnológicas
-en la investigación biomédica, la producción
-animal, el desarrollo de productos biológicos
-y el aprovechamiento de recursos de origen animal.
+Estas actividades permiten relacionar
+los procedimientos de laboratorio con
+sus aplicaciones en la investigación biomédica,
+la producción animal, el desarrollo de productos
+biológicos y el aprovechamiento de recursos
+de origen animal.
 </p>
 
 <p>
-Asimismo, se promoverá el análisis crítico
-de los resultados experimentales, la
-documentación de procedimientos, la
-bioseguridad y la reflexión sobre las
+También se promoverá el análisis crítico
+de los resultados, la documentación experimental,
+la bioseguridad y la reflexión sobre las
 implicaciones éticas de la biotecnología animal.
 </p>
 
@@ -511,6 +515,7 @@ implicaciones éticas de la biotecnología animal.
 <!-- =====================================
      OBJETIVOS GENERALES
 ===================================== -->
+
 <section class="objetivos" id="objetivos">
 
 <h2>
@@ -594,11 +599,10 @@ e implicaciones éticas.
 </ol>
 
 <p class="nota">
-Objetivos operativos propuestos para el manual
-de laboratorio, alineados con el resultado
-de aprendizaje y los contenidos del Plan
-Magisterial BIOT4408 de Biotecnología de
-Especies Animales.
+Objetivos operativos propuestos a partir
+del resultado de aprendizaje y los contenidos
+del Plan Magisterial BIOT4408 de
+Biotecnología de Especies Animales.
 </p>
 
 </section>
@@ -606,6 +610,7 @@ Especies Animales.
 <!-- =====================================
      EVIDENCIAS DE APRENDIZAJE
 ===================================== -->
+
 <section class="objetivos" id="evidencias">
 
 <h2>
@@ -615,14 +620,11 @@ Especies Animales.
 <p>
 Cada práctica contempla productos verificables
 que permiten evaluar el cumplimiento de los
-objetivos de aprendizaje, así como la
-interpretación y discusión de los
-resultados experimentales.
+objetivos de aprendizaje y la interpretación
+de los resultados experimentales.
 </p>
 
-<div class="tabla-scroll" role="region"
-     aria-label="Tabla de evidencias de aprendizaje"
-     tabindex="0">
+<div class="tabla-scroll">
 
 <table class="evidencias">
 
@@ -639,13 +641,12 @@ resultados experimentales.
 <tr>
 <td>01. Transformación bacteriana</td>
 <td>
-Bitácora del procedimiento, registro de
-controles y observaciones del crecimiento
-bacteriano.
+Bitácora del procedimiento, registro de controles
+y observaciones del crecimiento bacteriano.
 </td>
 <td>
-Identificación de controles, interpretación
-de resultados y documentación experimental.
+Identificación de controles e interpretación
+de resultados experimentales.
 </td>
 </tr>
 
@@ -657,17 +658,16 @@ y parámetros de pureza, cuando se disponga
 de mediciones.
 </td>
 <td>
-Trazabilidad de muestras, cálculos
-y evaluación de calidad del ADN.
+Trazabilidad, cálculos y evaluación
+de calidad del ADN.
 </td>
 </tr>
 
 <tr>
 <td>03. Restricción de ADN plasmídico</td>
 <td>
-Registro de digestión y análisis de
-fragmentos mediante electroforesis,
-cuando corresponda.
+Registro de digestión y análisis de fragmentos
+mediante electroforesis, cuando corresponda.
 </td>
 <td>
 Interpretación de patrones de restricción
@@ -678,9 +678,9 @@ y comparación con resultados esperados.
 <tr>
 <td>04. Transfección en células de mamífero</td>
 <td>
-Bitácora experimental y análisis
-de controles e indicadores de transfección,
-cuando estén disponibles.
+Bitácora experimental y análisis de controles
+e indicadores de transfección, cuando
+estén disponibles.
 </td>
 <td>
 Comprensión del sistema de expresión
@@ -691,22 +691,20 @@ y evaluación de resultados.
 <tr>
 <td>05. Purificación de IgY</td>
 <td>
-Registro de fracciones, condiciones
-de precipitación y recuperación
-de proteínas.
+Registro de fracciones, condiciones de
+precipitación y recuperación de proteínas.
 </td>
 <td>
-Aplicación de los principios de
-solubilidad y precipitación salina.
+Aplicación de los principios de solubilidad
+y precipitación salina.
 </td>
 </tr>
 
 <tr>
-<td>06. Purificación de proteínas de leche</td>
+<td>06. Proteínas de leche</td>
 <td>
-Registro de precipitación, pH,
-fracciones recuperadas y rendimiento,
-cuando aplique.
+Registro de precipitación, pH, fracciones
+recuperadas y rendimiento, cuando aplique.
 </td>
 <td>
 Interpretación del punto isoeléctrico
@@ -717,14 +715,12 @@ y la solubilidad proteica.
 <tr>
 <td>07. Cromatografía FPLC</td>
 <td>
-Cromatograma, identificación de
-fracciones y análisis del perfil
-de elución.
+Cromatograma, identificación de fracciones
+y análisis del perfil de elución.
 </td>
 <td>
-Interpretación de la separación
-cromatográfica y evaluación de
-las fracciones obtenidas.
+Interpretación de la separación cromatográfica
+y evaluación de las fracciones obtenidas.
 </td>
 </tr>
 
@@ -734,9 +730,8 @@ las fracciones obtenidas.
 
 <p class="nota">
 Estas evidencias constituyen una propuesta
-didáctica para el manual y no sustituyen
-los criterios oficiales de evaluación
-establecidos en el Plan Magisterial.
+didáctica y no sustituyen los criterios
+oficiales de evaluación de la asignatura.
 </p>
 
 </section>
@@ -744,6 +739,7 @@ establecidos en el Plan Magisterial.
 <!-- =====================================
      MÓDULO I: PROTEÍNAS RECOMBINANTES
 ===================================== -->
+
 <section class="modulo" id="recombinantes">
 
 <h2>
@@ -766,22 +762,21 @@ sistemas celulares de expresión.
 <ul>
 
 <li>
-Explicar la función de los vectores
-plasmídicos y su importancia en
-los sistemas de expresión recombinante.
+Explicar la función de los vectores plasmídicos
+y su importancia en los sistemas de expresión
+recombinante.
 </li>
 
 <li>
-Describir y documentar el proceso
-de transformación bacteriana,
-identificando la función de los
+Describir y documentar la transformación
+bacteriana e identificar la función de los
 controles experimentales.
 </li>
 
 <li>
-Obtener ADN plasmídico y evaluar
-su concentración y pureza cuando
-se disponga de mediciones.
+Obtener ADN plasmídico y evaluar su
+concentración y pureza cuando se disponga
+de mediciones.
 </li>
 
 <li>
@@ -791,98 +786,86 @@ y relacionarlos con mapas plasmídicos.
 </li>
 
 <li>
-Comprender los fundamentos de la
-transfección de células de mamífero
-y su aplicación en la expresión
-de proteínas recombinantes.
+Comprender los fundamentos de la transfección
+de células de mamífero y su aplicación en
+la expresión de proteínas recombinantes.
 </li>
 
 <li>
-Relacionar estas metodologías con
-aplicaciones en biotecnología animal,
-investigación biomédica y producción
-de productos biológicos.
+Relacionar estas metodologías con aplicaciones
+en biotecnología animal, investigación biomédica
+y producción de productos biológicos.
 </li>
 
 </ul>
 </div>
 
-<!-- PRÁCTICAS DEL MÓDULO I -->
+<!-- PRÁCTICAS DE PROTEÍNAS RECOMBINANTES -->
 
 <div class="tarjetas">
 
 <article class="practica">
-<span class="numero">PRÁCTICA 01</span>
+
+<span class="numero">
+PRÁCTICA 01
+</span>
 
 <h3>
 Transformación bacteriana
 </h3>
 
-<p class="descripcion-practica">
-Introducción de ADN plasmídico en
-células bacterianas y análisis
-de la selección de transformantes.
-</p>
-
-href="proteinas_recombinantes/practica01.html"
-    Consultar práctica →
+proteinas_recombinantes/practica01.html
+Consultar práctica →
 </a>
+
 </article>
 
 <article class="practica">
-<span class="numero">PRÁCTICA 02</span>
+
+<span class="numero">
+PRÁCTICA 02
+</span>
 
 <h3>
 Purificación de ADN plasmídico
 </h3>
 
-<p class="descripcion-practica">
-Obtención de ADN plasmídico a partir
-de cultivos bacterianos y evaluación
-de su calidad para aplicaciones
-de biología molecular.
-</p>
-
 proteinas_recombinantes/practica02.html
-    Consultar práctica →
+Consultar práctica →
 </a>
+
 </article>
 
 <article class="practica">
-<span class="numero">PRÁCTICA 03</span>
+
+<span class="numero">
+PRÁCTICA 03
+</span>
 
 <h3>
 Restricción de ADN plasmídico
 </h3>
 
-<p class="descripcion-practica">
-Análisis de ADN plasmídico mediante
-enzimas de restricción e interpretación
-de los fragmentos obtenidos.
-</p>
-
 proteinas_recombinantes/practica03.html
-    Consultar práctica →
+Consultar práctica →
 </a>
+
 </article>
 
 <article class="practica">
-<span class="numero">PRÁCTICA 04</span>
+
+<span class="numero">
+PRÁCTICA 04
+</span>
 
 <h3>
 Transfección en células de mamífero
 </h3>
 
-<p class="descripcion-practica">
-Introducción de material genético
-en células de mamífero y estudio
-de sus aplicaciones en sistemas
-de expresión recombinante.
-</p>
-
 proteinas_recombinantes/practica04.html
-    Consultar práctica →
+Consultar práctica →
 </a>
+
 </article>
 
 </div>
@@ -891,6 +874,7 @@ proteinas_recombinantes/practica04.html
 <!-- =====================================
      MÓDULO II: PURIFICACIÓN DE PROTEÍNAS
 ===================================== -->
+
 <section class="modulo" id="purificacion">
 
 <h2>
@@ -933,9 +917,9 @@ y separación a partir de leche.
 </li>
 
 <li>
-Identificar los componentes y
-principios generales de funcionamiento
-de un sistema de cromatografía FPLC.
+Identificar los componentes y principios
+generales de funcionamiento de un sistema
+de cromatografía FPLC.
 </li>
 
 <li>
@@ -954,67 +938,59 @@ biotecnológicas.
 </ul>
 </div>
 
-<!-- PRÁCTICAS DEL MÓDULO II -->
+<!-- PRÁCTICAS DE PURIFICACIÓN DE PROTEÍNAS -->
 
 <div class="tarjetas">
 
 <article class="practica">
-<span class="numero">PRÁCTICA 05</span>
+
+<span class="numero">
+PRÁCTICA 05
+</span>
 
 <h3>
 Purificación de IgY de yema de huevo
 mediante salting-in y salting-out
 </h3>
 
-<p class="descripcion-practica">
-Extracción y recuperación de
-inmunoglobulinas IgY mediante
-el control de la solubilidad
-y la precipitación salina.
-</p>
-
 purificacion_proteinas/practica05.html
-    Consultar práctica →
+Consultar práctica →
 </a>
+
 </article>
 
 <article class="practica">
-<span class="numero">PRÁCTICA 06</span>
+
+<span class="numero">
+PRÁCTICA 06
+</span>
 
 <h3>
 Purificación de proteínas de leche
 mediante punto isoeléctrico
 </h3>
 
-<p class="descripcion-practica">
-Separación de proteínas lácteas
-mediante cambios de pH y
-precipitación en condiciones
-cercanas a su punto isoeléctrico.
-</p>
-
 purificacion_proteinas/practica06.html
-    Consultar práctica →
+Consultar práctica →
 </a>
+
 </article>
 
 <article class="practica">
-<span class="numero">PRÁCTICA 07</span>
+
+<span class="numero">
+PRÁCTICA 07
+</span>
 
 <h3>
 Separación de proteínas mediante
 cromatografía FPLC
 </h3>
 
-<p class="descripcion-practica">
-Estudio de la separación cromatográfica
-de proteínas, obtención de fracciones
-e interpretación de perfiles de elución.
-</p>
-
 purificacion_proteinas/practica07.html
-    Consultar práctica →
+Consultar práctica →
 </a>
+
 </article>
 
 </div>
@@ -1025,6 +1001,7 @@ purificacion_proteinas/practica07.html
 <!-- =====================================
      PIE DE PÁGINA
 ===================================== -->
+
 <footer>
 
 <p>
@@ -1052,4 +1029,4 @@ Dr. Manuel Lara Lozano
 </footer>
 
 </body>
-</html>`}
+</html>
