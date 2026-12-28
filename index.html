@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description"
+content="Manual de prácticas de Biotecnología de Especies Animales. Licenciatura en Biotecnología. Universidad Anáhuac México.">
+<title>Manual de prácticas | Biotecnología de Especies Animales</title>
+
+<style>
+/* COLORES INSTITUCIONALES */
+:root {
+    --naranja: #FF5900;
+    --naranja-oscuro: #B93E00;
+    --cafe: #6B3F23;
+    --fondo: #F8F6F3;
+    --texto: #332E2A;
+    --borde: #E8DFD7;
+}
+
+/* ESTILOS GENERALES */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+a { color: var(--naranja-oscuro); }
+
+a:focus-visible {
+    outline: 3px solid var(--cafe);
+    outline-offset: 4px;
+}
+
+/* ENCABEZADO */
+header {
+    background: white;
+    text-align: center;
+    padding: 35px 20px;
+    border-bottom: 5px solid var(--naranja);
+}
+
+.logo {
+    display: block;
+    max-width: 280px;
+    max-height: 110px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 20px;
+}
+
+.institucion {
+    color: var(--cafe);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+header h1 {
+    color: var(--cafe);
+    font-size: clamp(26px, 5vw, 40px);
+    margin: 15px auto;
+    max-width: 750px;
+    line-height: 1.2;
+}
+
+.asignatura {
+    color: var(--naranja-oscuro);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.programa {
+    color: var(--cafe);
+    font-size: 16px;
+}
+
+.docente {
+    display: inline-block;
+    background: #FFF0E5;
+    color: var(--cafe);
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* NAVEGACIÓN */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+nav a {
+    background: var(--cafe);
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background: var(--naranja-oscuro);
+}
+
+/* CONTENIDO */
+main {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.intro {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    border-left: 5px solid var(--naranja);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: var(--cafe);
+    font-size: 24px;
+}
+
+.intro h2 { margin-top: 0; }
+
+/* OBJETIVOS Y ESTRATEGIAS */
+.objetivos {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-top: 30px;
+    border: 1px solid var(--borde);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.objetivos h2 {
+    border-bottom: 3px solid var(--naranja);
+    padding-bottom: 12px;
+    margin-top: 0;
+}
+
+.objetivos ol { padding-left: 25px; }
+
+.objetivos li {
+    margin-bottom: 15px;
+    padding-left: 5px;
+}
+
+.objetivos li::marker {
+    color: var(--naranja-oscuro);
+    font-weight: bold;
+}
+
+.objetivos strong { color: var(--cafe); }
+
+/* MÓDULOS */
+.modulo { margin-top: 40px; }
+
+.modulo h2 {
+    border-bottom: 3px solid var(--naranja);
+    padding-bottom: 12px;
+}
+
+.objetivos-modulo {
+    background: #FFF8F3;
+    border-left: 4px solid var(--naranja);
+    padding: 20px 25px;
+    border-radius: 8px;
+    margin: 25px 0;
+}
+
+.objetivos-modulo h3 {
+    color: var(--cafe);
+    margin-top: 0;
+}
+
+.objetivos-modulo ul { padding-left: 22px; }
+.objetivos-modulo li { margin-bottom: 10px; }
+
+/* EVIDENCIAS */
+.tabla-scroll { overflow-x: auto; }
+
+.evidencias {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    background: white;
+}
+
+.evidencias th,
+.evidencias td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--borde);
+    text-align: left;
+    vertical-align: top;
+}
+
+.evidencias th {
+    background: #FFF0E5;
+    color: var(--cafe);
+}
+
+.nota {
+    font-size: 0.92rem;
+    color: #62564D;
+}
+
+/* TARJETAS */
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.practica {
+    background: white;
+    border: 1px solid var(--borde);
+    border-top: 5px solid var(--naranja);
+    border-radius: 12px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.practica:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+}
+
+.numero {
+    color: var(--naranja-oscuro);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.practica h3 {
+    color: var(--cafe);
+    font-size: 18px;
+    margin: 15px 0 25px;
+    flex-grow: 1;
+}
+
+/* BOTONES */
+.boton {
+    display: inline-block;
+    background: var(--naranja-oscuro);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.boton:hover { background: var(--cafe); }
+
+/* PIE DE PÁGINA */
+footer {
+    background: white;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 50px;
+    border-top: 3px solid var(--naranja);
+    color: var(--cafe);
+    font-size: 14px;
+}
+
+/* DISEÑO RESPONSIVO */
+@media (max-width: 600px) {
+    header { padding: 25px 15px; }
+    .logo { max-width: 220px; }
+    .asignatura { font-size: 17px; }
+    main { margin: 20px auto; padding: 0 15px; }
+    .intro, .objetivos { padding: 20px; }
+    .objetivos-modulo { padding: 18px; }
+    .tarjetas { grid-template-columns: 1fr; }
+    nav a { flex: 1 1 140px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .practica { transition: none; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+<header>
+<img src="logo-anahuac.png"
+     alt="Universidad Anáhuac México"
+     class="logo">
+
+<p class="institucion">UNIVERSIDAD ANÁHUAC MÉXICO</p>
+<h1>Manual de prácticas de laboratorio</h1>
+<p class="asignatura">Biotecnología de Especies Animales</p>
+<p class="programa">Licenciatura en Biotecnología</p>
+<p class="docente">Dr. Manuel Lara Lozano</p>
+
+<nav aria-label="Navegación principal">
+    #objetivosObjetivos</a>
+    #evidenciasEvaluación</a>
+    #recombinantesProteínas recombinantes</a>
+    #purificacionPurificación de proteínas</a>
+</nav>
+</header>
+
+<main>
+
+<!-- BIENVENIDA -->
+<section class="intro">
+<h2>Bienvenido al manual de prácticas</h2>
+
+<p>
+Este manual reúne las actividades experimentales de la asignatura
+Biotecnología de Especies Animales, organizadas en dos módulos:
+producción de proteínas recombinantes y purificación de proteínas.
+</p>
+
+<p>
+Las prácticas permiten relacionar los fundamentos de la ingeniería
+genética, la biología molecular y la bioquímica de proteínas con
+aplicaciones en la investigación biomédica, el desarrollo de productos
+biológicos y la biotecnología de especies animales.
+</p>
+
+<p>
+El trabajo de laboratorio promueve la documentación experimental,
+la interpretación de resultados, el aprendizaje colaborativo,
+la bioseguridad y la reflexión ética sobre las aplicaciones
+de la biotecnología animal.
+</p>
+</section>
+
+<!-- OBJETIVOS GENERALES -->
+<section class="objetivos" id="objetivos">
+<h2>🎯 Objetivos de aprendizaje</h2>
+
+<p>Al finalizar las prácticas, el estudiante será capaz de:</p>
+
+<ol>
+<li><strong>Relacionar</strong> las herramientas de ingeniería genética
+y purificación de proteínas con sus aplicaciones en biotecnología
+de especies animales.</li>
+
+<li><strong>Explicar</strong> las etapas de manipulación de ADN plasmídico
+y su introducción en sistemas celulares para la producción
+de proteínas recombinantes.</li>
+
+<li><strong>Aplicar y documentar</strong> procedimientos de transformación
+bacteriana, purificación de ADN plasmídico y análisis por restricción.</li>
+
+<li><strong>Analizar</strong> los fundamentos de la transfección
+de células de mamífero y su aplicación en sistemas de expresión.</li>
+
+<li><strong>Seleccionar y justificar</strong> técnicas de purificación
+de proteínas de acuerdo con sus propiedades fisicoquímicas.</li>
+
+<li><strong>Interpretar</strong> resultados de precipitación salina,
+precipitación isoeléctrica y separación cromatográfica.</li>
+
+<li><strong>Evaluar</strong> los resultados experimentales considerando
+controles, recuperación, pureza, limitaciones y fuentes de error.</li>
+
+<li><strong>Comunicar</strong> resultados mediante bitácoras e informes
+científicos y reflexionar sobre las implicaciones éticas
+de las aplicaciones biotecnológicas.</li>
+</ol>
+
+<p class="nota">
+Objetivos operativos propuestos a partir del Plan Magisterial
+BIOT4408 de Biotecnología de Especies Animales.
+</p>
+</section>
+
+<!-- ESTRATEGIAS DE APRENDIZAJE -->
+<section class="objetivos" id="estrategias">
+<h2>📚 Estrategias de aprendizaje</h2>
+
+<p>
+Las prácticas integran estrategias de aprendizaje activo
+y evaluación basada en evidencias:
+</p>
+
+<ol>
+<li><strong>Aprendizaje basado en problemas:</strong>
+análisis de situaciones experimentales relacionadas
+con la ingeniería genética y purificación de proteínas.</li>
+
+<li><strong>Aprendizaje colaborativo:</strong>
+distribución de responsabilidades y discusión de resultados
+en equipos de laboratorio.</li>
+
+<li><strong>Estudio de casos:</strong>
+análisis de aplicaciones de proteínas recombinantes
+y productos biológicos de origen animal.</li>
+
+<li><strong>Portafolio de evidencias:</strong>
+integración de bitácoras, resultados, cálculos,
+figuras y conclusiones.</li>
+
+<li><strong>Participación interactiva:</strong>
+preguntas orientadoras, lluvia de ideas y discusión
+de los fundamentos de cada metodología.</li>
+
+<li><strong>Debate y reflexión ética:</strong>
+evaluación de beneficios, riesgos y consideraciones
+éticas de las aplicaciones de biotecnología animal.</li>
+</ol>
+</section>
+
+<!-- EVIDENCIAS -->
+<section class="objetivos" id="evidencias">
+<h2>📊 Evidencias de aprendizaje</h2>
+
+<p>
+Cada práctica contempla productos verificables que permiten
+evaluar el cumplimiento de los objetivos de aprendizaje.
+</p>
+
+<div class="tabla-scroll">
+<table class="evidencias">
+<thead>
+<tr>
+<th scope="col">Práctica</th>
+<th scope="col">Evidencia evaluable sugerida</th>
+<th scope="col">Aspecto verificable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01. Transformación bacteriana</td>
+<td>Bitácora, controles y observaciones de crecimiento.</td>
+<td>Interpretación de resultados y controles.</td>
+</tr>
+<tr>
+<td>02. Purificación de ADN plasmídico</td>
+<td>Registro de extracción, concentración y pureza, cuando se midan.</td>
+<td>Trazabilidad y evaluación de calidad del ADN.</td>
+</tr>
+<tr>
+<td>03. Restricción de ADN plasmídico</td>
+<td>Registro de digestión y análisis de fragmentos.</td>
+<td>Interpretación de patrones de restricción.</td>
+</tr>
+<tr>
+<td>04. Transfección en células de mamífero</td>
+<td>Bitácora y análisis de controles e indicadores disponibles.</td>
+<td>Interpretación del sistema de expresión.</td>
+</tr>
+<tr>
+<td>05. Purificación de IgY</td>
+<td>Registro de fracciones y condiciones de precipitación.</td>
+<td>Fundamentos de solubilidad y precipitación salina.</td>
+</tr>
+<tr>
+<td>06. Proteínas de leche</td>
+<td>Registro de pH, precipitación y fracciones recuperadas.</td>
+<td>Relación entre punto isoeléctrico y solubilidad.</td>
+</tr>
+<tr>
+<td>07. Cromatografía FPLC</td>
+<td>Cromatograma y análisis de fracciones.</td>
+<td>Interpretación del perfil de elución.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="nota">
+Estas evidencias son propuestas didácticas y no sustituyen
+los criterios oficiales de evaluación de la asignatura.
+</p>
+</section>
+
+<!-- MÓDULO I -->
+<section class="modulo" id="recombinantes">
+<h2>🧬 Módulo I. Producción de proteínas recombinantes</h2>
+
+<p>
+Manipulación de ADN plasmídico y estudio de sistemas celulares
+utilizados en ingeniería genética y expresión recombinante.
+</p>
+
+<div class="objetivos-modulo">
+<h3>Objetivos específicos del módulo</h3>
+<ul>
+<li>Explicar la función de los vectores plasmídicos.</li>
+<li>Documentar e interpretar la transformación bacteriana.</li>
+<li>Obtener y evaluar ADN plasmídico.</li>
+<li>Interpretar patrones de digestión con enzimas de restricción.</li>
+<li>Comprender los fundamentos de transfección en células de mamífero.</li>
+<li>Relacionar estas técnicas con aplicaciones en biotecnología animal.</li>
+</ul>
+</div>
+
+<div class="tarjetas">
+
+<article class="practica">
+<span class="numero">PRÁCTICA 01</span>
+<h3>Transformación bacteriana</h3>
+transcriptomica/practica01.html
+Consultar práctica →
+</a>
+</article>
+
+<article class="practica">
+<span class="numero">PRÁCTICA 02</span>
+<h3>Purificación de ADN plasmídico</h3>
+transcriptomica/practica02.html
+Consultar práctica →
+</a>
+</article>
+
+<article class="practica">
+<span class="numero">PRÁCTICA 03</span>
+<h3>Restricción de ADN plasmídico</h3>
+transcriptomica/practica03.html
+Consultar práctica →
+</a>
+</article>
+
+<article class="practica">
+<span class="numero">PRÁCTICA 04</span>
+<h3>Transfección en células de mamífero</h3>
+transcriptomica/practica04.html
+Consultar práctica →
+</a>
+</article>
+
+</div>
+</section>
+
+<!-- MÓDULO II -->
+<section class="modulo" id="purificacion">
+<h2>⚗️ Módulo II. Purificación de proteínas</h2>
+
+<p>
+Extracción, precipitación y separación de proteínas
+mediante principios fisicoquímicos y cromatográficos.
+</p>
+
+<div class="objetivos-modulo">
+<h3>Objetivos específicos del módulo</h3>
+<ul>
+<li>Relacionar solubilidad, fuerza iónica y pH con purificación proteica.</li>
+<li>Explicar la recuperación de IgY mediante salting-in y salting-out.</li>
+<li>Interpretar la precipitación de proteínas de leche por punto isoeléctrico.</li>
+<li>Comprender los principios de la cromatografía FPLC.</li>
+<li>Analizar fracciones y perfiles de elución.</li>
+<li>Comparar las ventajas y limitaciones de los métodos empleados.</li>
+</ul>
+</div>
+
+<div class="tarjetas">
+
+<article class="practica">
+<span class="numero">PRÁCTICA 05</span>
+<h3>Purificación de IgY de yema de huevo mediante salting-in y salting-out</h3>
+metabolomica/practica05.html
+Consultar práctica →
+</a>
+</article>
+
+<article class="practica">
+<span class="numero">PRÁCTICA 06</span>
+<h3>Purificación de proteínas de leche mediante punto isoeléctrico</h3>
+metabolomica/practica06.html
+Consultar práctica →
+</a>
+</article>
+
+<article class="practica">
+<span class="numero">PRÁCTICA 07</span>
+<h3>Separación de proteínas mediante cromatografía FPLC</h3>
+metabolomica/practica07.html
+Consultar práctica →
+</a>
+</article>
+
+</div>
+</section>
+
+</main>
+
+<!-- PIE DE PÁGINA -->
+<footer>
+<p><strong>Manual de prácticas de laboratorio</strong></p>
+<p>Biotecnología de Especies Animales</p>
+<p>Licenciatura en Biotecnología</p>
+<p>Universidad Anáhuac México</p>
+<p>Dr. Manuel Lara Lozano</p>
+</footer>
+
+</body>
+</html>
