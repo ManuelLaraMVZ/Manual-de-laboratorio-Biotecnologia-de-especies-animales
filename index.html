@@ -52,6 +52,26 @@ a:focus-visible {
 }
 
 /* =====================================
+   ACCESIBILIDAD
+===================================== */
+.saltar-contenido {
+    position: absolute;
+    top: -100px;
+    left: 15px;
+    z-index: 1000;
+    background: var(--cafe);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.saltar-contenido:focus {
+    top: 10px;
+    color: white;
+}
+
+/* =====================================
    ENCABEZADO
 ===================================== */
 header {
@@ -400,6 +420,10 @@ footer {
 
 <body>
 
+#contenido
+    Saltar al contenido principal
+</a>
+
 <!-- =====================================
      PORTADA
 ===================================== -->
@@ -440,7 +464,7 @@ footer {
 
 </header>
 
-<main>
+<main id="contenido" tabindex="-1">
 
 <!-- =====================================
      BIENVENIDA
@@ -596,15 +620,17 @@ interpretación y discusión de los
 resultados experimentales.
 </p>
 
-<div class="tabla-scroll">
+<div class="tabla-scroll" role="region"
+     aria-label="Tabla de evidencias de aprendizaje"
+     tabindex="0">
 
 <table class="evidencias">
 
 <thead>
 <tr>
-<th>Práctica</th>
-<th>Evidencia evaluable sugerida</th>
-<th>Aspecto verificable</th>
+<th scope="col">Práctica</th>
+<th scope="col">Evidencia evaluable sugerida</th>
+<th scope="col">Aspecto verificable</th>
 </tr>
 </thead>
 
