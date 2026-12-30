@@ -1,83 +1,756 @@
+
 <!DOCTYPE html>
 <html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Preparación de geles de poliacrilamida para SDS-PAGE. Biotecnología de Especies Animales. Universidad Anáhuac México.">
-<title>Preparación de geles para SDS-PAGE</title>
-<style>
-/* COLORES INSTITUCIONALES */
-:root{--naranja:#FF5900;--naranja-oscuro:#C74600;--cafe:#6B3F23;--gris:#555555;--gris-claro:#F4F4F4;--blanco:#FFFFFF;--fondo:#F5F6F8;--borde:#E5E7EB}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Arial,Helvetica,sans-serif;margin:0;background:var(--fondo);color:#333;line-height:1.7}a:focus-visible{outline:3px solid var(--naranja);outline-offset:4px}
-header{background:linear-gradient(135deg,#FFFFFF 0%,#FFF4EB 100%);padding:45px 20px;border-bottom:5px solid var(--naranja);text-align:center}header h1{color:var(--cafe);margin:0;font-size:clamp(26px,5vw,38px)}header p{color:var(--gris);margin:12px 0 0;font-size:16px}
-.contenedor{max-width:1050px;margin:30px auto;padding:0 20px}.contenido{background:var(--blanco);padding:30px;border-radius:12px;border:1px solid var(--borde);box-shadow:0 3px 12px rgba(0,0,0,.05);margin-bottom:25px}
-h2{color:var(--cafe);border-bottom:3px solid var(--naranja);padding-bottom:10px;margin-top:0}h3{color:var(--cafe);margin-top:22px}
-.nota{background:#FFF3EB;border-left:5px solid var(--naranja);padding:16px;margin:20px 0;border-radius:6px}.seguridad{background:#FFF0F0;border-left:5px solid #C62828;padding:18px;margin:20px 0;border-radius:6px}.indicaciones{background:#F0F7ED;border-left:5px solid #438347;padding:20px 24px;border-radius:9px;margin:20px 0}.indicaciones p{margin:0 0 12px}.indicaciones p:last-child{margin-bottom:0}
-.tabla-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:20px 0}th{background:var(--cafe);color:white;padding:12px;text-align:left}td{padding:12px;border-bottom:1px solid #DDD}tr:nth-child(even){background:#F8F8F8}.formula{background:var(--gris-claro);padding:18px;border-radius:8px;text-align:center;font-size:18px;font-weight:bold;margin:20px 0}
-.navegacion-practicas{background:#FFF7F1;border:1px solid #F2D9C7;border-radius:14px;padding:25px;margin:25px 0 30px}.navegacion-practicas h3{color:var(--cafe);margin:0 0 8px;font-size:19px}.navegacion-practicas p{color:var(--gris);margin:0 0 20px;font-size:14px}.botones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.boton-menu{display:flex;align-items:center;justify-content:center;min-height:75px;padding:15px;background:var(--cafe);color:white;text-decoration:none;text-align:center;border-radius:10px;font-size:14px;font-weight:bold;line-height:1.5;box-shadow:0 3px 10px rgba(0,0,0,.12);transition:background .2s ease,transform .2s ease,box-shadow .2s ease}.boton-menu:hover{background:var(--naranja-oscuro);transform:translateY(-3px);box-shadow:0 6px 15px rgba(0,0,0,.16)}
-.boton-principal{display:inline-block;background:var(--naranja-oscuro);color:white;text-decoration:none;text-align:center;padding:13px 24px;border-radius:8px;font-weight:bold;font-size:15px;transition:background .2s ease}.boton-principal:hover{background:var(--cafe)}.menu-principal{text-align:center;margin:25px 0}
-.imagen-paso{margin:20px auto;text-align:center;max-width:650px}.imagen-paso img{display:block;width:100%;max-height:400px;object-fit:contain;background:#F4F4F4;border-radius:10px;border:1px solid #DDD;padding:8px}.imagen-paso figcaption{color:#666;font-size:13px;margin-top:8px;font-style:italic}
-footer{text-align:center;padding:30px 20px;color:#777;font-size:13px;background:white;border-top:3px solid var(--naranja)}
-@media(max-width:600px){.contenedor{padding:0 15px}.contenido{padding:20px}.navegacion-practicas{padding:20px}.botones{grid-template-columns:1fr}.boton-menu{min-height:60px;width:100%}.boton-principal{width:100%}table{font-size:13px}}
-@media print{body{background:white}.contenedor{margin:0;max-width:100%}.navegacion-practicas,.menu-principal,footer{display:none}.contenido{box-shadow:none;break-inside:auto}.imagen-paso{break-inside:avoid}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.boton-menu{transition:none}.boton-menu:hover{transform:none}}
-</style>
-</head>
-<body>
-<header><h1>Preparación de geles de poliacrilamida para SDS-PAGE</h1><p>Recurso complementario | Biotecnología de Especies Animales</p></header>
-<main class="contenedor">
-<!-- NAVEGACIÓN SUPERIOR: ENLACES Y BOTONES ORIGINALES SIN CAMBIOS -->
-<nav class="navegacion-practicas" aria-label="Regresar a las prácticas"><h3>Regresar a una práctica</h3><p>Selecciona la práctica que deseas consultar.</p><div class="botones">
-<a href="practica05.html" class="boton-menu">← Práctica 05: Purificación de proteínas de huevo</a>
 
-</div></nav>
-<div class="menu-principal"><a href="../index.html" class="boton-principal">← Regresar al menú principal</a></div>
-<section class="contenido"><h2>1. Consideraciones de seguridad</h2><div class="seguridad"><ul>
-<li>Utilizar bata, guantes resistentes a productos químicos y lentes de seguridad.</li>
-<li>La acrilamida sin polimerizar es neurotóxica. Evitar el contacto con la piel, la inhalación y las salpicaduras; manipularla conforme a la ficha de seguridad y las normas del laboratorio.</li>
-<li>Manipular TEMED y persulfato de amonio (APS/PSA) con precaución, siguiendo sus fichas de seguridad.</li>
-<li>Desechar soluciones de acrilamida sin polimerizar y materiales contaminados mediante el procedimiento institucional para residuos químicos. No verterlos al drenaje.</li>
-<li>No manipular sistemas eléctricos de electroforesis mientras estén energizados.</li>
-</ul></div>
-<h2>2. Indicaciones antes de iniciar</h2><div class="indicaciones">
-  <p><strong>Indicaciones importantes:</strong> Organizar el equipo, identificar los reactivos y verificar que los cristales, espaciadores, bases y peines estén limpios y disponibles antes de comenzar.</p>
-  <p>Preparar primero el gel separador y posteriormente el concentrador. Tener todos los materiales listos antes de añadir TEMED, ya que inicia la polimerización junto con APS.</p></div></section>
-<section class="contenido"><h2>3. Objetivo</h2><p>Preparar un gel discontinuo de poliacrilamida compuesto por un gel separador y un gel concentrador, adecuado para la separación de proteínas mediante electroforesis desnaturalizante SDS-PAGE.</p></section>
-<section class="contenido"><h2>4. Fundamento teórico</h2><p>En SDS-PAGE, el dodecil sulfato de sodio (SDS) desnaturaliza las proteínas y les confiere una relación carga/masa aproximadamente uniforme. La matriz de poliacrilamida permite separarlas principalmente según su masa molecular.</p><p>El <strong>gel separador</strong>, de mayor concentración de acrilamida y pH 8.8, proporciona la matriz para resolver las proteínas. El <strong>gel concentrador</strong>, de menor concentración y pH 6.8, enfoca las proteínas en una banda estrecha antes de su entrada al gel separador.</p><p>La polimerización de acrilamida y bisacrilamida se inicia mediante persulfato de amonio (APS/PSA) y TEMED.</p></section>
-<section class="contenido"><h2>5. Materiales y reactivos</h2><h3>Materiales</h3><ul><li>Dos tubos de 15 mL.</li><li>Micropipetas y puntas.</li><li>Cristales formadores, espaciadores y soportes de montaje.</li><li>Base para el armado de los cristales.</li><li>Peine de 10 pozos compatible con el sistema.</li><li>Piseta y material de protección personal.</li></ul><h3>Reactivos</h3><ul><li>Agua destilada.</li><li>Solución de acrilamida/bisacrilamida al 30 %.</li><li>Tris 1.5 M, pH 8.8.</li><li>Tris 0.5 M, pH 6.8.</li><li>SDS al 10 %.</li><li>Persulfato de amonio al 10 % (PSA/APS), fresco.</li><li>TEMED.</li><li>Agua, isopropanol o etanol al 75 % para cubrir el gel separador.</li><li>Buffer TGS para conservación según el protocolo institucional.</li></ul></section>
-<section class="contenido"><h2>6. Formulación de los geles</h2><h3>Gel separador al 12 %</h3><div class="tabla-scroll"><table><thead><tr><th>Reactivo</th><th>Volumen</th></tr></thead><tbody><tr><td>Agua destilada</td><td>2.5 mL</td></tr><tr><td>Acrilamida/bisacrilamida 30 %</td><td>3.0 mL</td></tr><tr><td>Tris 1.5 M (pH 8.8)</td><td>1.9 mL</td></tr><tr><td>SDS 10 %</td><td>75 µL</td></tr><tr><td>APS/PSA 10 %</td><td>80 µL</td></tr><tr><td>TEMED, al final</td><td>10 µL</td></tr></tbody></table></div>
-<h3>Gel concentrador</h3><div class="tabla-scroll"><table><thead><tr><th>Reactivo</th><th>Volumen</th></tr></thead><tbody><tr><td>Agua destilada</td><td>3.0 mL</td></tr><tr><td>Acrilamida/bisacrilamida 30 %</td><td>650 µL</td></tr><tr><td>Tris 0.5 M (pH 6.8)</td><td>1.25 mL</td></tr><tr><td>SDS 10 %</td><td>50 µL</td></tr><tr><td>APS/PSA 10 %</td><td>55 µL</td></tr><tr><td>TEMED, al final</td><td>5 µL</td></tr></tbody></table></div>
-<div class="nota"><strong>Nota técnica:</strong> Se reproducen las cantidades del protocolo proporcionado. El gel separador suma aproximadamente 7.565 mL y su concentración calculada de acrilamida es aproximadamente 11.9 % (nominalmente 12 %). El gel concentrador suma aproximadamente 5.01 mL y corresponde aproximadamente a 3.9 % de acrilamida. Verificar el volumen requerido y la compatibilidad con el sistema de cristales utilizado.</div></section>
-<section class="contenido"><h2>7. Procedimiento general</h2><h3>A. Preparación del gel separador</h3><ol>
-<li>Montar los cristales con los formadores y fijarlos en la base, asegurando una alineación correcta.
-  <figure class="imagen-paso">
-    <img src="imagenes/Armado1.png" alt="Armado de cristales y formador de gel para SDS-PAGE" loading="lazy">
-  <figcaption>Figura 1. Armado del formador.</figcaption></figure></li>
-<li>Agregar agua destilada entre los cristales para comprobar que no existan fugas.</li>
-<li>En un tubo de 15 mL, preparar la mezcla del gel separador utilizando los volúmenes de la tabla, excepto TEMED.</li>
-<li>Vaciar el agua de prueba invirtiendo cuidadosamente el conjunto, sin desmontarlo. <div class="nota"><strong>Nota:</strong> Si se desmonta el sistema, será necesario repetir la prueba de fugas. Evitar que quede agua residual entre los cristales.</div></li>
-<li>Agregar 10 µL de TEMED y mezclar mediante tres inversiones suaves.</li>
-<li>Verter inmediatamente la solución entre los cristales, evitando burbujas.
-  <figure class="imagen-paso"><img src="imagenes/Vaciado 2.png" alt="Vaciado del gel separador entre los cristales" loading="lazy">
-    <figcaption>Figura 2. Vaciado del gel separador.</figcaption></figure></li>
-<li>Detener el llenado en el límite indicado, dejando espacio suficiente para el gel concentrador y los pozos.
-  <figure class="imagen-paso"><img src="imagenes/limite3.png" alt="Límite de llenado del gel separador" loading="lazy"><figcaption>Figura 3. Límite de llenado del gel separador.
-  </figcaption></figure></li>
-<li>Cubrir cuidadosamente la superficie con agua destilada, etanol al 75 % o isopropanol compatible con el procedimiento, sin perturbar la interfaz. Esto ayuda a nivelar la superficie y limitar el contacto con el oxígeno.</li>
-<li>Dejar polimerizar el gel separador. Conservar el remanente en el tubo como referencia de polimerización, sin agitarlo.</li>
-</ol><h3>B. Preparación del gel concentrador</h3><ol start="10">
-<li>Tener preparado el peine de 10 pozos.</li>
-<li>En un tubo nuevo de 15 mL, preparar los componentes del gel concentrador de acuerdo con la tabla, excepto TEMED.</li>
-<li>Confirmar que el gel separador haya polimerizado; retirar completamente el líquido utilizado para nivelar su superficie, sin dañar el gel.</li>
-<li>Agregar 5 µL de TEMED a la mezcla del gel concentrador y mezclar mediante tres inversiones suaves.</li>
-<li>Verter inmediatamente el gel concentrador entre los cristales hasta el borde, evitando burbujas.</li>
-<li>Insertar lentamente el peine, evitando salpicaduras y la formación de burbujas en los futuros pozos.
-  <figure class="imagen-paso"><img src="imagenes/Peine4.png" alt="Colocación del peine en el gel concentrador" loading="lazy"><figcaption>Figura 4. Colocación del peine.</figcaption></figure></li>
-<li>Permitir la polimerización completa del gel concentrador, sin mover el conjunto.</li>
-<li>Sin retirar el peine, desmontar cuidadosamente el sistema formador.<figure class="imagen-paso"><img src="imagenes/Final5.png" alt="Gel de poliacrilamida terminado entre cristales con peine colocado" loading="lazy"><figcaption>Figura 5. Resultado final del gel de SDS-PAGE.</figcaption></figure></li>
-</ol><h3>C. Conservación</h3><ol start="18"><li>Identificar el gel con fecha, concentración y equipo responsable.</li><li>Envolver el conjunto de cristales con papel humedecido según el procedimiento institucional, colocarlo en una bolsa y agregar buffer TGS para evitar deshidratación, sin sumergir materiales incompatibles.</li><li>Almacenar a 4 °C hasta su utilización, siguiendo el tiempo de conservación validado por el laboratorio.</li></ol><div class="nota"><strong>Importante:</strong> Las condiciones y volúmenes son específicos del protocolo de referencia. Verificar la formulación, el tamaño de los cristales y las recomendaciones del fabricante antes de iniciar.</div></section>
-<!-- NAVEGACIÓN INFERIOR: ENLACES Y BOTONES ORIGINALES SIN CAMBIOS -->
-<nav class="navegacion-practicas" aria-label="Regresar a las prácticas al finalizar"><h3>Regresar a una práctica</h3><p>Selecciona la práctica que deseas consultar.</p><div class="botones"><a href="../practica01.html" class="boton-menu">← Práctica 01: Extracción de ARN total</a><a href="../practica03.html" class="boton-menu">← Práctica 03: RT-qPCR relativa</a><a href="../practica04.html" class="boton-menu">← Práctica 04: qPCR absoluta</a></div></nav>
-<div class="menu-principal"><a href="../../index.html" class="boton-principal">← Regresar al menú principal</a></div>
-</main><footer><strong>Universidad Anáhuac México</strong><br>Facultad de Ciencias de la Salud<br>Licenciatura en Biotecnología<br>Biotecnología de Especies Animales<br>Dr. Manuel Lara Lozano</footer>
-</body></html>
+<!-- ====================================== -->
+<!-- PASO 1. CONFIGURACIÓN DEL DOCUMENTO    -->
+<!-- ====================================== -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Preparación de geles de poliacrilamida para SDS-PAGE. Biotecnología de Especies Animales. Universidad Anáhuac México.">
+  <title>Preparación de geles para SDS-PAGE</title>
+
+  <!-- ====================================== -->
+  <!-- PASO 2. ESTILOS CSS                    -->
+  <!-- ====================================== -->
+
+  <style>
+
+    /* COLORES INSTITUCIONALES */
+    :root {
+      --naranja: #FF5900;
+      --naranja-oscuro: #C74600;
+      --cafe: #6B3F23;
+      --gris: #555555;
+      --gris-claro: #F4F4F4;
+      --blanco: #FFFFFF;
+      --fondo: #F5F6F8;
+      --borde: #E5E7EB;
+    }
+
+    /* ESTILOS GENERALES */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      background: var(--fondo);
+      color: #333;
+      line-height: 1.7;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--naranja);
+      outline-offset: 4px;
+    }
+
+    /* ENCABEZADO */
+    header {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFF4EB 100%);
+      padding: 45px 20px;
+      border-bottom: 5px solid var(--naranja);
+      text-align: center;
+    }
+
+    header h1 {
+      color: var(--cafe);
+      margin: 0;
+      font-size: clamp(26px, 5vw, 38px);
+    }
+
+    header p {
+      color: var(--gris);
+      margin: 12px 0 0;
+      font-size: 16px;
+    }
+
+    /* CONTENEDORES */
+    .contenedor {
+      max-width: 1050px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .contenido {
+      background: var(--blanco);
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid var(--borde);
+      box-shadow: 0 3px 12px rgba(0,0,0,.05);
+      margin-bottom: 25px;
+    }
+
+    /* TÍTULOS */
+    h2 {
+      color: var(--cafe);
+      border-bottom: 3px solid var(--naranja);
+      padding-bottom: 10px;
+      margin-top: 0;
+    }
+
+    h3 {
+      color: var(--cafe);
+      margin-top: 22px;
+    }
+
+    /* RECUADROS */
+    .nota {
+      background: #FFF3EB;
+      border-left: 5px solid var(--naranja);
+      padding: 16px;
+      margin: 20px 0;
+      border-radius: 6px;
+    }
+
+    .seguridad {
+      background: #FFF0F0;
+      border-left: 5px solid #C62828;
+      padding: 18px;
+      margin: 20px 0;
+      border-radius: 6px;
+    }
+
+    .indicaciones {
+      background: #F0F7ED;
+      border-left: 5px solid #438347;
+      padding: 20px 24px;
+      border-radius: 9px;
+      margin: 20px 0;
+    }
+
+    .indicaciones p {
+      margin: 0 0 12px;
+    }
+
+    .indicaciones p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* TABLAS */
+    .tabla-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+
+    th {
+      background: var(--cafe);
+      color: white;
+      padding: 12px;
+      text-align: left;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #DDD;
+    }
+
+    tr:nth-child(even) {
+      background: #F8F8F8;
+    }
+
+    .formula {
+      background: var(--gris-claro);
+      padding: 18px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    /* NAVEGACIÓN */
+    .navegacion-practicas {
+      background: #FFF7F1;
+      border: 1px solid #F2D9C7;
+      border-radius: 14px;
+      padding: 25px;
+      margin: 25px 0 30px;
+    }
+
+    .navegacion-practicas h3 {
+      color: var(--cafe);
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    .navegacion-practicas p {
+      color: var(--gris);
+      margin: 0 0 20px;
+      font-size: 14px;
+    }
+
+    .botones {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 15px;
+    }
+
+    .boton-menu {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 75px;
+      padding: 15px;
+      background: var(--cafe);
+      color: white;
+      text-decoration: none;
+      text-align: center;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1.5;
+      box-shadow: 0 3px 10px rgba(0,0,0,.12);
+      transition: background .2s ease,transform .2s ease,box-shadow .2s ease;
+    }
+
+    .boton-menu:hover {
+      background: var(--naranja-oscuro);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,.16);
+    }
+
+    .boton-principal {
+      display: inline-block;
+      background: var(--naranja-oscuro);
+      color: white;
+      text-decoration: none;
+      text-align: center;
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 15px;
+      transition: background .2s ease;
+    }
+
+    .boton-principal:hover {
+      background: var(--cafe);
+    }
+
+    .menu-principal {
+      text-align: center;
+      margin: 25px 0;
+    }
+
+    /* IMÁGENES DEL PROCEDIMIENTO */
+    .imagen-paso {
+      margin: 20px auto;
+      text-align: center;
+      max-width: 650px;
+    }
+
+    .imagen-paso img {
+      display: block;
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      background: #F4F4F4;
+      border-radius: 10px;
+      border: 1px solid #DDD;
+      padding: 8px;
+    }
+
+    .imagen-paso figcaption {
+      color: #666;
+      font-size: 13px;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    /* PIE DE PÁGINA */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #777;
+      font-size: 13px;
+      background: white;
+      border-top: 3px solid var(--naranja);
+    }
+
+    /* DISEÑO PARA MÓVILES */
+    @media(max-width:600px) {
+      .contenedor { padding: 0 15px; }
+      .contenido { padding: 20px; }
+      .navegacion-practicas { padding: 20px; }
+      .botones { grid-template-columns: 1fr; }
+      .boton-menu { min-height: 60px; width: 100%; }
+      .boton-principal { width: 100%; }
+      table { font-size: 13px; }
+    }
+
+    /* IMPRESIÓN */
+    @media print {
+      body { background: white; }
+      .contenedor { margin: 0; max-width: 100%; }
+      .navegacion-practicas,.menu-principal,footer { display: none; }
+      .contenido { box-shadow: none; break-inside: auto; }
+      .imagen-paso { break-inside: avoid; }
+    }
+
+    /* MOVIMIENTO REDUCIDO */
+    @media(prefers-reduced-motion:reduce) {
+      html { scroll-behavior: auto; }
+      .boton-menu { transition: none; }
+      .boton-menu:hover { transform: none; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ====================================== -->
+  <!-- PASO 3. ENCABEZADO Y NAVEGACIÓN        -->
+  <!-- ====================================== -->
+
+  <header>
+    <h1>Preparación de geles de poliacrilamida para SDS-PAGE</h1>
+    <p>Recurso complementario | Biotecnología de Especies Animales</p>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- NAVEGACIÓN SUPERIOR: ENLACES Y BOTONES ORIGINALES SIN CAMBIOS -->
+    <nav class="navegacion-practicas" aria-label="Regresar a las prácticas">
+      <h3>Regresar a una práctica</h3>
+      <p>Selecciona la práctica que deseas consultar.</p>
+
+      <div class="botones">
+        <a href="practica05.html" class="boton-menu">
+          ← Práctica 05: Purificación de proteínas de huevo
+        </a>
+        <br>
+      </div>
+    </nav>
+
+    <div class="menu-principal">
+      ../index.html
+        ← Regresar al menú principal
+      </a>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- PASO 4. CONSIDERACIONES DE SEGURIDAD   -->
+    <!-- ====================================== -->
+
+    <section class="contenido">
+
+      <h2>1. Consideraciones de seguridad</h2>
+
+      <div class="seguridad">
+        <ul>
+          <li>Utilizar bata, guantes resistentes a productos químicos y lentes de seguridad.</li>
+          <li>La acrilamida sin polimerizar es neurotóxica. Evitar el contacto con la piel, la inhalación y las salpicaduras; manipularla conforme a la ficha de seguridad y las normas del laboratorio.</li>
+          <li>Manipular TEMED y persulfato de amonio (APS/PSA) con precaución, siguiendo sus fichas de seguridad.</li>
+          <li>Desechar soluciones de acrilamida sin polimerizar y materiales contaminados mediante el procedimiento institucional para residuos químicos. No verterlos al drenaje.</li>
+          <li>No manipular sistemas eléctricos de electroforesis mientras estén energizados.</li>
+        </ul>
+      </div>
+
+      <!-- ====================================== -->
+      <!-- PASO 5. INDICACIONES ANTES DE INICIAR   -->
+      <!-- ====================================== -->
+
+      <h2>2. Indicaciones antes de iniciar</h2>
+
+      <div class="indicaciones">
+        <p>
+          <strong>Indicaciones importantes:</strong>
+          Organizar el equipo, identificar los reactivos y verificar que los cristales, espaciadores, bases y peines estén limpios y disponibles antes de comenzar.
+        </p>
+        <p>
+          Revisar que los cristales no tengan astilladuras o fisuras, si es así reportarlo con el profesor y con el técnico de laboratorio para el cambio. En caso de no darse cuenta
+          y estos se rompan, los estudiantes serán responsables de reponerlos.
+        </p>
+          <p>
+          Asegurarse que la medida del peine sea igual a la medida de los cristales.
+        </p>
+        <p>
+          Preparar primero el gel separador y posteriormente el concentrador. Tener todos los materiales listos antes de añadir TEMED, ya que inicia la polimerización junto con APS.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- ====================================== -->
+    <!-- PASO 6. OBJETIVO Y FUNDAMENTO TEÓRICO  -->
+    <!-- ====================================== -->
+
+    <section class="contenido">
+
+      <h2>3. Objetivo</h2>
+
+      <p>
+        Preparar un gel discontinuo de poliacrilamida compuesto por un gel separador y un gel concentrador, adecuado para la separación de proteínas mediante electroforesis desnaturalizante SDS-PAGE.
+      </p>
+
+    </section>
+
+    <section class="contenido">
+
+      <h2>4. Fundamento teórico</h2>
+
+      <p>
+        En SDS-PAGE, el dodecil sulfato de sodio (SDS) desnaturaliza las proteínas y les confiere una relación carga/masa aproximadamente uniforme. La matriz de poliacrilamida permite separarlas principalmente según su masa molecular.
+      </p>
+
+      <p>
+        El <strong>gel separador</strong>, de mayor concentración de acrilamida y pH 8.8, proporciona la matriz para resolver las proteínas. El <strong>gel concentrador</strong>, de menor concentración y pH 6.8, enfoca las proteínas en una banda estrecha antes de su entrada al gel separador.
+      </p>
+
+      <p>
+        La polimerización de acrilamida y bisacrilamida se inicia mediante persulfato de amonio (APS/PSA) y TEMED.
+      </p>
+
+    </section>
+
+    <!-- ====================================== -->
+    <!-- PASO 7. MATERIALES Y REACTIVOS         -->
+    <!-- ====================================== -->
+
+    <section class="contenido">
+
+      <h2>5. Materiales y reactivos</h2>
+
+      <h3>Materiales</h3>
+
+      <ul>
+        <li>Dos tubos de 15 mL.</li>
+        <li>Micropipetas y puntas.</li>
+        <li>Cristales formadores, espaciadores y soportes de montaje.</li>
+        <li>Base para el armado de los cristales.</li>
+        <li>Peine de 10 pozos compatible con el sistema.</li>
+        <li>Piseta y material de protección personal.</li>
+      </ul>
+
+      <h3>Reactivos</h3>
+
+      <ul>
+        <li>Agua destilada.</li>
+        <li>Solución de acrilamida/bisacrilamida al 30 %.</li>
+        <li>Tris 1.5 M, pH 8.8.</li>
+        <li>Tris 0.5 M, pH 6.8.</li>
+        <li>SDS al 10 %.</li>
+        <li>Persulfato de amonio al 10 % (PSA/APS), fresco.</li>
+        <li>TEMED.</li>
+        <li>Agua, isopropanol o etanol al 75 % para cubrir el gel separador.</li>
+        <li>Buffer TGS para conservación según el protocolo institucional.</li>
+      </ul>
+
+    </section>
+
+    <!-- ====================================== -->
+    <!-- PASO 8. FORMULACIÓN DE LOS GELES       -->
+    <!-- ====================================== -->
+
+    <section class="contenido">
+
+      <h2>6. Formulación de los geles</h2>
+
+      <!-- GEL SEPARADOR -->
+      <h3>Gel separador al 12 %</h3>
+
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Reactivo</th>
+              <th>Volumen</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Agua destilada</td>
+              <td>2.5 mL</td>
+            </tr>
+            <tr>
+              <td>Acrilamida/bisacrilamida 30 %</td>
+              <td>3.0 mL</td>
+            </tr>
+            <tr>
+              <td>Tris 1.5 M (pH 8.8)</td>
+              <td>1.9 mL</td>
+            </tr>
+            <tr>
+              <td>SDS 10 %</td>
+              <td>75 µL</td>
+            </tr>
+            <tr>
+              <td>APS/PSA 10 %</td>
+              <td>80 µL</td>
+            </tr>
+            <tr>
+              <td>TEMED, al final</td>
+              <td>10 µL</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- GEL CONCENTRADOR -->
+      <h3>Gel concentrador</h3>
+
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Reactivo</th>
+              <th>Volumen</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Agua destilada</td>
+              <td>3.0 mL</td>
+            </tr>
+            <tr>
+              <td>Acrilamida/bisacrilamida 30 %</td>
+              <td>650 µL</td>
+            </tr>
+            <tr>
+              <td>Tris 0.5 M (pH 6.8)</td>
+              <td>1.25 mL</td>
+            </tr>
+            <tr>
+              <td>SDS 10 %</td>
+              <td>50 µL</td>
+            </tr>
+            <tr>
+              <td>APS/PSA 10 %</td>
+              <td>55 µL</td>
+            </tr>
+            <tr>
+              <td>TEMED, al final</td>
+              <td>5 µL</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="nota">
+        <strong>Nota técnica:</strong>
+        Se reproducen las cantidades del protocolo proporcionado. El gel separador suma aproximadamente 7.565 mL y su concentración calculada de acrilamida es aproximadamente 11.9 % (nominalmente 12 %). El gel concentrador suma aproximadamente 5.01 mL y corresponde aproximadamente a 3.9 % de acrilamida. Verificar el volumen requerido y la compatibilidad con el sistema de cristales utilizado.
+      </div>
+
+    </section>
+
+    <!-- ====================================== -->
+    <!-- PASO 9. PREPARACIÓN DEL GEL SEPARADOR  -->
+    <!-- ====================================== -->
+
+    <section class="contenido">
+
+      <h2>7. Procedimiento general</h2>
+
+      <h3>A. Preparación del gel separador</h3>
+
+      <ol>
+
+        <li>
+          Montar los cristales con los formadores y fijarlos en la base, asegurando una alineación correcta.
+
+          <figure class="imagen-paso">
+            imagenes/Armado1.png
+            <figcaption>Figura 1. Armado del formador.</figcaption>
+          </figure>
+        </li>
+
+        <li>
+          Agregar agua destilada entre los cristales para comprobar que no existan fugas.
+        </li>
+
+        <li>
+          En un tubo de 15 mL, preparar la mezcla del gel separador utilizando los volúmenes de la tabla, excepto TEMED.
+        </li>
+
+        <li>
+          Vaciar el agua de prueba invirtiendo cuidadosamente el conjunto, sin desmontarlo.
+
+          <div class="nota">
+            <strong>Nota:</strong>
+            Si se desmonta el sistema, será necesario repetir la prueba de fugas. Evitar que quede agua residual entre los cristales.
+          </div>
+        </li>
+
+        <li>
+          Agregar 10 µL de TEMED y mezclar mediante tres inversiones suaves.
+        </li>
+
+        <li>
+          Verter inmediatamente la solución entre los cristales, evitando burbujas.
+
+          <figure class="imagen-paso">
+            imagenes/Vaciado 2.png
+            <figcaption>Figura 2. Vaciado del gel separador.</figcaption>
+          </figure>
+        </li>
+
+        <li>
+          Detener el llenado en el límite indicado, dejando espacio suficiente para el gel concentrador y los pozos.
+
+          <figure class="imagen-paso">
+            imagenes/limite3.png
+            <figcaption>Figura 3. Límite de llenado del gel separador.
+            </figcaption>
+          </figure>
+        </li>
+
+        <li>
+          Cubrir cuidadosamente la superficie con agua destilada, etanol al 75 % o isopropanol compatible con el procedimiento, sin perturbar la interfaz. Esto ayuda a nivelar la superficie y limitar el contacto con el oxígeno.
+        </li>
+
+        <li>
+          Dejar polimerizar el gel separador. Conservar el remanente en el tubo como referencia de polimerización, sin agitarlo.
+        </li>
+
+      </ol>
+
+      <!-- ====================================== -->
+      <!-- PASO 10. PREPARACIÓN GEL CONCENTRADOR  -->
+      <!-- ====================================== -->
+
+      <h3>B. Preparación del gel concentrador</h3>
+
+      <ol start="10">
+
+        <li>
+          Tener preparado el peine de 10 pozos.
+        </li>
+
+        <li>
+          En un tubo nuevo de 15 mL, preparar los componentes del gel concentrador de acuerdo con la tabla, excepto TEMED.
+        </li>
+
+        <li>
+          Confirmar que el gel separador haya polimerizado; retirar completamente el líquido utilizado para nivelar su superficie, sin dañar el gel.
+        </li>
+
+        <li>
+          Agregar 5 µL de TEMED a la mezcla del gel concentrador y mezclar mediante tres inversiones suaves.
+        </li>
+
+        <li>
+          Verter inmediatamente el gel concentrador entre los cristales hasta el borde, evitando burbujas.
+        </li>
+
+        <li>
+          Insertar lentamente el peine, evitando salpicaduras y la formación de burbujas en los futuros pozos.
+
+          <figure class="imagen-paso">
+            imagenes/Peine4.png
+            <figcaption>Figura 4. Colocación del peine.</figcaption>
+          </figure>
+        </li>
+
+        <li>
+          Permitir la polimerización completa del gel concentrador, sin mover el conjunto.
+        </li>
+
+        <li>
+          Sin retirar el peine, desmontar cuidadosamente el sistema formador.
+
+          <figure class="imagen-paso">
+            imagenes/Final5.png
+            <figcaption>Figura 5. Resultado final del gel de SDS-PAGE.</figcaption>
+          </figure>
+        </li>
+
+      </ol>
+
+      <!-- ====================================== -->
+      <!-- PASO 11. CONSERVACIÓN DEL GEL         -->
+      <!-- ====================================== -->
+
+      <h3>C. Conservación</h3>
+
+      <ol start="18">
+
+        <li>
+          Identificar el gel con fecha, concentración y equipo responsable.
+        </li>
+
+        <li>
+          Envolver el conjunto de cristales con papel y etiquetrlo, colocarlo en una bolsa o tupper y agregar buffer TGS para evitar deshidratación.
+
+          <figure class="imagen-paso">
+            imagenes/Guardado.png
+            <figcaption>Figura 1. Procedimiento para almacenar el gel de acrilamida hasta por una semana.</figcaption>
+          </figure>
+        </li>
+
+        </li>
+        <br>
+
+        <li>
+          Almacenar a 4 °C hasta su utilización.
+        </li>
+
+      </ol>
+
+      <div class="nota">
+        <strong>Importante:</strong>
+        Las condiciones y volúmenes son específicos del protocolo de referencia. Verificar la formulación, el tamaño de los cristales y las recomendaciones del fabricante antes de iniciar.
+      </div>
+
+    </section>
+
+    <!-- ====================================== -->
+    <!-- PASO 12. NAVEGACIÓN INFERIOR Y FOOTER  -->
+    <!-- ====================================== -->
+
+    <!-- NAVEGACIÓN INFERIOR: ENLACES Y BOTONES ORIGINALES SIN CAMBIOS -->
+
+    <nav class="navegacion-practicas" aria-label="Regresar a las prácticas al finalizar">
+
+      <h3>Regresar a una práctica</h3>
+      <p>Selecciona la práctica que deseas consultar.</p>
+
+      <div class="botones">
+
+        ../practica01.html
+          ← Práctica 01: Extracción de ARN total
+        </a>
+
+        ../practica03.html
+          ← Práctica 03: RT-qPCR relativa
+        </a>
+
+        ../practica04.html
+          ← Práctica 04: qPCR absoluta
+        </a>
+
+      </div>
+    </nav>
+
+    <div class="menu-principal">
+      ../../index.html
+        ← Regresar al menú principal
+      </a>
+    </div>
+
+  </main>
+
+  <footer>
+    <strong>Universidad Anáhuac México</strong><br>
+    Facultad de Ciencias de la Salud<br>
+    Licenciatura en Biotecnología<br>
+    Biotecnología de Especies Animales<br>
+    Dr. Manuel Lara Lozano
+  </footer>
+
+</body>
+</html>
