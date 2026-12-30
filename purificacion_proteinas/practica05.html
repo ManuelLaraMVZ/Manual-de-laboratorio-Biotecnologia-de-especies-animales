@@ -2,25 +2,22 @@
 <!DOCTYPE html>
 <html lang="es">
 
-<!-- ===================================================== -->
-<!-- BLOQUE 1. CONFIGURACIÓN GENERAL                        -->
-<!-- ===================================================== -->
+<!-- ================================================== -->
+<!-- BLOQUE 1. CONFIGURACIÓN GENERAL                    -->
+<!-- ================================================== -->
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta
     name="description"
     content="Práctica 05. Purificación de proteínas de huevo. Biotecnología de Especies Animales. Universidad Anáhuac México."
   >
-
   <title>Práctica 05 | Purificación de proteínas de huevo</title>
 
-
-  <!-- =================================================== -->
-  <!-- BLOQUE 2. ESTILOS CSS                               -->
-  <!-- =================================================== -->
+  <!-- ================================================== -->
+  <!-- BLOQUE 2. ESTILOS CSS                              -->
+  <!-- ================================================== -->
 
   <style>
 
@@ -37,7 +34,7 @@
       --borde: #E8E1DA;
     }
 
-    /* 2.2 CONFIGURACIÓN GENERAL */
+    /* 2.2 ESTILOS GENERALES */
 
     * {
       box-sizing: border-box;
@@ -113,7 +110,7 @@
       margin-top: 20px;
     }
 
-    /* 2.4 CONTENEDOR PRINCIPAL */
+    /* 2.4 CONTENEDOR */
 
     .contenedor {
       max-width: 1050px;
@@ -121,7 +118,7 @@
       padding: 0 20px;
     }
 
-    /* 2.5 BOTONES DE NAVEGACIÓN */
+    /* 2.5 NAVEGACIÓN Y BOTONES */
 
     .navegacion {
       display: flex;
@@ -263,7 +260,7 @@
       box-shadow: 0 2px 6px #0000001f;
     }
 
-    /* 2.10 RECUADROS DE INFORMACIÓN */
+    /* 2.10 RECUADROS INFORMATIVOS */
 
     .nota {
       background: #EAF4FF;
@@ -304,7 +301,7 @@
       margin-bottom: 10px;
     }
 
-    /* 2.11 TABLAS DE MATERIALES */
+    /* 2.11 TABLAS */
 
     .tabla-scroll {
       overflow-x: auto;
@@ -417,7 +414,7 @@
       border-top: 3px solid var(--naranja);
     }
 
-    /* 2.16 DISEÑO PARA MÓVILES */
+    /* 2.16 DISEÑO MÓVIL */
 
     @media (max-width: 600px) {
 
@@ -510,15 +507,14 @@
     }
 
   </style>
-
 </head>
 
 
 <body>
 
-  <!-- =================================================== -->
-  <!-- BLOQUE 3. ENCABEZADO                                -->
-  <!-- =================================================== -->
+  <!-- ================================================== -->
+  <!-- BLOQUE 3. ENCABEZADO                               -->
+  <!-- ================================================== -->
 
   <header class="hero">
 
@@ -553,11 +549,14 @@
 
   <main class="contenedor">
 
-    <!-- ================================================= -->
-    <!-- BLOQUE 4. NAVEGACIÓN SUPERIOR                     -->
-    <!-- ================================================= -->
+    <!-- ================================================ -->
+    <!-- BLOQUE 4. NAVEGACIÓN SUPERIOR                   -->
+    <!-- ================================================ -->
 
-    <nav class="navegacion" aria-label="Navegación de la práctica">
+    <nav
+      class="navegacion"
+      aria-label="Navegación de la práctica"
+    >
 
       #seguridad
         Leer precauciones ↓
@@ -578,9 +577,9 @@
     </nav>
 
 
-    <!-- ================================================= -->
-    <!-- BLOQUE 5. DATOS GENERALES                         -->
-    <!-- ================================================= -->
+    <!-- ================================================ -->
+    <!-- BLOQUE 5. DATOS GENERALES                       -->
+    <!-- ================================================ -->
 
     <div class="datos-generales">
 
@@ -612,9 +611,9 @@
     </div>
 
 
-    <!-- ================================================= -->
-    <!-- BLOQUE 6. CONSIDERACIONES DE SEGURIDAD            -->
-    <!-- ================================================= -->
+    <!-- ================================================ -->
+    <!-- BLOQUE 6. CONSIDERACIONES DE SEGURIDAD          -->
+    <!-- ================================================ -->
 
     <section class="seccion" id="seguridad">
 
@@ -624,33 +623,34 @@
 
         <ul>
           <li>
-            Utilizar bata, guantes y lentes de seguridad durante
-            el procedimiento.
+            Utilizar bata, guantes y lentes de seguridad
+            durante el procedimiento.
           </li>
 
           <li>
-            Manipular cuidadosamente el material de vidrio y los
-            tubos de centrifugación.
+            Manipular cuidadosamente el material de vidrio
+            y los tubos de centrifugación.
           </li>
 
           <li>
-            Equilibrar correctamente los tubos antes de centrifugar
-            y utilizar rotores y adaptadores compatibles.
+            Equilibrar correctamente los tubos antes de
+            centrifugar y utilizar rotores y adaptadores
+            compatibles.
           </li>
 
           <li>
-            No abrir la centrífuga mientras el rotor se encuentre
-            en movimiento.
+            No abrir la centrífuga mientras el rotor
+            se encuentre en movimiento.
           </li>
 
           <li>
-            Manipular los reactivos conforme a sus fichas de
-            seguridad y las indicaciones institucionales.
+            Manipular los reactivos conforme a sus fichas
+            de seguridad y las indicaciones institucionales.
           </li>
 
           <li>
-            Desechar los residuos biológicos y químicos de acuerdo
-            con las normas del laboratorio.
+            Desechar los residuos biológicos y químicos
+            de acuerdo con las normas del laboratorio.
           </li>
         </ul>
 
@@ -659,9 +659,9 @@
     </section>
 
 
-    <!-- ================================================= -->
-    <!-- BLOQUE 7. INDICACIONES ANTES DE INICIAR           -->
-    <!-- ================================================= -->
+    <!-- ================================================ -->
+    <!-- BLOQUE 7. INDICACIONES ANTES DE INICIAR         -->
+    <!-- ================================================ -->
 
     <section class="seccion" id="indicaciones">
 
@@ -682,8 +682,9 @@
 
         <p>
           Verificar la disponibilidad de PBS 1X,
-          polietilenglicol 6000 (PEG 6000), tubos
-          de centrifugación y material de filtración.
+          polietilenglicol 6000 (PEG 6000),
+          tubos de centrifugación y material
+          de filtración.
         </p>
 
       </div>
@@ -691,58 +692,60 @@
     </section>
 
 
-    <!-- ================================================= -->
-    <!-- BLOQUE 8. OBJETIVO                               -->
-    <!-- ================================================= -->
+    <!-- ================================================ -->
+    <!-- BLOQUE 8. OBJETIVO                             -->
+    <!-- ================================================ -->
 
     <section class="seccion" id="objetivo">
 
       <h2>3. Objetivo</h2>
 
       <p>
-        Recuperar y concentrar proteínas presentes en la yema
-        de huevo mediante etapas de tratamiento con
-        polietilenglicol 6000 (PEG 6000), separación por
-        centrifugación y resuspensión en PBS 1X.
+        Recuperar y concentrar proteínas presentes
+        en la yema de huevo mediante etapas de tratamiento
+        con polietilenglicol 6000 (PEG 6000),
+        separación por centrifugación y resuspensión
+        en PBS 1X.
       </p>
 
     </section>
 
 
-    <!-- ================================================= -->
-    <!-- BLOQUE 9. FUNDAMENTO TEÓRICO                      -->
-    <!-- ================================================= -->
+    <!-- ================================================ -->
+    <!-- BLOQUE 9. FUNDAMENTO TEÓRICO                    -->
+    <!-- ================================================ -->
 
     <section class="seccion" id="fundamento">
 
       <h2>4. Fundamento teórico</h2>
 
       <p>
-        La recuperación de proteínas a partir de yema de huevo
-        puede realizarse mediante procedimientos de separación
-        y precipitación que aprovechan las diferencias de
-        solubilidad de sus componentes.
+        La recuperación de proteínas a partir de yema
+        de huevo puede realizarse mediante procedimientos
+        de separación y precipitación que aprovechan
+        las diferencias de solubilidad de sus componentes.
       </p>
 
       <p>
         El polietilenglicol (PEG) modifica las condiciones
-        de solubilidad de las macromoléculas. Su incorporación
-        a distintas concentraciones permite obtener fracciones
-        que pueden separarse mediante centrifugación.
+        de solubilidad de las macromoléculas.
+        Su incorporación a distintas concentraciones
+        permite obtener fracciones que pueden separarse
+        mediante centrifugación.
       </p>
 
       <p>
-        El PBS 1X proporciona un medio amortiguado para
-        la suspensión y recuperación de las fracciones
-        obtenidas durante el procedimiento.
+        El PBS 1X proporciona un medio amortiguado
+        para la suspensión y recuperación de las
+        fracciones obtenidas durante el procedimiento.
       </p>
 
     </section>
 
 
-    <!-- ================================================= -->
-    <!-- BLOQUE 10. MATERIALES Y REACTIVOS                 -->
-    <!-- ================================================= -->
+    <!-- ================================================ -->
+    <!-- BLOQUE 10. MATERIALES Y REACTIVOS               -->
+    <!-- ================================================ -->
 
     <section class="seccion" id="materiales">
 
@@ -754,7 +757,6 @@
       <h3>5.1. Material y equipo por equipo de trabajo</h3>
 
       <div class="tabla-scroll">
-
         <table class="tabla-materiales">
 
           <thead>
@@ -782,7 +784,6 @@
           </tbody>
 
         </table>
-
       </div>
 
 
@@ -791,7 +792,6 @@
       <h3>5.2. Reactivos y soluciones por equipo</h3>
 
       <div class="tabla-scroll">
-
         <table class="tabla-materiales">
 
           <thead>
@@ -802,12 +802,17 @@
           </thead>
 
           <tbody>
-            <tr><td>50 mL</td><td>PBS 1X</td></tr>
-            <tr><td>No especificada</td><td>Agua destilada</td></tr>
+            <tr>
+              <td>50 mL</td>
+              <td>PBS 1X</td>
+            </tr>
+            <tr>
+              <td>No especificada</td>
+              <td>Agua destilada</td>
+            </tr>
           </tbody>
 
         </table>
-
       </div>
 
 
@@ -816,7 +821,6 @@
       <h3>5.3. Material y equipo por grupo</h3>
 
       <div class="tabla-scroll">
-
         <table class="tabla-materiales">
 
           <thead>
@@ -835,7 +839,6 @@
           </tbody>
 
         </table>
-
       </div>
 
 
@@ -844,7 +847,6 @@
       <h3>5.4. Reactivos y soluciones por grupo</h3>
 
       <div class="tabla-scroll">
-
         <table class="tabla-materiales">
 
           <thead>
@@ -866,7 +868,6 @@
           </tbody>
 
         </table>
-
       </div>
 
       <div class="nota">
@@ -877,9 +878,9 @@
     </section>
 
 
-    <!-- ================================================= -->
-    <!-- BLOQUE 11. PROCEDIMIENTO EXPERIMENTAL             -->
-    <!-- ================================================= -->
+    <!-- ================================================ -->
+    <!-- BLOQUE 11. PROCEDIMIENTO EXPERIMENTAL           -->
+    <!-- ================================================ -->
 
     <section class="seccion" id="procedimiento">
 
@@ -1013,9 +1014,9 @@
     </section>
 
 
-    <!-- ================================================= -->
-    <!-- BLOQUE 12. RECURSO COMPLEMENTARIO SDS-PAGE        -->
-    <!-- ================================================= -->
+    <!-- ================================================ -->
+    <!-- BLOQUE 12. RECURSO COMPLEMENTARIO SDS-PAGE      -->
+    <!-- ================================================ -->
 
     <div class="recurso">
 
@@ -1028,10 +1029,9 @@
       </p>
 
       <!--
-        EDITAR SOLO SI CAMBIA LA UBICACIÓN DEL ARCHIVO.
-
-        Ruta provisional:
-        recursos/preparacion-geles.html
+        IMPORTANTE:
+        Verificar que esta ruta coincida con
+        la ubicación del archivo en GitHub.
       -->
 
       recursos/preparacion-geles.html
@@ -1041,9 +1041,9 @@
     </div>
 
 
-    <!-- ================================================= -->
-    <!-- BLOQUE 13. REGISTRO DE RESULTADOS                 -->
-    <!-- ================================================= -->
+    <!-- ================================================ -->
+    <!-- BLOQUE 13. REGISTRO DE RESULTADOS               -->
+    <!-- ================================================ -->
 
     <section class="seccion" id="resultados">
 
@@ -1065,7 +1065,6 @@
 
       <!--
         ESPACIO PARA INCORPORAR POSTERIORMENTE:
-
         - Imágenes de resultados
         - Tablas de cuantificación
         - Observaciones adicionales
@@ -1075,9 +1074,9 @@
     </section>
 
 
-    <!-- ================================================= -->
-    <!-- BLOQUE 14. CUESTIONARIO                           -->
-    <!-- ================================================= -->
+    <!-- ================================================ -->
+    <!-- BLOQUE 14. CUESTIONARIO                         -->
+    <!-- ================================================ -->
 
     <section class="seccion" id="cuestionario">
 
@@ -1096,11 +1095,14 @@
     </section>
 
 
-    <!-- ================================================= -->
-    <!-- BLOQUE 15. NAVEGACIÓN INFERIOR                    -->
-    <!-- ================================================= -->
+    <!-- ================================================ -->
+    <!-- BLOQUE 15. NAVEGACIÓN INFERIOR                  -->
+    <!-- ================================================ -->
 
-    <nav class="navegacion" aria-label="Navegación al finalizar">
+    <nav
+      class="navegacion"
+      aria-label="Navegación al finalizar"
+    >
 
       ../index.html
         ← Regresar al menú principal
@@ -1115,18 +1117,16 @@
   </main>
 
 
-  <!-- =================================================== -->
-  <!-- BLOQUE 16. PIE DE PÁGINA                            -->
-  <!-- =================================================== -->
+  <!-- ================================================== -->
+  <!-- BLOQUE 16. PIE DE PÁGINA                           -->
+  <!-- ================================================== -->
 
   <footer>
-
     <strong>Universidad Anáhuac México</strong><br>
     Facultad de Ciencias de la Salud<br>
     Licenciatura en Biotecnología<br>
     Biotecnología de Especies Animales<br>
     Dr. Manuel Lara Lozano
-
   </footer>
 
 </body>
