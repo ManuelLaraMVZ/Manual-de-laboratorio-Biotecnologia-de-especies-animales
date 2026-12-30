@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
 
-<!-- ====================================================== -->
-<!-- 01. CONFIGURACIÓN DEL DOCUMENTO                        -->
-<!-- ====================================================== -->
+<!-- ================================================== -->
+<!-- 01. CONFIGURACIÓN GENERAL                           -->
+<!-- ================================================== -->
 
 <head>
   <meta charset="utf-8">
@@ -14,9 +14,9 @@
   >
   <title>Práctica 05 | Purificación de proteínas de huevo</title>
 
-  <!-- ==================================================== -->
-  <!-- 02. ESTILOS ORIGINALES DE LA PRÁCTICA 01              -->
-  <!-- ==================================================== -->
+  <!-- ================================================== -->
+  <!-- 02. ESTILOS CSS DE LA PLANTILLA ORIGINAL            -->
+  <!-- ================================================== -->
 
   <style>
 
@@ -32,8 +32,6 @@
       --gris: #666;
       --borde: #E8E1DA;
     }
-
-    /* ESTILOS GENERALES */
 
     * {
       box-sizing: border-box;
@@ -60,10 +58,10 @@
       outline-offset: 4px;
     }
 
-    /* ENCABEZADO ORIGINAL */
+    /* ENCABEZADO */
 
     .hero {
-      background: linear-gradient(135deg,#fff 0%,#FFF0E6 100%);
+      background: linear-gradient(135deg, #fff 0%, #FFF0E6 100%);
       padding: 40px 20px;
       border-bottom: 5px solid var(--naranja);
       text-align: center;
@@ -92,7 +90,7 @@
 
     .hero h1 {
       color: var(--cafe);
-      font-size: clamp(26px,5vw,40px);
+      font-size: clamp(26px, 5vw, 40px);
       margin: 20px auto 12px;
       max-width: 850px;
     }
@@ -117,7 +115,7 @@
       padding: 0 20px;
     }
 
-    /* BOTONES ORIGINALES */
+    /* NAVEGACIÓN */
 
     .navegacion {
       display: flex;
@@ -158,7 +156,7 @@
 
     .datos-generales {
       display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 15px;
       margin: 25px 0 35px;
     }
@@ -209,7 +207,7 @@
       font-size: 19px;
     }
 
-    /* ETAPAS EXPERIMENTALES */
+    /* ETAPAS */
 
     .etapa {
       background: #FFF8F3;
@@ -223,7 +221,7 @@
       margin-top: 0;
     }
 
-    /* NUMERACIÓN CIRCULAR ORIGINAL */
+    /* PROCEDIMIENTO NUMERADO */
 
     .procedimiento {
       list-style: none;
@@ -259,61 +257,77 @@
       box-shadow: 0 2px 6px #0000001f;
     }
 
-    /* RECUADROS DE NOTAS ORIGINALES */
+    /* RECUADROS */
 
     .nota {
-      background: #FFF3EB;
-      border-left: 5px solid var(--naranja);
+      background: #EAF4FF;
+      border-left: 5px solid #2463A5;
+      color: #173B60;
       padding: 16px 20px;
       border-radius: 6px;
       margin: 20px 0;
     }
 
     .nota strong {
-      color: var(--cafe);
+      color: #164D80;
     }
 
-    /* FÓRMULAS */
+    .indicaciones {
+      background: #F0F7ED;
+      border-left: 5px solid #438347;
+      padding: 20px 24px;
+      border-radius: 9px;
+    }
 
-    .formula {
-      background: #F3F4F6;
-      border-left: 4px solid var(--cafe);
+    .indicaciones p {
+      margin: 0 0 12px;
+    }
+
+    .indicaciones p:last-child {
+      margin-bottom: 0;
+    }
+
+    .seguridad {
+      background: #FFF0F0;
+      border-left: 5px solid #C62828;
       padding: 20px;
-      margin: 20px 0;
       border-radius: 8px;
-      text-align: center;
-      font-size: 18px;
-      font-weight: bold;
-      overflow-wrap: anywhere;
     }
 
-    /* IMÁGENES */
-
-    .imagen-paso {
-      margin: 25px auto;
-      max-width: 650px;
-      text-align: center;
+    .seguridad li {
+      margin-bottom: 10px;
     }
 
-    .imagen-paso img {
-      display: block;
+    /* TABLAS */
+
+    .tabla-scroll {
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+
+    .tabla-materiales {
       width: 100%;
-      max-height: 420px;
-      object-fit: contain;
-      background: #F8F8F8;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .tabla-materiales th,
+    .tabla-materiales td {
       border: 1px solid var(--borde);
-      border-radius: 10px;
-      padding: 8px;
+      padding: 10px 12px;
+      text-align: left;
     }
 
-    .imagen-paso figcaption {
-      color: var(--gris);
-      font-size: 13px;
-      font-style: italic;
-      margin-top: 10px;
+    .tabla-materiales th {
+      background: var(--cafe);
+      color: #fff;
     }
 
-    /* RECURSO COMPLEMENTARIO ORIGINAL */
+    .tabla-materiales tbody tr:nth-child(even) {
+      background: #FFF8F3;
+    }
+
+    /* RECURSO COMPLEMENTARIO */
 
     .recurso {
       background: #FFF3EB;
@@ -331,31 +345,6 @@
 
     .recurso p {
       margin-bottom: 20px;
-    }
-
-    /* EDITOR DE IMÁGENES */
-
-    .recurso-editor {
-      background: #FFF8F3;
-      border: 1px solid #F4D2BF;
-      border-left: 5px solid var(--naranja);
-      border-radius: 12px;
-      padding: 24px;
-      margin: 25px 0;
-    }
-
-    .recurso-editor h3 {
-      margin-top: 0;
-    }
-
-    .recurso-editor .boton {
-      margin-top: 8px;
-    }
-
-    .recurso-editor small {
-      display: block;
-      margin-top: 12px;
-      color: #61554e;
     }
 
     /* CUESTIONARIO */
@@ -381,19 +370,6 @@
       font-weight: bold;
     }
 
-    /* SEGURIDAD */
-
-    .seguridad {
-      background: #FFF0F0;
-      border-left: 5px solid #C62828;
-      padding: 20px;
-      border-radius: 8px;
-    }
-
-    .seguridad li {
-      margin-bottom: 10px;
-    }
-
     /* PIE DE PÁGINA */
 
     footer {
@@ -405,9 +381,9 @@
       border-top: 3px solid var(--naranja);
     }
 
-    /* DISEÑO MÓVIL ORIGINAL */
+    /* DISEÑO MÓVIL */
 
-    @media(max-width:600px) {
+    @media (max-width: 600px) {
 
       .hero {
         padding: 30px 15px;
@@ -448,12 +424,9 @@
         top: 15px;
       }
 
-      .recurso-editor {
-        padding: 18px;
-      }
     }
 
-    /* IMPRESIÓN ORIGINAL */
+    /* IMPRESIÓN */
 
     @media print {
 
@@ -467,8 +440,7 @@
       }
 
       .navegacion,
-      footer,
-      .recurso-editor .boton {
+      footer {
         display: none;
       }
 
@@ -479,16 +451,14 @@
 
       .dato,
       .nota,
-      .formula,
-      .imagen-paso,
-      .procedimiento > li {
+      .procedimiento > li,
+      .indicaciones {
         break-inside: avoid;
       }
+
     }
 
-    /* ACCESIBILIDAD */
-
-    @media(prefers-reduced-motion:reduce) {
+    @media (prefers-reduced-motion: reduce) {
 
       html {
         scroll-behavior: auto;
@@ -497,80 +467,7 @@
       .boton {
         transition: none;
       }
-    }
 
-    /* AVISOS DIFERENCIADOS ORIGINALES */
-
-    .nota {
-      background: #EAF4FF;
-      border-left: 5px solid #2463A5;
-      color: #173B60;
-    }
-
-    .nota strong {
-      color: #164D80;
-    }
-
-    .indicaciones {
-      background: #F0F7ED;
-      border-left: 5px solid #438347;
-      padding: 20px 24px;
-      border-radius: 9px;
-    }
-
-    .indicaciones p {
-      margin: 0 0 12px;
-    }
-
-    .indicaciones p:last-child {
-      margin-bottom: 0;
-    }
-
-    .seguridad {
-      background: #FFF0F0;
-      border-left: 5px solid #C62828;
-    }
-
-    @media print {
-      .indicaciones {
-        break-inside: avoid;
-      }
-    }
-
-    /* ================================================== */
-    /* ESTILOS ADICIONALES SOLO PARA TABLAS DE MATERIALES  */
-    /* No modifican los estilos originales anteriores.    */
-    /* ================================================== */
-
-    .tabla-scroll {
-      overflow-x: auto;
-      margin: 20px 0;
-    }
-
-    .tabla-materiales {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-
-    .tabla-materiales th,
-    .tabla-materiales td {
-      border: 1px solid var(--borde);
-      padding: 10px 12px;
-      text-align: left;
-    }
-
-    .tabla-materiales th {
-      background: var(--cafe);
-      color: #fff;
-    }
-
-    .tabla-materiales tbody tr:nth-child(even) {
-      background: #FFF8F3;
-    }
-
-    .tabla-materiales td:first-child {
-      width: 120px;
     }
 
   </style>
@@ -580,15 +477,23 @@
 <body>
 
   <!-- ================================================== -->
-  <!-- 03. ENCABEZADO INSTITUCIONAL                       -->
+  <!-- 03. ENCABEZADO                                    -->
   <!-- ================================================== -->
 
   <header class="hero">
 
+    <!--
+      El archivo de la práctica está dentro de:
+      purificacion_proteinas/
+
+      Por ello se utiliza ../ para acceder
+      al logotipo ubicado en la raíz.
+    -->
+
     <img
       alt="Logotipo Universidad Anáhuac México"
       class="logo-universidad"
-      src="logo-anahuac.png"
+      src="../logo-anahuac.png"
     >
 
     <span class="etiqueta">
@@ -617,13 +522,10 @@
   <main class="contenedor">
 
     <!-- ================================================= -->
-    <!-- 04. BOTONES DE NAVEGACIÓN SUPERIOR                -->
+    <!-- 04. NAVEGACIÓN SUPERIOR                          -->
     <!-- ================================================= -->
 
-    <nav
-      aria-label="Navegación de la práctica"
-      class="navegacion"
-    >
+    <nav class="navegacion" aria-label="Navegación de la práctica">
 
       <a class="boton boton-naranja" href="#seguridad">
         Leer precauciones ↓
@@ -842,483 +744,11 @@
 
           <tbody>
 
-            <tr>
-              <td>1</td>
-              <td>Juego de micropipetas con base</td>
-            </tr>
-
-            <tr>
-              <td>No especificada</td>
-              <td>Puntas para micropipeta</td>
-            </tr>
-
-            <tr>
-              <td>1</td>
-              <td>Frasco de tubos de 1.5 mL</td>
-            </tr>
-
-            <tr>
-              <td>1</td>
-              <td>Varilla de vidrio</td>
-            </tr>
-
-            <tr>
-              <td>2</td>
-              <td>Tubos de 15 mL</td>
-            </tr>
-
-            <tr>
-              <td>2</td>
-              <td>Tubos de 50 mL</td>
-            </tr>
-
-            <tr>
-              <td>1</td>
-              <td>Embudo</td>
-            </tr>
-
-            <tr>
-              <td>No especificada</td>
-              <td>Toallas de papel</td>
-            </tr>
-
-            <tr>
-              <td>3</td>
-              <td>Hojas de papel filtro</td>
-            </tr>
-
-            <tr>
-              <td>1</td>
-              <td>Charola para pesar</td>
-            </tr>
-
-            <tr>
-              <td>1</td>
-              <td>Espátula de metal</td>
-            </tr>
-
-            <tr>
-              <td>1</td>
-              <td>Vaso de precipitado de 50 mL</td>
-            </tr>
-
-            <tr>
-              <td>1</td>
-              <td>Vaso de precipitado de 100 mL</td>
-            </tr>
-
-            <tr>
-              <td>1</td>
-              <td>Gradilla para tubos de 15 y 50 mL</td>
-            </tr>
-
-          </tbody>
-
-        </table>
-
-      </div>
-
-
-      <!-- 10.2 REACTIVOS POR EQUIPO -->
-
-      <h3>5.2. Reactivos y soluciones por equipo</h3>
-
-      <div class="tabla-scroll">
-
-        <table class="tabla-materiales">
-
-          <thead>
-            <tr>
-              <th>Cantidad</th>
-              <th>Descripción</th>
-            </tr>
-          </thead>
-
-          <tbody>
-
-            <tr>
-              <td>50 mL</td>
-              <td>PBS 1X</td>
-            </tr>
-
-            <tr>
-              <td>No especificada</td>
-              <td>Agua destilada</td>
-            </tr>
-
-          </tbody>
-
-        </table>
-
-      </div>
-
-
-      <!-- 10.3 MATERIAL POR GRUPO -->
-
-      <h3>5.3. Material y equipo por grupo</h3>
-
-      <div class="tabla-scroll">
-
-        <table class="tabla-materiales">
-
-          <thead>
-            <tr>
-              <th>Cantidad</th>
-              <th>Descripción</th>
-            </tr>
-          </thead>
-
-          <tbody>
-
-            <tr>
-              <td>1</td>
-              <td>Agitador horizontal</td>
-            </tr>
-
-            <tr>
-              <td>1</td>
-              <td>Centrífuga para tubos de 15 y 50 mL</td>
-            </tr>
-
-            <tr>
-              <td>1</td>
-              <td>Balanza y adaptadores para tubos</td>
-            </tr>
-
-            <tr>
-              <td>2</td>
-              <td>Básculas</td>
-            </tr>
-
-            <tr>
-              <td>3</td>
-              <td>Vórtex</td>
-            </tr>
-
-          </tbody>
-
-        </table>
-
-      </div>
-
-
-      <!-- 10.4 REACTIVOS POR GRUPO -->
-
-      <h3>5.4. Reactivos y soluciones por grupo</h3>
-
-      <div class="tabla-scroll">
-
-        <table class="tabla-materiales">
-
-          <thead>
-            <tr>
-              <th>Cantidad</th>
-              <th>Descripción</th>
-            </tr>
-          </thead>
-
-          <tbody>
-
-            <tr>
-              <td>No especificada</td>
-              <td>Hipoclorito para lavar material</td>
-            </tr>
-
-            <tr>
-              <td>No especificada</td>
-              <td>Polietilenglicol 6000 (PEG 6000)</td>
-            </tr>
-
-          </tbody>
-
-        </table>
-
-      </div>
-
-      <div class="nota">
-        <strong>Observación:</strong>
-        Enfriar la centrífuga previamente a 4 °C.
-      </div>
-
-    </section>
-
-
-    <!-- ================================================= -->
-    <!-- 11. PROCEDIMIENTO EXPERIMENTAL                    -->
-    <!-- ================================================= -->
-
-    <section class="seccion" id="procedimiento">
-
-      <h2>6. Procedimiento experimental</h2>
-
-
-      <!-- =============================================== -->
-      <!-- SESIÓN 1. 20 DE OCTUBRE                         -->
-      <!-- =============================================== -->
-
-      <div class="etapa">
-
-        <h3>
-          6.1. Sesión 1. Recuperación de proteínas
-        </h3>
-
-        <p>
-          <strong>Fecha:</strong> 20 de octubre
-        </p>
-
-        <ol class="procedimiento">
-
-          <!-- PASO 1 -->
-          <li>
-            Extraer y rodar la yema de un huevo.
-          </li>
-
-          <!-- PASO 2 -->
-          <li>
-            Colocar la yema en un tubo de 50 mL.
-          </li>
-
-          <!-- PASO 3 -->
-          <li>
-            Colocar 2 volúmenes de PBS y 3.5 %
-            de polietilenglicol.
-
-            <div class="nota">
-
-              <strong>Datos del procedimiento:</strong>
-
-              <ul>
-                <li>30 mL de PBS.</li>
-                <li>1.5 g de polietilenglicol.</li>
-                <li>Volumen total indicado: 45 mL.</li>
-              </ul>
-
-              <strong>Pendiente de verificar:</strong>
-              La relación entre el volumen de PBS,
-              la masa de PEG y el volumen final.
-
-            </div>
-
-          </li>
-
-          <!-- PASO 4 -->
-          <li>
-            Mezclar durante 30 segundos.
-          </li>
-
-          <!-- PASO 5 -->
-          <li>
-            Centrifugar a 4,800 rpm, a 4 °C,
-            durante 8 minutos.
-          </li>
-
-          <!-- PASO 6 -->
-          <li>
-            Transferir el sobrenadante a un tubo
-            con papel filtro.
-          </li>
-
-          <!-- PASO 7 -->
-          <li>
-            Agregar polietilenglicol hasta alcanzar
-            una concentración de 8.5 %.
-
-            <div class="nota">
-              <strong>Pendiente:</strong>
-              Confirmar la cantidad de PEG que debe agregarse.
-            </div>
-
-          </li>
-
-          <!-- PASO 8 -->
-          <li>
-            Mezclar y centrifugar durante
-            15 minutos a 4 °C.
-
-            <div class="nota">
-              <strong>Pendiente:</strong>
-              Confirmar la velocidad de centrifugación.
-            </div>
-
-          </li>
-
-          <!-- PASO 9 -->
-          <li>
-            Agregar 1 mL de PBS 1X.
-          </li>
-
-          <!-- PASO 10 -->
-          <li>
-            Mezclar y fragmentar el pellet.
-          </li>
-
-          <!-- PASO 11 -->
-          <li>
-            Agregar 9 mL de PBS.
-          </li>
-
-          <!-- PASO 12 -->
-          <li>
-            Agregar polietilenglicol hasta una
-            concentración de 12 % y mezclar.
-
-            <div class="nota">
-              <strong>Pendiente:</strong>
-              Confirmar la cantidad de PEG necesaria.
-            </div>
-
-          </li>
-
-          <!-- PASO 13 -->
-          <li>
-            Centrifugar a 13,000 rpm durante
-            20 minutos.
-          </li>
-
-          <!-- PASO 14 -->
-          <li>
-            Agregar PBS 1X.
-
-            <div class="nota">
-              <strong>Pendiente:</strong>
-              Confirmar el volumen de PBS que debe agregarse.
-            </div>
-
-          </li>
-
-        </ol>
-
-      </div>
-
-    </section>
-
-
-    <!-- ================================================= -->
-    <!-- 12. RECURSO COMPLEMENTARIO: GEL DE ACRILAMIDA     -->
-    <!-- ================================================= -->
-
-    <div class="recurso">
-
-      <h3>Recurso complementario</h3>
-
-      <p>
-        Consulta el procedimiento para preparar geles
-        de poliacrilamida y realizar electroforesis
-        de proteínas mediante SDS-PAGE.
-      </p>
-
-      <!--
-        RUTA DEL RECURSO:
-        Cambiar únicamente si el archivo está
-        en otra ubicación del repositorio.
-      -->
-
-      <a
-        class="boton boton-naranja"
-        href="recursos/preparacion-geles.html"
-      >
-        Consultar elaboración de geles de poliacrilamida →
-      </a>
-
-    </div>
-
-
-    <!-- ================================================= -->
-    <!-- 13. REGISTRO DE RESULTADOS                        -->
-    <!-- ================================================= -->
-
-    <section class="seccion" id="resultados">
-
-      <h2>7. Registro de resultados</h2>
-
-      <p>
-        Registrar las observaciones y resultados
-        obtenidos durante la recuperación de proteínas.
-      </p>
-
-      <ul>
-
-        <li>Volumen inicial de muestra.</li>
-
-        <li>Volumen de PBS utilizado.</li>
-
-        <li>Cantidad de PEG agregada en cada etapa.</li>
-
-        <li>Observaciones sobre la formación del pellet.</li>
-
-        <li>Volumen final de la fracción recuperada.</li>
-
-        <li>Observaciones durante las centrifugaciones.</li>
-
-      </ul>
-
-      <!--
-        ESPACIO PARA INCORPORAR:
-
-        - Imágenes experimentales.
-        - Tablas de cuantificación.
-        - Resultados de SDS-PAGE.
-        - Observaciones adicionales.
-      -->
-
-    </section>
-
-
-    <!-- ================================================= -->
-    <!-- 14. CUESTIONARIO                                 -->
-    <!-- ================================================= -->
-
-    <section class="seccion" id="cuestionario">
-
-      <h2>8. Cuestionario</h2>
-
-      <!--
-        AQUÍ SE AGREGARÁN LAS PREGUNTAS DEFINITIVAS.
-        SE CONSERVA LA CLASE ORIGINAL "cuestionario".
-      -->
-
-      <p>
-        Cuestionario pendiente de incorporar.
-      </p>
-
-    </section>
-
-
-    <!-- ================================================= -->
-    <!-- 15. NAVEGACIÓN INFERIOR                           -->
-    <!-- ================================================= -->
-
-    <nav
-      aria-label="Navegación al finalizar"
-      class="navegacion"
-    >
-
-      <a class="boton" href="../index.html">
-        ← Regresar al menú principal
-      </a>
-
-      <a class="boton boton-naranja" href="#procedimiento">
-        ↑ Volver al procedimiento
-      </a>
-
-    </nav>
-
-  </main>
-
-
-  <!-- ================================================== -->
-  <!-- 16. PIE DE PÁGINA                                  -->
-  <!-- ================================================== -->
-
-  <footer>
-
-    <strong>Universidad Anáhuac México</strong><br>
-    Facultad de Ciencias de la Salud<br>
-    Licenciatura en Biotecnología<br>
-    Biotecnología de Especies Animales<br>
-    Dr. Manuel Lara Lozano
-
-  </footer>
-
-</body>
-</html>
+            <tr><td>1</td><td>Juego de micropipetas con base</td></tr>
+            <tr><td>No especificada</td><td>Puntas para micropipeta</td></tr>
+            <tr><td>1</td><td>Frasco de tubos de 1.5 mL</td></tr>
+            <tr><td>1</td><td>Varilla de vidrio</td></tr>
+            <tr><td>2</td><td>Tubos de 15 mL</td></tr>
+            <tr><td>2</td><td>Tubos de 50 mL</td></tr>
+            <tr><td>1</td><td>Embudo</td></tr>
+            <tr><td>No especificada</td><td>Toallas de papel</td></tr
