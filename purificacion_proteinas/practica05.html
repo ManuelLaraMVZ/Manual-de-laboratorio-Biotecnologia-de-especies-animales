@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -9,14 +8,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Práctica 05. Purificación de proteínas de huevo. Manual de Biotecnología de Especies Animales. Universidad Anáhuac México.">
+
+<meta
+    name="description"
+    content="Práctica 05. Purificación de proteínas de huevo. Manual de Biotecnología de Especies Animales. Universidad Anáhuac México."
+>
+
 <title>Práctica 05 | Purificación de proteínas de huevo</title>
 
+
 <!-- ================================================== -->
-<!-- 02. ESTILOS CSS DE LA PRÁCTICA 03                    -->
+<!-- 02. ESTILOS CSS: PLANTILLA DE LA PRÁCTICA 03         -->
 <!-- ================================================== -->
 
 <style>
+
 :root {
     --naranja: #FF5900;
     --naranja-oscuro: #C74600;
@@ -28,8 +34,13 @@
     --borde: #E8E1DA;
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
 
 body {
     margin: 0;
@@ -39,14 +50,19 @@ body {
     line-height: 1.7;
 }
 
-h1, h2, h3 { line-height: 1.3; }
+h1, h2, h3 {
+    line-height: 1.3;
+}
 
 a:focus-visible {
     outline: 3px solid var(--naranja);
     outline-offset: 4px;
 }
 
-/* PORTADA */
+/* =====================================
+   PORTADA
+===================================== */
+
 .hero {
     background: linear-gradient(135deg, #fff 0%, #FFF0E6 100%);
     padding: 40px 20px;
@@ -94,7 +110,10 @@ a:focus-visible {
     margin-top: 20px;
 }
 
-/* CONTENIDO Y NAVEGACIÓN */
+/* =====================================
+   CONTENIDO Y NAVEGACIÓN
+===================================== */
+
 .contenedor {
     max-width: 1050px;
     margin: 35px auto;
@@ -124,11 +143,22 @@ a:focus-visible {
     transition: background .2s;
 }
 
-.boton:hover { background: var(--naranja-oscuro); }
-.boton-naranja { background: var(--naranja-oscuro); }
-.boton-naranja:hover { background: var(--cafe); }
+.boton:hover {
+    background: var(--naranja-oscuro);
+}
 
-/* DATOS GENERALES */
+.boton-naranja {
+    background: var(--naranja-oscuro);
+}
+
+.boton-naranja:hover {
+    background: var(--cafe);
+}
+
+/* =====================================
+   DATOS GENERALES
+===================================== */
+
 .datos-generales {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -157,7 +187,10 @@ a:focus-visible {
     font-size: 16px;
 }
 
-/* SECCIONES */
+/* =====================================
+   SECCIONES
+===================================== */
+
 .seccion {
     background: #fff;
     padding: 30px;
@@ -189,9 +222,14 @@ a:focus-visible {
     margin: 25px 0;
 }
 
-.etapa h3 { margin-top: 0; }
+.etapa h3 {
+    margin-top: 0;
+}
 
-/* PASOS NUMERADOS */
+/* =====================================
+   PASOS NUMERADOS
+===================================== */
+
 .procedimiento {
     list-style: none;
     padding-left: 0;
@@ -226,7 +264,10 @@ a:focus-visible {
     box-shadow: 0 2px 6px #0000001f;
 }
 
-/* RECUADROS */
+/* =====================================
+   RECUADROS
+===================================== */
+
 .nota {
     background: #EAF4FF;
     border-left: 5px solid #2463A5;
@@ -236,7 +277,9 @@ a:focus-visible {
     margin: 20px 0;
 }
 
-.nota strong { color: #164D80; }
+.nota strong {
+    color: #164D80;
+}
 
 .indicaciones {
     background: #F0F7ED;
@@ -252,7 +295,9 @@ a:focus-visible {
     border-radius: 8px;
 }
 
-.seguridad li { margin-bottom: 10px; }
+.seguridad li {
+    margin-bottom: 10px;
+}
 
 .formula {
     background: #F3F4F6;
@@ -266,7 +311,10 @@ a:focus-visible {
     overflow-wrap: anywhere;
 }
 
-/* TABLAS */
+/* =====================================
+   TABLAS
+===================================== */
+
 .tabla-contenedor {
     overflow-x: auto;
     margin: 20px 0;
@@ -294,7 +342,10 @@ tbody tr:nth-child(even) {
     background: #FFF8F3;
 }
 
-/* RECURSO COMPLEMENTARIO */
+/* =====================================
+   RECURSO COMPLEMENTARIO
+===================================== */
+
 .recurso {
     background: #FFF3EB;
     border: 1px solid #FFD8C2;
@@ -309,7 +360,10 @@ tbody tr:nth-child(even) {
     margin-top: 0;
 }
 
-/* CUESTIONARIO */
+/* =====================================
+   CUESTIONARIO
+===================================== */
+
 .cuestionario {
     counter-reset: pregunta;
     list-style: none;
@@ -331,7 +385,10 @@ tbody tr:nth-child(even) {
     font-weight: bold;
 }
 
-/* PIE DE PÁGINA */
+/* =====================================
+   PIE DE PÁGINA
+===================================== */
+
 footer {
     background: #fff;
     text-align: center;
@@ -341,7 +398,10 @@ footer {
     border-top: 3px solid var(--naranja);
 }
 
-/* MÓVILES */
+/* =====================================
+   MÓVILES
+===================================== */
+
 @media (max-width: 600px) {
     .hero { padding: 30px 15px; }
     .logo-universidad { max-width: 200px; max-height: 95px; }
@@ -368,6 +428,7 @@ footer {
     html { scroll-behavior: auto; }
     .boton { transition: none; }
 }
+
 </style>
 </head>
 
@@ -379,22 +440,34 @@ footer {
 
 <header class="hero">
 
-../logo-anahuac.png
+    <img
+        src="../logo-anahuac.png"
+        alt="Logotipo Universidad Anáhuac México"
+        class="logo-universidad"
+    >
 
-<span class="etiqueta">UNIVERSIDAD ANÁHUAC MÉXICO</span>
+    <span class="etiqueta">
+        UNIVERSIDAD ANÁHUAC MÉXICO
+    </span>
 
-<h1>Práctica 05<br>Purificación de proteínas de huevo</h1>
+    <h1>
+        Práctica 05<br>
+        Purificación de proteínas de huevo
+    </h1>
 
-<p class="subtitulo">Purificación de proteínas de origen animal</p>
+    <p class="subtitulo">
+        Purificación de proteínas de origen animal
+    </p>
 
-<p class="institucion">
-Facultad de Ciencias de la Salud<br>
-Licenciatura en Biotecnología<br>
-Biotecnología de Especies Animales<br>
-Dr. Manuel Lara Lozano
-</p>
+    <p class="institucion">
+        Facultad de Ciencias de la Salud<br>
+        Licenciatura en Biotecnología<br>
+        Biotecnología de Especies Animales<br>
+        Dr. Manuel Lara Lozano
+    </p>
 
 </header>
+
 
 <main class="contenedor">
 
@@ -404,23 +477,24 @@ Dr. Manuel Lara Lozano
 
 <nav class="navegacion" aria-label="Navegación de la práctica">
 
-#seguridad
-Leer precauciones ↓
-</a>
+    <a class="boton boton-naranja" href="#seguridad">
+        Leer precauciones ↓
+    </a>
 
-../index.html
-← Regresar al menú principal
-</a>
+    <a class="boton" href="../index.html">
+        ← Regresar al menú principal
+    </a>
 
-#procedimiento
-Consultar procedimiento ↓
-</a>
+    <a class="boton boton-naranja" href="#procedimiento">
+        Consultar procedimiento ↓
+    </a>
 
-#resultados
-Registro de resultados ↓
-</a>
+    <a class="boton" href="#resultados">
+        Registro de resultados ↓
+    </a>
 
 </nav>
+
 
 <!-- ================================================== -->
 <!-- 05. DATOS GENERALES                                 -->
@@ -428,81 +502,89 @@ Registro de resultados ↓
 
 <div class="datos-generales">
 
-<div class="dato">
-<span>Sesión 1</span>
-<strong>20 de octubre</strong>
+    <div class="dato">
+        <span>Sesión 1</span>
+        <strong>20 de octubre</strong>
+    </div>
+
+    <div class="dato">
+        <span>Tipo de práctica</span>
+        <strong>Experimental</strong>
+    </div>
+
+    <div class="dato">
+        <span>Muestra</span>
+        <strong>Yema de huevo</strong>
+    </div>
+
+    <div class="dato">
+        <span>Método</span>
+        <strong>Precipitación con PEG 6000</strong>
+    </div>
+
+    <div class="dato">
+        <span>Actividad</span>
+        <strong>Recuperación de proteínas</strong>
+    </div>
+
 </div>
 
-<div class="dato">
-<span>Tipo de práctica</span>
-<strong>Experimental</strong>
-</div>
-
-<div class="dato">
-<span>Muestra</span>
-<strong>Yema de huevo</strong>
-</div>
-
-<div class="dato">
-<span>Método</span>
-<strong>Precipitación con PEG 6000</strong>
-</div>
-
-<div class="dato">
-<span>Actividad</span>
-<strong>Recuperación de proteínas</strong>
-</div>
-
-</div>
 
 <!-- ================================================== -->
-<!-- 06. SEGURIDAD                                       -->
+<!-- 06. CONSIDERACIONES DE SEGURIDAD                    -->
 <!-- ================================================== -->
 
 <section class="seccion" id="seguridad">
 
-<h2>1. Consideraciones de seguridad</h2>
+    <h2>1. Consideraciones de seguridad</h2>
 
-<div class="seguridad">
-<ul>
-<li>Utilizar bata, guantes y lentes de seguridad.</li>
-<li>Manipular cuidadosamente el material de vidrio y los tubos de centrifugación.</li>
-<li>Equilibrar correctamente los tubos antes de centrifugar.</li>
-<li>Utilizar rotores y adaptadores compatibles con los tubos de 15 y 50 mL.</li>
-<li>No abrir la centrífuga mientras el rotor se encuentre en movimiento.</li>
-<li>Manipular los reactivos conforme a sus fichas de seguridad y las indicaciones institucionales.</li>
-<li>Disponer los residuos químicos y biológicos conforme a las normas institucionales.</li>
-</ul>
-</div>
+    <div class="seguridad">
+        <ul>
+            <li>Utilizar bata, guantes y lentes de seguridad.</li>
+            <li>Manipular cuidadosamente el material de vidrio y los tubos de centrifugación.</li>
+            <li>Equilibrar correctamente los tubos antes de centrifugar.</li>
+            <li>Utilizar rotores y adaptadores compatibles con los tubos de 15 y 50 mL.</li>
+            <li>No abrir la centrífuga mientras el rotor se encuentre en movimiento.</li>
+            <li>Manipular los reactivos conforme a sus fichas de seguridad y las indicaciones institucionales.</li>
+            <li>Disponer los residuos químicos y biológicos conforme a las normas institucionales.</li>
+        </ul>
+    </div>
 
 </section>
 
+
 <!-- ================================================== -->
-<!-- 07. INDICACIONES                                    -->
+<!-- 07. INDICACIONES ANTES DE INICIAR                   -->
 <!-- ================================================== -->
 
 <section class="seccion" id="indicaciones">
 
-<h2>2. Indicaciones antes de iniciar</h2>
+    <h2>2. Indicaciones antes de iniciar</h2>
 
-<div class="indicaciones">
+    <div class="indicaciones">
 
-<p>
-<strong>Indicaciones importantes:</strong>
-Organizar los materiales, identificar los tubos y verificar la disponibilidad de los reactivos antes de iniciar.
-</p>
+        <p>
+            <strong>Indicaciones importantes:</strong>
+            Organizar los materiales, identificar los tubos
+            y verificar la disponibilidad de los reactivos
+            antes de iniciar.
+        </p>
 
-<p>
-Enfriar previamente la centrífuga a <strong>4 °C</strong>.
-</p>
+        <p>
+            Enfriar previamente la centrífuga a
+            <strong>4 °C</strong>.
+        </p>
 
-<p>
-Verificar la disponibilidad de PBS 1X, polietilenglicol 6000 (PEG 6000), tubos de centrifugación y material de filtración.
-</p>
+        <p>
+            Verificar la disponibilidad de PBS 1X,
+            polietilenglicol 6000 (PEG 6000),
+            tubos de centrifugación y material de filtración.
+        </p>
 
-</div>
+    </div>
 
 </section>
+
 
 <!-- ================================================== -->
 <!-- 08. OBJETIVO                                        -->
@@ -510,381 +592,456 @@ Verificar la disponibilidad de PBS 1X, polietilenglicol 6000 (PEG 6000), tubos d
 
 <section class="seccion" id="objetivo">
 
-<h2>3. Objetivo</h2>
+    <h2>3. Objetivo</h2>
 
-<p>
-Recuperar y concentrar proteínas presentes en la yema de huevo mediante etapas de tratamiento con polietilenglicol 6000 (PEG 6000), separación por centrifugación y resuspensión en PBS 1X.
-</p>
+    <p>
+        Recuperar y concentrar proteínas presentes en la yema
+        de huevo mediante etapas de tratamiento con
+        polietilenglicol 6000 (PEG 6000), separación por
+        centrifugación y resuspensión en PBS 1X.
+    </p>
 
 </section>
 
+
 <!-- ================================================== -->
-<!-- 09. FUNDAMENTO TEÓRICO                               -->
+<!-- 09. FUNDAMENTO TEÓRICO                              -->
 <!-- ================================================== -->
 
 <section class="seccion" id="fundamento">
 
-<h2>4. Fundamento teórico</h2>
+    <h2>4. Fundamento teórico</h2>
 
-<p>
-La recuperación de proteínas a partir de yema de huevo puede realizarse mediante procedimientos de separación y precipitación que aprovechan las diferencias de solubilidad de sus componentes.
-</p>
+    <p>
+        La recuperación de proteínas a partir de yema de huevo
+        puede realizarse mediante procedimientos de separación
+        y precipitación que aprovechan las diferencias de
+        solubilidad de sus componentes.
+    </p>
 
-<p>
-El polietilenglicol (PEG) modifica las condiciones de solubilidad de las macromoléculas. Su incorporación a distintas concentraciones permite obtener fracciones que pueden separarse mediante centrifugación.
-</p>
+    <p>
+        El polietilenglicol (PEG) modifica las condiciones de
+        solubilidad de las macromoléculas. Su incorporación
+        a distintas concentraciones permite obtener fracciones
+        que pueden separarse mediante centrifugación.
+    </p>
 
-<p>
-El PBS 1X proporciona un medio amortiguado para la suspensión y recuperación de las fracciones obtenidas durante el procedimiento.
-</p>
+    <p>
+        El PBS 1X proporciona un medio amortiguado para la
+        suspensión y recuperación de las fracciones obtenidas
+        durante el procedimiento.
+    </p>
 
 </section>
 
+
 <!-- ================================================== -->
-<!-- 10. MATERIALES Y REACTIVOS                           -->
+<!-- 10. MATERIALES, EQUIPO Y REACTIVOS                  -->
 <!-- ================================================== -->
 
 <section class="seccion" id="materiales">
 
-<h2>5. Materiales, equipo y reactivos</h2>
+    <h2>5. Materiales, equipo y reactivos</h2>
 
-<!-- 10.1 MATERIAL POR EQUIPO -->
+    <!-- 10.1 MATERIAL POR EQUIPO -->
 
-<h3>5.1. Material y equipo por equipo</h3>
+    <h3>5.1. Material y equipo por equipo</h3>
 
-<div class="tabla-contenedor">
-<table>
-<thead>
-<tr>
-<th>Cantidad</th>
-<th>Descripción</th>
-</tr>
-</thead>
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cantidad</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
 
-<tbody>
-<tr><td>1</td><td>Juego de micropipetas con base</td></tr>
-<tr><td>Según necesidad</td><td>Puntas para micropipeta</td></tr>
-<tr><td>1</td><td>Frasco de tubos de 1.5 mL</td></tr>
-<tr><td>1</td><td>Varilla de vidrio</td></tr>
-<tr><td>2</td><td>Tubos de 15 mL</td></tr>
-<tr><td>2</td><td>Tubos de 50 mL</td></tr>
-<tr><td>1</td><td>Embudo</td></tr>
-<tr><td>Según necesidad</td><td>Toallas de papel</td></tr>
-<tr><td>3</td><td>Hojas de papel filtro</td></tr>
-<tr><td>1</td><td>Charola para pesar</td></tr>
-<tr><td>1</td><td>Espátula de metal</td></tr>
-<tr><td>1</td><td>Vaso de precipitado de 50 mL</td></tr>
-<tr><td>1</td><td>Vaso de precipitado de 100 mL</td></tr>
-<tr><td>1</td><td>Gradilla para tubos de 15 y 50 mL</td></tr>
-</tbody>
-</table>
-</div>
+            <tbody>
+                <tr><td>1</td><td>Juego de micropipetas con base</td></tr>
+                <tr><td>No especificada</td><td>Puntas para micropipeta</td></tr>
+                <tr><td>1</td><td>Frasco de tubos de 1.5 mL</td></tr>
+                <tr><td>1</td><td>Varilla de vidrio</td></tr>
+                <tr><td>2</td><td>Tubos de 15 mL</td></tr>
+                <tr><td>2</td><td>Tubos de 50 mL</td></tr>
+                <tr><td>1</td><td>Embudo</td></tr>
+                <tr><td>No especificada</td><td>Toallas de papel</td></tr>
+                <tr><td>3</td><td>Hojas de papel filtro</td></tr>
+                <tr><td>1</td><td>Charola para pesar</td></tr>
+                <tr><td>1</td><td>Espátula de metal</td></tr>
+                <tr><td>1</td><td>Vaso de precipitado de 50 mL</td></tr>
+                <tr><td>1</td><td>Vaso de precipitado de 100 mL</td></tr>
+                <tr><td>1</td><td>Gradilla para tubos de 15 y 50 mL</td></tr>
+            </tbody>
+        </table>
+    </div>
 
-<!-- 10.2 REACTIVOS POR EQUIPO -->
 
-<h3>5.2. Reactivos y soluciones por equipo</h3>
+    <!-- 10.2 REACTIVOS POR EQUIPO -->
 
-<div class="tabla-contenedor">
-<table>
-<thead>
-<tr>
-<th>Cantidad</th>
-<th>Reactivo</th>
-</tr>
-</thead>
+    <h3>5.2. Reactivos y soluciones por equipo</h3>
 
-<tbody>
-<tr><td>50 mL</td><td>PBS 1X</td></tr>
-<tr><td>Según necesidad</td><td>Agua destilada</td></tr>
-</tbody>
-</table>
-</div>
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cantidad</th>
+                    <th>Reactivo</th>
+                </tr>
+            </thead>
 
-<!-- 10.3 EQUIPO POR GRUPO -->
+            <tbody>
+                <tr><td>50 mL</td><td>PBS 1X</td></tr>
+                <tr><td>No especificada</td><td>Agua destilada</td></tr>
+            </tbody>
+        </table>
+    </div>
 
-<h3>5.3. Material y equipo por grupo</h3>
 
-<div class="tabla-contenedor">
-<table>
-<thead>
-<tr>
-<th>Cantidad</th>
-<th>Descripción</th>
-</tr>
-</thead>
+    <!-- 10.3 MATERIAL POR GRUPO -->
 
-<tbody>
-<tr><td>1</td><td>Agitador horizontal</td></tr>
-<tr><td>1</td><td>Centrífuga para tubos de 15 y 50 mL</td></tr>
-<tr><td>1</td><td>Balanza y adaptadores para tubos</td></tr>
-<tr><td>2</td><td>Básculas</td></tr>
-<tr><td>3</td><td>Vórtex</td></tr>
-</tbody>
-</table>
-</div>
+    <h3>5.3. Material y equipo por grupo</h3>
 
-<!-- 10.4 REACTIVOS POR GRUPO -->
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cantidad</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
 
-<h3>5.4. Reactivos y soluciones por grupo</h3>
+            <tbody>
+                <tr><td>1</td><td>Agitador horizontal</td></tr>
+                <tr><td>1</td><td>Centrífuga para tubos de 15 y 50 mL</td></tr>
+                <tr><td>1</td><td>Balanza y adaptadores para tubos</td></tr>
+                <tr><td>2</td><td>Básculas</td></tr>
+                <tr><td>3</td><td>Vórtex</td></tr>
+            </tbody>
+        </table>
+    </div>
 
-<div class="tabla-contenedor">
-<table>
-<thead>
-<tr>
-<th>Cantidad</th>
-<th>Reactivo</th>
-</tr>
-</thead>
 
-<tbody>
-<tr><td>Según necesidad</td><td>Hipoclorito para lavar material</td></tr>
-<tr><td>Según necesidad</td><td>Polietilenglicol 6000 (PEG 6000)</td></tr>
-</tbody>
-</table>
-</div>
+    <!-- 10.4 REACTIVOS POR GRUPO -->
 
-<div class="nota">
-<strong>Observación:</strong>
-Enfriar la centrífuga previamente a 4 °C.
-</div>
+    <h3>5.4. Reactivos y soluciones por grupo</h3>
+
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cantidad</th>
+                    <th>Reactivo</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>No especificada</td>
+                    <td>Hipoclorito para lavar material</td>
+                </tr>
+
+                <tr>
+                    <td>No especificada</td>
+                    <td>Polietilenglicol 6000 (PEG 6000)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="nota">
+        <strong>Observación:</strong>
+        Enfriar la centrífuga previamente a 4 °C.
+    </div>
 
 </section>
 
+
 <!-- ================================================== -->
-<!-- 11. PROCEDIMIENTO EXPERIMENTAL                       -->
+<!-- 11. PROCEDIMIENTO EXPERIMENTAL                      -->
 <!-- ================================================== -->
 
 <section class="seccion" id="procedimiento">
 
-<h2>6. Procedimiento experimental</h2>
+    <h2>6. Procedimiento experimental</h2>
 
-<div class="etapa">
+    <div class="etapa">
 
-<h3>6.1. Sesión 1. Recuperación de proteínas</h3>
+        <h3>6.1. Sesión 1. Recuperación de proteínas</h3>
 
-<p><strong>Fecha:</strong> 20 de octubre</p>
+        <p>
+            <strong>Fecha:</strong> 20 de octubre
+        </p>
 
-<ol class="procedimiento">
+        <ol class="procedimiento">
 
-<!-- PASO 1 -->
-<li>Extraer y rodar la yema de un huevo.</li>
+            <!-- PASO 1 -->
+            <li>
+                Extraer y rodar la yema de un huevo.
+            </li>
 
-<!-- PASO 2 -->
-<li>Colocar la yema en un tubo de 50 mL.</li>
+            <!-- PASO 2 -->
+            <li>
+                Colocar la yema en un tubo de 50 mL.
+            </li>
 
-<!-- PASO 3 -->
-<li>
-Colocar 2 volúmenes de PBS y 3.5 % de polietilenglicol.
+            <!-- PASO 3 -->
+            <li>
+                Colocar 2 volúmenes de PBS y 3.5 %
+                de polietilenglicol.
 
-<div class="nota">
-<strong>Datos del procedimiento:</strong>
-<ul>
-<li>30 mL de PBS.</li>
-<li>1.5 g de polietilenglicol.</li>
-<li>Volumen total indicado: 45 mL.</li>
-</ul>
-<strong>Pendiente de verificar:</strong>
-La relación entre el volumen de PBS, la masa de PEG y el volumen final.
-</div>
-</li>
+                <div class="nota">
+                    <strong>Datos del procedimiento:</strong>
 
-<!-- PASO 4 -->
-<li>Mezclar durante 30 segundos.</li>
+                    <ul>
+                        <li>30 mL de PBS.</li>
+                        <li>1.5 g de polietilenglicol.</li>
+                        <li>Volumen total indicado: 45 mL.</li>
+                    </ul>
 
-<!-- PASO 5 -->
-<li>Centrifugar a 4,800 rpm, a 4 °C, durante 8 minutos.</li>
+                    <strong>Pendiente de verificar:</strong>
+                    La relación entre el volumen de PBS,
+                    la masa de PEG y el volumen final.
+                </div>
+            </li>
 
-<!-- PASO 6 -->
-<li>Transferir el sobrenadante a un tubo con papel filtro.</li>
+            <!-- PASO 4 -->
+            <li>
+                Mezclar durante 30 segundos.
+            </li>
 
-<!-- PASO 7 -->
-<li>
-Agregar polietilenglicol hasta alcanzar una concentración de 8.5 %.
+            <!-- PASO 5 -->
+            <li>
+                Centrifugar a 4,800 rpm, a 4 °C,
+                durante 8 minutos.
+            </li>
 
-<div class="nota">
-<strong>Pendiente:</strong>
-Confirmar la cantidad de PEG que debe agregarse.
-</div>
-</li>
+            <!-- PASO 6 -->
+            <li>
+                Transferir el sobrenadante a un tubo
+                con papel filtro.
+            </li>
 
-<!-- PASO 8 -->
-<li>
-Mezclar y centrifugar durante 15 minutos a 4 °C.
+            <!-- PASO 7 -->
+            <li>
+                Agregar polietilenglicol hasta alcanzar
+                una concentración de 8.5 %.
 
-<div class="nota">
-<strong>Pendiente:</strong>
-Confirmar la velocidad de centrifugación.
-</div>
-</li>
+                <div class="nota">
+                    <strong>Pendiente:</strong>
+                    Confirmar la cantidad de PEG que debe agregarse.
+                </div>
+            </li>
 
-<!-- PASO 9 -->
-<li>Agregar 1 mL de PBS 1X.</li>
+            <!-- PASO 8 -->
+            <li>
+                Mezclar y centrifugar durante
+                15 minutos a 4 °C.
 
-<!-- PASO 10 -->
-<li>Mezclar y fragmentar el pellet.</li>
+                <div class="nota">
+                    <strong>Pendiente:</strong>
+                    Confirmar la velocidad de centrifugación.
+                </div>
+            </li>
 
-<!-- PASO 11 -->
-<li>Agregar 9 mL de PBS.</li>
+            <!-- PASO 9 -->
+            <li>
+                Agregar 1 mL de PBS 1X.
+            </li>
 
-<!-- PASO 12 -->
-<li>
-Agregar polietilenglicol hasta una concentración de 12 % y mezclar.
+            <!-- PASO 10 -->
+            <li>
+                Mezclar y fragmentar el pellet.
+            </li>
 
-<div class="nota">
-<strong>Pendiente:</strong>
-Confirmar la cantidad de PEG necesaria.
-</div>
-</li>
+            <!-- PASO 11 -->
+            <li>
+                Agregar 9 mL de PBS.
+            </li>
 
-<!-- PASO 13 -->
-<li>Centrifugar a 13,000 rpm durante 20 minutos.</li>
+            <!-- PASO 12 -->
+            <li>
+                Agregar polietilenglicol hasta una
+                concentración de 12 % y mezclar.
 
-<!-- PASO 14 -->
-<li>
-Agregar PBS 1X.
+                <div class="nota">
+                    <strong>Pendiente:</strong>
+                    Confirmar la cantidad de PEG necesaria.
+                </div>
+            </li>
 
-<div class="nota">
-<strong>Pendiente:</strong>
-Confirmar el volumen de PBS que debe agregarse.
-</div>
-</li>
+            <!-- PASO 13 -->
+            <li>
+                Centrifugar a 13,000 rpm durante
+                20 minutos.
+            </li>
 
-</ol>
-</div>
+            <!-- PASO 14 -->
+            <li>
+                Agregar PBS 1X.
+
+                <div class="nota">
+                    <strong>Pendiente:</strong>
+                    Confirmar el volumen de PBS que debe agregarse.
+                </div>
+            </li>
+
+        </ol>
+
+    </div>
 
 </section>
 
+
 <!-- ================================================== -->
-<!-- 12. RECURSO COMPLEMENTARIO SDS-PAGE                  -->
+<!-- 12. RECURSO COMPLEMENTARIO SDS-PAGE                 -->
 <!-- ================================================== -->
 
 <div class="recurso">
 
-<h3>Recurso complementario</h3>
+    <h3>Recurso complementario</h3>
 
-<p>
-Consulta el procedimiento para elaborar geles de poliacrilamida y analizar las fracciones de proteínas mediante electroforesis SDS-PAGE.
-</p>
+    <p>
+        Consulta el procedimiento para elaborar geles
+        de poliacrilamida y analizar las fracciones
+        de proteínas mediante electroforesis SDS-PAGE.
+    </p>
 
-<!--
-RUTA DEL RECURSO:
-Se conserva la estructura del enlace de la Práctica 03.
-Verificar dónde está alojado el archivo de SDS-PAGE.
--->
+    <!--
+        RUTA DEL RECURSO:
+        Esta ruta supone que el recurso está en:
+        repositorio/recursos/preparacion-geles.html
 
-recursos/preparacion-geles.html
-Consultar elaboración de geles de poliacrilamida →
-</a>
+        Si se encuentra en otra carpeta,
+        cambiar únicamente el valor de href.
+    -->
+
+    <a
+        class="boton boton-naranja"
+        href="../recursos/preparacion-geles.html"
+    >
+        Consultar elaboración de geles de poliacrilamida →
+    </a>
 
 </div>
 
+
 <!-- ================================================== -->
-<!-- 13. REGISTRO DE RESULTADOS                           -->
+<!-- 13. REGISTRO DE RESULTADOS                          -->
 <!-- ================================================== -->
 
 <section class="seccion" id="resultados">
 
-<h2>7. Registro de resultados</h2>
+    <h2>7. Registro de resultados</h2>
 
-<p>
-Registrar los volúmenes utilizados y las observaciones de las etapas de recuperación de proteínas.
-</p>
+    <p>
+        Registrar los volúmenes utilizados y las observaciones
+        de las etapas de recuperación de proteínas.
+    </p>
 
-<div class="tabla-contenedor">
-<table>
-<thead>
-<tr>
-<th>Etapa</th>
-<th>Concentración de PEG</th>
-<th>Volumen de PBS</th>
-<th>Observaciones</th>
-</tr>
-</thead>
+    <div class="tabla-contenedor">
+        <table>
 
-<tbody>
-<tr>
-<td>Primera separación</td>
-<td>3.5 %</td>
-<td>30 mL</td>
-<td></td>
-</tr>
+            <thead>
+                <tr>
+                    <th>Etapa</th>
+                    <th>Concentración de PEG</th>
+                    <th>Volumen de PBS</th>
+                    <th>Observaciones</th>
+                </tr>
+            </thead>
 
-<tr>
-<td>Segunda separación</td>
-<td>8.5 %</td>
-<td></td>
-<td></td>
-</tr>
+            <tbody>
+                <tr>
+                    <td>Primera separación</td>
+                    <td>3.5 %</td>
+                    <td>30 mL</td>
+                    <td></td>
+                </tr>
 
-<tr>
-<td>Tercera separación</td>
-<td>12 %</td>
-<td>10 mL (1 + 9 mL)</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-</div>
+                <tr>
+                    <td>Segunda separación</td>
+                    <td>8.5 %</td>
+                    <td></td>
+                    <td></td>
+                </tr>
 
-<p>
-Registrar la apariencia del pellet, el volumen final de la fracción recuperada y las observaciones durante las centrifugaciones.
-</p>
+                <tr>
+                    <td>Tercera separación</td>
+                    <td>12 %</td>
+                    <td>10 mL (1 + 9 mL)</td>
+                    <td></td>
+                </tr>
+            </tbody>
 
-<!--
-ESPACIO PARA AGREGAR POSTERIORMENTE:
-- Imágenes experimentales.
-- Resultados de SDS-PAGE.
-- Datos de cuantificación.
--->
+        </table>
+    </div>
+
+    <p>
+        Registrar la apariencia del pellet, el volumen final
+        de la fracción recuperada y las observaciones durante
+        las centrifugaciones.
+    </p>
+
+    <!--
+        ESPACIO PARA INCORPORAR POSTERIORMENTE:
+        - Imágenes experimentales.
+        - Resultados de SDS-PAGE.
+        - Datos de cuantificación.
+    -->
 
 </section>
 
+
 <!-- ================================================== -->
-<!-- 14. CUESTIONARIO                                    -->
+<!-- 14. CUESTIONARIO                                   -->
 <!-- ================================================== -->
 
 <section class="seccion" id="cuestionario">
 
-<h2>8. Cuestionario</h2>
+    <h2>8. Cuestionario</h2>
 
-<!--
-PENDIENTE:
-Incorporar las preguntas definitivas.
-Se conserva la estructura de la plantilla original.
--->
+    <!--
+        PENDIENTE:
+        Incorporar las preguntas definitivas
+        de la Práctica 05.
+    -->
 
-<p>Cuestionario pendiente de incorporar.</p>
+    <p>
+        Cuestionario pendiente de incorporar.
+    </p>
 
 </section>
 
+
 <!-- ================================================== -->
-<!-- 15. NAVEGACIÓN INFERIOR                             -->
+<!-- 15. NAVEGACIÓN INFERIOR                            -->
 <!-- ================================================== -->
 
 <nav class="navegacion" aria-label="Navegación al finalizar">
 
-../index.html
-← Regresar al menú principal
-</a>
+    <a class="boton" href="../index.html">
+        ← Regresar al menú principal
+    </a>
 
-#procedimiento
-↑ Volver al procedimiento
-</a>
+    <a class="boton boton-naranja" href="#procedimiento">
+        ↑ Volver al procedimiento
+    </a>
 
 </nav>
 
 </main>
 
+
 <!-- ================================================== -->
-<!-- 16. PIE DE PÁGINA                                   -->
+<!-- 16. PIE DE PÁGINA                                  -->
 <!-- ================================================== -->
 
 <footer>
-<strong>Universidad Anáhuac México</strong><br>
-Facultad de Ciencias de la Salud<br>
-Licenciatura en Biotecnología<br>
-Biotecnología de Especies Animales<br>
-Dr. Manuel Lara Lozano
+    <strong>Universidad Anáhuac México</strong><br>
+    Facultad de Ciencias de la Salud<br>
+    Licenciatura en Biotecnología<br>
+    Biotecnología de Especies Animales<br>
+    Dr. Manuel Lara Lozano
 </footer>
 
 </body>
