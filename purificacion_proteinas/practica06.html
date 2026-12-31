@@ -238,4 +238,574 @@
       margin: 25px 0;
     }
 
-    /* PASOS
+    /* PASOS EXPERIMENTALES */
+
+    .procedimiento {
+      list-style: none;
+      counter-reset: paso;
+      padding-left: 0;
+    }
+
+    .procedimiento > li {
+      counter-increment: paso;
+      position: relative;
+      background: #FFF8F3;
+      border-left: 5px solid var(--naranja);
+      border-radius: 9px;
+      padding: 20px 20px 20px 65px;
+      margin: 15px 0;
+    }
+
+    .procedimiento > li::before {
+      content: counter(paso);
+      position: absolute;
+      left: 17px;
+      top: 18px;
+      background: var(--naranja);
+      color: white;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    /* IMÁGENES */
+
+    .imagen-paso {
+      margin: 20px auto;
+      text-align: center;
+      max-width: 650px;
+    }
+
+    .imagen-paso img {
+      display: block;
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      background: #F4F4F4;
+      border-radius: 10px;
+      border: 1px solid #DDD;
+      padding: 8px;
+    }
+
+    .imagen-paso figcaption {
+      color: #666;
+      font-size: 13px;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    /* RECURSOS COMPLEMENTARIOS */
+
+    .recurso {
+      background: #FFF3EB;
+      border: 1px solid #FFD8C2;
+      border-radius: 12px;
+      padding: 25px;
+      margin: 25px 0;
+      text-align: center;
+    }
+
+    .recurso h3 {
+      color: var(--cafe);
+      margin-top: 0;
+    }
+
+    .recurso-editor {
+      background: #FFF8F3;
+      border: 1px solid #F4D2BF;
+      border-left: 5px solid var(--naranja);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 25px 0;
+    }
+
+    .recurso-editor h3 {
+      margin-top: 0;
+    }
+
+    .recurso-editor small {
+      display: block;
+      margin-top: 12px;
+      color: #61554e;
+    }
+
+    /* PIE DE PÁGINA */
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #777;
+      font-size: 13px;
+      background: white;
+      border-top: 3px solid var(--naranja);
+    }
+
+    /* MÓVILES */
+
+    @media(max-width:600px) {
+      .contenedor { padding: 0 15px; }
+      .contenido { padding: 20px; }
+      .navegacion-practicas { padding: 20px; }
+      .botones { grid-template-columns: 1fr; }
+      .boton-menu { min-height: 60px; width: 100%; }
+      .boton-principal { width: 100%; }
+      .procedimiento > li { padding: 65px 15px 18px; }
+      .procedimiento > li::before { top: 15px; left: 15px; }
+      table { font-size: 13px; }
+    }
+
+    @media print {
+      body { background: white; }
+      .contenedor { margin: 0; max-width: 100%; }
+      .navegacion-practicas, .menu-principal, footer {
+        display: none;
+      }
+      .contenido { box-shadow: none; }
+      .imagen-paso { break-inside: avoid; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html { scroll-behavior: auto; }
+      .boton-menu { transition: none; }
+      .boton-menu:hover { transform: none; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- ====================================== -->
+<!-- 03. ENCABEZADO                         -->
+<!-- ====================================== -->
+
+<header>
+  <h1>Práctica 06. Purificación de proteínas mediante punto isoeléctrico</h1>
+  <p>Biotecnología de Especies Animales | Universidad Anáhuac México</p>
+</header>
+
+<main class="contenedor">
+
+<!-- ====================================== -->
+<!-- 04. NAVEGACIÓN SUPERIOR                -->
+<!-- ====================================== -->
+
+<nav class="navegacion-practicas" aria-label="Navegación de la práctica">
+
+  <h3>Regresar a un evento previo</h3>
+
+  <div class="botones">
+
+    <a href="practica05.html" class="boton-menu">
+      ← Práctica 05: Purificación de proteínas de huevo
+    </a>
+
+    <a href="../index.html" class="boton-menu">
+      ← Regresar al menú principal
+    </a>
+
+  </div>
+
+</nav>
+
+<!-- ====================================== -->
+<!-- 05. CONSIDERACIONES DE SEGURIDAD       -->
+<!-- ====================================== -->
+
+<section class="contenido">
+
+  <h2>1. Consideraciones de seguridad</h2>
+
+  <div class="seguridad">
+    <ul>
+      <li>Utilizar bata, guantes y lentes de seguridad.</li>
+      <li>Manipular el ácido acético y el etanol conforme a sus fichas de seguridad.</li>
+      <li>Utilizar con precaución la placa térmica y el material de vidrio.</li>
+      <li>Equilibrar los tubos antes de centrifugar.</li>
+      <li>Desechar los residuos conforme a las indicaciones institucionales.</li>
+    </ul>
+  </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- 06. INDICACIONES ANTES DE INICIAR      -->
+<!-- ====================================== -->
+
+<section class="contenido">
+
+  <h2>2. Indicaciones antes de iniciar</h2>
+
+  <div class="indicaciones">
+
+    <p>
+      <strong>Indicaciones importantes:</strong>
+      Organizar los materiales, identificar los tubos y verificar la disponibilidad de los reactivos antes de comenzar.
+    </p>
+
+    <p>
+      Comprobar que se dispone de las tiras reactivas de pH, el material de filtración, la centrífuga y la placa térmica.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- 07. OBJETIVO                           -->
+<!-- ====================================== -->
+
+<section class="contenido">
+
+  <h2>3. Objetivo</h2>
+
+  <p>
+    Separar proteínas presentes en una muestra de leche mediante precipitación por ajuste de pH hacia su punto isoeléctrico, y preparar las fracciones recuperadas para su posterior análisis mediante SDS-PAGE.
+  </p>
+
+</section>
+
+<!-- ====================================== -->
+<!-- 08. FUNDAMENTO TEÓRICO                 -->
+<!-- ====================================== -->
+
+<section class="contenido">
+
+  <h2>4. Fundamento teórico</h2>
+
+  <p>
+    El punto isoeléctrico (pI) es el valor de pH al cual una proteína presenta una carga neta aproximadamente igual a cero. En estas condiciones, algunas proteínas disminuyen su solubilidad y pueden precipitar.
+  </p>
+
+  <p>
+    La precipitación por punto isoeléctrico permite separar fracciones proteicas de una muestra de leche mediante el ajuste del pH. Posteriormente, las fracciones recuperadas pueden analizarse mediante electroforesis SDS-PAGE.
+  </p>
+
+</section>
+
+<!-- ====================================== -->
+<!-- 09. MATERIALES Y REACTIVOS             -->
+<!-- ====================================== -->
+
+<section class="contenido" id="materiales">
+
+  <h2>5. Materiales, equipo y reactivos</h2>
+
+  <!-- MATERIAL POR EQUIPO -->
+
+  <h3>5.1. Material y equipo por equipo</h3>
+
+  <div class="tabla-scroll">
+    <table>
+      <thead>
+        <tr><th>Cantidad</th><th>Descripción</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Varilla de vidrio</td></tr>
+        <tr><td>1</td><td>Frasco de tubos de 1.5 mL</td></tr>
+        <tr><td>2</td><td>Papel filtro</td></tr>
+        <tr><td>1</td><td>Embudo</td></tr>
+        <tr><td>1</td><td>Caja de Petri de vidrio</td></tr>
+        <tr><td>2</td><td>Tubos de 50 mL</td></tr>
+        <tr><td>3</td><td>Pipetas Pasteur desechables</td></tr>
+        <tr><td>1</td><td>Placa térmica (parrilla eléctrica)</td></tr>
+        <tr><td>1</td><td>Termómetro</td></tr>
+        <tr><td>1</td><td>Vaso de precipitados de 50 mL</td></tr>
+        <tr><td>1</td><td>Vaso de precipitados de 100 mL</td></tr>
+        <tr><td>1</td><td>Gradilla para tubos de 1.5 mL</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- REACTIVOS POR EQUIPO -->
+
+  <h3>5.2. Reactivos y soluciones por equipo</h3>
+
+  <div class="tabla-scroll">
+    <table>
+      <thead>
+        <tr><th>Cantidad</th><th>Reactivo o solución</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Piseta con etanol al 70 %</td></tr>
+        <tr><td>20 mL</td><td>Ácido acético al 50 % (grado reactivo)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- MATERIAL POR GRUPO -->
+
+  <h3>5.3. Material y equipo por grupo</h3>
+
+  <div class="tabla-scroll">
+    <table>
+      <thead>
+        <tr><th>Cantidad</th><th>Descripción</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Balanza para nivelar tubos</td></tr>
+        <tr><td>2</td><td>Básculas</td></tr>
+        <tr><td>1</td><td>Centrífuga para tubos de 50 mL</td></tr>
+        <tr><td>1</td><td>Paquete de tiras reactivas de pH</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- REACTIVOS POR GRUPO -->
+
+  <h3>5.4. Reactivos y soluciones por grupo</h3>
+
+  <p>No se especificaron reactivos adicionales por grupo.</p>
+
+</section>
+
+<!-- ====================================== -->
+<!-- 10. PROCEDIMIENTO EXPERIMENTAL         -->
+<!-- ====================================== -->
+
+<section class="contenido" id="procedimiento">
+
+  <h2>6. Procedimiento experimental</h2>
+
+  <!-- ==================================== -->
+  <!-- 6.1 PURIFICACIÓN MEDIANTE pI         -->
+  <!-- ==================================== -->
+
+  <h3>6.1. Purificación de proteínas mediante punto isoeléctrico</h3>
+
+  <!--
+    ESCRIBIR AQUÍ EL PROTOCOLO.
+
+    Para agregar pasos, copiar un bloque <li>
+    dentro de la lista <ol>.
+  -->
+
+  <ol class="procedimiento">
+
+    <li>
+      [ESCRIBIR AQUÍ EL PRIMER PASO DEL PROCEDIMIENTO]
+
+      <div class="nota">
+        <strong>Nota:</strong>
+        [ESCRIBIR AQUÍ UNA OBSERVACIÓN O INDICACIÓN, SI ES NECESARIA]
+      </div>
+    </li>
+
+    <li>
+      [ESCRIBIR AQUÍ EL SEGUNDO PASO]
+    </li>
+
+  </ol>
+
+  <!-- EJEMPLO DE FIGURA:
+       Sustituir la ruta y los textos cuando tengas
+       la imagen definitiva. -->
+
+  <figure class="imagen-paso">
+
+    <!--
+      <img
+        src="RUTA_DE_TU_IMAGEN.png"
+        alt="Descripción de la imagen"
+        loading="lazy"
+      >
+    -->
+
+    <figcaption>
+      Figura 1. [ESCRIBIR AQUÍ LA DESCRIPCIÓN DE LA FIGURA]
+    </figcaption>
+
+  </figure>
+
+  <!-- ==================================== -->
+  <!-- 6.2 PRECIPITACIÓN DEL SUERO          -->
+  <!-- ==================================== -->
+
+  <h3>6.2. Precipitación de proteínas del suero de la leche</h3>
+
+  <ol class="procedimiento">
+    <li>[ESCRIBIR AQUÍ EL PRIMER PASO]</li>
+    <li>[ESCRIBIR AQUÍ EL SEGUNDO PASO]</li>
+  </ol>
+
+  <!-- ==================================== -->
+  <!-- 6.3 PREPARACIÓN DE LA MUESTRA        -->
+  <!-- ==================================== -->
+
+  <h3>6.3. Preparación de la muestra</h3>
+
+  <div class="nota">
+    <strong>Preparación para SDS-PAGE:</strong>
+    Incorporar aquí las condiciones reductivas y no reductivas,
+    los volúmenes de muestra, agua y buffer de carga Laemmli
+    correspondientes al protocolo definitivo.
+  </div>
+
+  <ol class="procedimiento">
+    <li>[ESCRIBIR AQUÍ EL PRIMER PASO DE PREPARACIÓN]</li>
+  </ol>
+
+  <!-- ==================================== -->
+  <!-- 6.4 CORRIMIENTO ELECTROFORÉTICO      -->
+  <!-- ==================================== -->
+
+  <h3>6.4. Corrimiento electroforético</h3>
+
+  <ol class="procedimiento">
+    <li>[ESCRIBIR AQUÍ EL ORDEN DE CARGA DE LAS MUESTRAS]</li>
+    <li>[ESCRIBIR AQUÍ LAS CONDICIONES DE ELECTROFORESIS]</li>
+  </ol>
+
+  <!-- ==================================== -->
+  <!-- 6.5 TINCIÓN CON COOMASSIE            -->
+  <!-- ==================================== -->
+
+  <h3>6.5. Tinción con Coomassie</h3>
+
+  <ol class="procedimiento">
+    <li>[ESCRIBIR AQUÍ EL PROCEDIMIENTO DE TINCIÓN]</li>
+    <li>[ESCRIBIR AQUÍ EL PROCEDIMIENTO DE DESTINCIÓN Y VISUALIZACIÓN]</li>
+  </ol>
+
+</section>
+
+<!-- ====================================== -->
+<!-- 11. RECURSO: PREPARACIÓN DE GELES      -->
+<!-- ====================================== -->
+
+<div class="recurso">
+
+  <h3>Recurso complementario</h3>
+
+  <p>
+    Consulta el procedimiento para elaborar geles de poliacrilamida y realizar electroforesis de proteínas mediante SDS-PAGE.
+  </p>
+
+  <a href="SDS-Page.html" class="boton-principal">
+    Consultar elaboración de geles de poliacrilamida →
+  </a>
+
+</div>
+
+<!-- ====================================== -->
+<!-- 12. REGISTRO DE RESULTADOS             -->
+<!-- ====================================== -->
+
+<section class="contenido" id="resultados">
+
+  <h2>7. Registro de resultados</h2>
+
+  <p>Registrar los resultados de la separación y precipitación de proteínas.</p>
+
+  <div class="tabla-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Fracción</th>
+          <th>pH</th>
+          <th>Observaciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Fracción inicial</td><td></td><td></td></tr>
+        <tr><td>Precipitado</td><td></td><td></td></tr>
+        <tr><td>Suero</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- EJEMPLO PARA FIGURA DE RESULTADOS -->
+
+  <figure class="imagen-paso">
+
+    <!--
+      <img
+        src="RUTA_IMAGEN_RESULTADOS.png"
+        alt="Gel SDS-PAGE con resultados de la práctica"
+        loading="lazy"
+      >
+    -->
+
+    <figcaption>
+      Figura 2. [DESCRIPCIÓN DE LOS RESULTADOS DEL GEL]
+    </figcaption>
+
+  </figure>
+
+  <!-- EDICIÓN DE GELES: BOTÓN CONSERVADO -->
+
+  <div class="recurso-editor">
+
+    <h3>Edición y presentación de imágenes de geles</h3>
+
+    <p>
+      Para preparar la figura de resultados, puedes utilizar
+      <strong>Lab Laps: Gel / Blot</strong>.
+      Permite cargar la imagen del gel, etiquetar carriles,
+      indicar el marcador de peso molecular, recortar y
+      exportar la figura en formato PNG.
+    </p>
+
+    <a
+      href="https://www.lablaps.com/es/gel-blot"
+      class="boton-principal"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Abrir editor de geles Lab Laps ↗
+    </a>
+
+    <small>
+      Conserva también la imagen original sin modificar.
+      Cualquier ajuste o recorte debe documentarse y no
+      debe alterar la interpretación de los resultados.
+    </small>
+
+  </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- 13. CUESTIONARIO                       -->
+<!-- ====================================== -->
+
+<section class="contenido" id="cuestionario">
+
+  <h2>8. Cuestionario</h2>
+
+  <p>[INCORPORAR AQUÍ LAS PREGUNTAS DE LA PRÁCTICA 06]</p>
+
+</section>
+
+<!-- ====================================== -->
+<!-- 14. NAVEGACIÓN INFERIOR                -->
+<!-- ====================================== -->
+
+<div class="menu-principal">
+
+  <a href="../index.html" class="boton-principal">
+    ← Regresar al menú principal
+  </a>
+
+</div>
+
+</main>
+
+<!-- ====================================== -->
+<!-- 15. PIE DE PÁGINA                      -->
+<!-- ====================================== -->
+
+<footer>
+  <strong>Universidad Anáhuac México</strong><br>
+  Facultad de Ciencias de la Salud<br>
+  Licenciatura en Biotecnología<br>
+  Biotecnología de Especies Animales<br>
+  Dr. Manuel Lara Lozano
+</footer>
+
+</body>
+</html>
