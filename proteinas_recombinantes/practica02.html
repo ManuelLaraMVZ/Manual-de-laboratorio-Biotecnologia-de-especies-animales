@@ -1,190 +1,1745 @@
 <!DOCTYPE html>
-
 <html lang="es">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="Práctica 01. Extracción de ARN total. Manual de Ciencias Ómicas, Universidad Anáhuac México." name="description"/>
-<title>Práctica 01 | Extracción de ARN total</title>
-<style>
-:root{--naranja:#FF5900;--naranja-oscuro:#C74600;--cafe:#6B3F23;--fondo:#F7F7F7;--blanco:#fff;--texto:#333;--gris:#666;--borde:#E8E1DA}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.7}h1,h2,h3{line-height:1.3}a:focus-visible{outline:3px solid var(--naranja);outline-offset:4px}
-.hero{background:linear-gradient(135deg,#fff 0%,#FFF0E6 100%);padding:40px 20px;border-bottom:5px solid var(--naranja);text-align:center}.logo-universidad{display:block;width:auto;height:auto;max-width:260px;max-height:120px;object-fit:contain;margin:0 auto 25px}.etiqueta{display:inline-block;background:#FFE4D3;color:var(--cafe);padding:8px 18px;border-radius:30px;font-size:12px;font-weight:bold;letter-spacing:1px}.hero h1{color:var(--cafe);font-size:clamp(26px,5vw,40px);margin:20px auto 12px;max-width:850px}.subtitulo{color:var(--naranja-oscuro);font-size:19px;font-weight:bold}.institucion{color:var(--cafe);font-size:15px;margin-top:20px}
-.contenedor{max-width:1050px;margin:35px auto;padding:0 20px}.navegacion{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:25px 0}.boton{display:inline-flex;align-items:center;justify-content:center;background:var(--cafe);color:#fff;text-decoration:none;padding:12px 22px;border-radius:8px;font-weight:bold;font-size:14px;text-align:center;transition:background .2s}.boton:hover{background:var(--naranja-oscuro)}.boton-naranja{background:var(--naranja-oscuro)}.boton-naranja:hover{background:var(--cafe)}
-.datos-generales{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin:25px 0 35px}.dato{background:#fff;padding:20px;border:1px solid var(--borde);border-top:4px solid var(--naranja);border-radius:12px;box-shadow:0 3px 10px #0000000a}.dato span{display:block;color:var(--gris);font-size:13px;margin-bottom:8px}.dato strong{color:var(--cafe);font-size:16px}
-.seccion{background:#fff;padding:30px;border-radius:12px;border:1px solid var(--borde);margin-bottom:25px;box-shadow:0 3px 12px #0000000a}.seccion h2{color:var(--cafe);border-bottom:3px solid var(--naranja);padding-bottom:12px;margin-top:0;font-size:23px}.seccion h3{color:var(--cafe);margin-top:25px;font-size:19px}.etapa{background:#FFF8F3;border-left:5px solid var(--naranja);padding:20px;border-radius:8px;margin:25px 0}.etapa h3{margin-top:0}
-/* Numeración circular continua: respeta start en cada lista */
-.procedimiento{list-style:none;padding-left:0;margin:20px 0}.procedimiento>li{position:relative;padding:20px 20px 20px 70px;margin-bottom:15px;background:#fff;border:1px solid var(--borde);border-left:4px solid var(--naranja);border-radius:10px}.procedimiento>li::before{content:counter(list-item);position:absolute;left:18px;top:18px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:var(--naranja);color:#fff;border-radius:50%;font-size:15px;font-weight:bold;box-shadow:0 2px 6px #0000001f}
-.nota{background:#FFF3EB;border-left:5px solid var(--naranja);padding:16px 20px;border-radius:6px;margin:20px 0}.nota strong{color:var(--cafe)}.formula{background:#F3F4F6;border-left:4px solid var(--cafe);padding:20px;margin:20px 0;border-radius:8px;text-align:center;font-size:18px;font-weight:bold;overflow-wrap:anywhere}
-.imagen-paso{margin:25px auto;max-width:650px;text-align:center}.imagen-paso img{display:block;width:100%;max-height:420px;object-fit:contain;background:#F8F8F8;border:1px solid var(--borde);border-radius:10px;padding:8px}.imagen-paso figcaption{color:var(--gris);font-size:13px;font-style:italic;margin-top:10px}
-.recurso{background:#FFF3EB;border:1px solid #FFD8C2;border-radius:12px;padding:25px;margin:30px 0;text-align:center}.recurso h3{color:var(--cafe);margin-top:0}.recurso p{margin-bottom:20px}.recurso-editor{background:#FFF8F3;border:1px solid #F4D2BF;border-left:5px solid var(--naranja);border-radius:12px;padding:24px;margin:25px 0}.recurso-editor h3{margin-top:0}.recurso-editor .boton{margin-top:8px}.recurso-editor small{display:block;margin-top:12px;color:#61554e}
-.cuestionario{counter-reset:pregunta;list-style:none;padding:0}.cuestionario li{counter-increment:pregunta;background:#FFF8F3;border-left:4px solid var(--naranja);border-radius:7px;padding:15px 18px;margin-bottom:12px}.cuestionario li::before{content:counter(pregunta) '. ';color:var(--naranja-oscuro);font-weight:bold}.seguridad{background:#FFF0F0;border-left:5px solid #C62828;padding:20px;border-radius:8px}.seguridad li{margin-bottom:10px}
-footer{background:#fff;text-align:center;padding:30px 20px;color:var(--gris);font-size:14px;border-top:3px solid var(--naranja)}
-@media(max-width:600px){.hero{padding:30px 15px}.logo-universidad{max-width:200px;max-height:95px}.contenedor{margin:20px auto;padding:0 15px}.seccion{padding:20px}.datos-generales{grid-template-columns:1fr}.boton{width:100%}.etapa{padding:15px}.procedimiento>li{padding:65px 15px 18px}.procedimiento>li::before{left:15px;top:15px}.recurso-editor{padding:18px}}
-@media print{body{background:#fff}.contenedor{max-width:100%;margin:0}.navegacion,footer,.recurso-editor .boton{display:none}.seccion{box-shadow:none;break-inside:auto}.dato,.nota,.formula,.imagen-paso,.procedimiento>li{break-inside:avoid}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.boton{transition:none}}
 
-/* Avisos diferenciados */
-.nota{background:#EAF4FF;border-left:5px solid #2463A5;color:#173B60}
-.nota strong{color:#164D80}
-.indicaciones{background:#F0F7ED;border-left:5px solid #438347;padding:20px 24px;border-radius:9px}
-.indicaciones p{margin:0 0 12px}.indicaciones p:last-child{margin-bottom:0}
-.seguridad{background:#FFF0F0;border-left:5px solid #C62828}
-@media print{.indicaciones{break-inside:avoid}}
+<!-- ================================================== -->
+<!-- BLOQUE 01. CONFIGURACIÓN GENERAL                    -->
+<!-- ================================================== -->
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta
+    name="description"
+    content="Práctica 02. Purificación de ADN plasmídico mediante lisis alcalina. Biotecnología de Especies Animales. Universidad Anáhuac México."
+>
+
+<title>Práctica 02 | Purificación de ADN plasmídico</title>
+
+
+<!-- ================================================== -->
+<!-- BLOQUE 02. ESTILOS CSS                              -->
+<!-- ================================================== -->
+
+<style>
+
+/* =====================================
+   COLORES INSTITUCIONALES
+===================================== */
+
+:root {
+    --naranja: #FF5900;
+    --naranja-oscuro: #C74600;
+    --cafe: #6B3F23;
+    --fondo: #F7F7F7;
+    --blanco: #fff;
+    --texto: #333;
+    --gris: #666;
+    --borde: #E8E1DA;
+}
+
+/* =====================================
+   ESTILOS GENERALES
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    line-height: 1.3;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--naranja);
+    outline-offset: 4px;
+}
+
+/* =====================================
+   PORTADA
+===================================== */
+
+.hero {
+    background: linear-gradient(135deg, #fff 0%, #FFF0E6 100%);
+    padding: 40px 20px;
+    border-bottom: 5px solid var(--naranja);
+    text-align: center;
+}
+
+.logo-universidad {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 260px;
+    max-height: 120px;
+    object-fit: contain;
+    margin: 0 auto 25px;
+}
+
+.etiqueta {
+    display: inline-block;
+    background: #FFE4D3;
+    color: var(--cafe);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    color: var(--cafe);
+    font-size: clamp(26px, 5vw, 40px);
+    margin: 20px auto 12px;
+    max-width: 850px;
+}
+
+.subtitulo {
+    color: var(--naranja-oscuro);
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.institucion {
+    color: var(--cafe);
+    font-size: 15px;
+    margin-top: 20px;
+}
+
+/* =====================================
+   CONTENEDOR Y NAVEGACIÓN
+===================================== */
+
+.contenedor {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.navegacion {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cafe);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    text-align: center;
+    transition: background .2s;
+}
+
+.boton:hover {
+    background: var(--naranja-oscuro);
+}
+
+.boton-naranja {
+    background: var(--naranja-oscuro);
+}
+
+.boton-naranja:hover {
+    background: var(--cafe);
+}
+
+/* =====================================
+   DATOS GENERALES
+===================================== */
+
+.datos-generales {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 15px;
+    margin: 25px 0 35px;
+}
+
+.dato {
+    background: #fff;
+    padding: 20px;
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--naranja);
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #0000000a;
+}
+
+.dato span {
+    display: block;
+    color: var(--gris);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.dato strong {
+    color: var(--cafe);
+    font-size: 16px;
+}
+
+/* =====================================
+   SECCIONES
+===================================== */
+
+.seccion {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #0000000a;
+}
+
+.seccion h2 {
+    color: var(--cafe);
+    border-bottom: 3px solid var(--naranja);
+    padding-bottom: 12px;
+    margin-top: 0;
+    font-size: 23px;
+}
+
+.seccion h3 {
+    color: var(--cafe);
+    margin-top: 25px;
+    font-size: 19px;
+}
+
+.etapa {
+    background: #FFF8F3;
+    border-left: 5px solid var(--naranja);
+    padding: 20px;
+    border-radius: 8px;
+    margin: 25px 0;
+}
+
+.etapa h3 {
+    margin-top: 0;
+}
+
+/* =====================================
+   PASOS NUMERADOS
+===================================== */
+
+.procedimiento {
+    list-style: none;
+    padding-left: 0;
+    margin: 20px 0;
+}
+
+.procedimiento > li {
+    position: relative;
+    padding: 20px 20px 20px 70px;
+    margin-bottom: 15px;
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--naranja);
+    border-radius: 10px;
+}
+
+.procedimiento > li::before {
+    content: counter(list-item);
+    position: absolute;
+    left: 18px;
+    top: 18px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--naranja);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: bold;
+    box-shadow: 0 2px 6px #0000001f;
+}
+
+/* =====================================
+   RECUADROS
+===================================== */
+
+.nota {
+    background: #EAF4FF;
+    border-left: 5px solid #2463A5;
+    color: #173B60;
+    padding: 16px 20px;
+    border-radius: 6px;
+    margin: 20px 0;
+}
+
+.nota strong {
+    color: #164D80;
+}
+
+.indicaciones {
+    background: #F0F7ED;
+    border-left: 5px solid #438347;
+    padding: 20px 24px;
+    border-radius: 9px;
+}
+
+.indicaciones p {
+    margin: 0 0 12px;
+}
+
+.indicaciones p:last-child {
+    margin-bottom: 0;
+}
+
+.seguridad {
+    background: #FFF0F0;
+    border-left: 5px solid #C62828;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.seguridad li {
+    margin-bottom: 10px;
+}
+
+/* =====================================
+   FÓRMULAS
+===================================== */
+
+.formula {
+    background: #F3F4F6;
+    border-left: 4px solid var(--cafe);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   TABLAS
+===================================== */
+
+.tabla-contenedor {
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th {
+    background: var(--cafe);
+    color: #fff;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--borde);
+}
+
+tbody tr:nth-child(even) {
+    background: #FFF8F3;
+}
+
+/* =====================================
+   IMÁGENES
+===================================== */
+
+.imagen-paso {
+    margin: 25px auto;
+    max-width: 650px;
+    text-align: center;
+}
+
+.imagen-paso img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    background: #F8F8F8;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 8px;
+}
+
+.imagen-paso figcaption {
+    color: var(--gris);
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* =====================================
+   RECURSOS COMPLEMENTARIOS
+===================================== */
+
+.recurso {
+    background: #FFF3EB;
+    border: 1px solid #FFD8C2;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 30px 0;
+    text-align: center;
+}
+
+.recurso h3 {
+    color: var(--cafe);
+    margin-top: 0;
+}
+
+.recurso p {
+    margin-bottom: 20px;
+}
+
+.recurso-editor {
+    background: #FFF8F3;
+    border: 1px solid #F4D2BF;
+    border-left: 5px solid var(--naranja);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 25px 0;
+}
+
+.recurso-editor h3 {
+    margin-top: 0;
+}
+
+.recurso-editor .boton {
+    margin-top: 8px;
+}
+
+.recurso-editor small {
+    display: block;
+    margin-top: 12px;
+    color: #61554e;
+}
+
+/* =====================================
+   CUESTIONARIO
+===================================== */
+
+.cuestionario {
+    counter-reset: pregunta;
+    list-style: none;
+    padding: 0;
+}
+
+.cuestionario li {
+    counter-increment: pregunta;
+    background: #FFF8F3;
+    border-left: 4px solid var(--naranja);
+    border-radius: 7px;
+    padding: 15px 18px;
+    margin-bottom: 12px;
+}
+
+.cuestionario li::before {
+    content: counter(pregunta) '. ';
+    color: var(--naranja-oscuro);
+    font-weight: bold;
+}
+
+/* =====================================
+   PIE DE PÁGINA
+===================================== */
+
+footer {
+    background: #fff;
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--gris);
+    font-size: 14px;
+    border-top: 3px solid var(--naranja);
+}
+
+/* =====================================
+   MÓVILES
+===================================== */
+
+@media(max-width:600px) {
+    .hero { padding: 30px 15px; }
+    .logo-universidad { max-width: 200px; max-height: 95px; }
+    .contenedor { margin: 20px auto; padding: 0 15px; }
+    .seccion { padding: 20px; }
+    .datos-generales { grid-template-columns: 1fr; }
+    .boton { width: 100%; }
+    .etapa { padding: 15px; }
+    .procedimiento > li { padding: 65px 15px 18px; }
+    .procedimiento > li::before { left: 15px; top: 15px; }
+    .recurso-editor { padding: 18px; }
+}
+
+/* =====================================
+   IMPRESIÓN
+===================================== */
+
+@media print {
+    body { background: #fff; }
+    .contenedor { max-width: 100%; margin: 0; }
+    .navegacion, footer, .recurso-editor .boton {
+        display: none;
+    }
+    .seccion { box-shadow: none; break-inside: auto; }
+    .dato, .nota, .formula, .imagen-paso,
+    .procedimiento > li {
+        break-inside: avoid;
+    }
+}
+
+/* =====================================
+   ACCESIBILIDAD
+===================================== */
+
+@media(prefers-reduced-motion:reduce) {
+    html { scroll-behavior: auto; }
+    .boton { transition: none; }
+}
+
 </style>
 </head>
+
+
 <body>
+
+<!-- ================================================== -->
+<!-- BLOQUE 03. ENCABEZADO INSTITUCIONAL                 -->
+<!-- ================================================== -->
+
 <header class="hero">
-<img alt="Logotipo Universidad Anáhuac México" class="logo-universidad" src="logo-anahuac.png"/>
-<span class="etiqueta">UNIVERSIDAD ANÁHUAC MÉXICO</span>
-<h1>Práctica 01<br/>Extracción de ARN total</h1>
-<p class="subtitulo">Transcriptómica</p>
-<p class="institucion">Facultad de Ciencias de la Salud<br/>Licenciatura en Biotecnología<br/>Ciencias Ómicas: Metabolómica<br/>Dr. Manuel Lara Lozano</p>
+
+    <img
+        alt="Logotipo Universidad Anáhuac México"
+        class="logo-universidad"
+        src="logo-anahuac.png"
+    >
+
+    <span class="etiqueta">
+        UNIVERSIDAD ANÁHUAC MÉXICO
+    </span>
+
+    <h1>
+        Práctica 02<br>
+        Purificación de ADN plasmídico mediante lisis alcalina
+    </h1>
+
+    <p class="subtitulo">
+        Producción de proteínas recombinantes
+    </p>
+
+    <p class="institucion">
+        Facultad de Ciencias de la Salud<br>
+        Licenciatura en Biotecnología<br>
+        Biotecnología de Especies Animales<br>
+        Dr. Manuel Lara Lozano
+    </p>
+
 </header>
+
+
 <main class="contenedor">
-<nav aria-label="Navegación de la práctica" class="navegacion">
-<a class="boton boton-naranja" href="#seguridad">Leer precauciones ↓</a><a class="boton" href="../index.html">← Regresar al menú principal</a>
-<a class="boton boton-naranja" href="#procedimiento">Consultar procedimiento ↓</a>
-<a class="boton" href="#resultados">Registro de resultados ↓</a>
+
+<!-- ================================================== -->
+<!-- BLOQUE 04. NAVEGACIÓN SUPERIOR                      -->
+<!-- ================================================== -->
+
+<nav
+    aria-label="Navegación de la práctica"
+    class="navegacion"
+>
+
+    <a class="boton boton-naranja" href="#seguridad">
+        Leer precauciones ↓
+    </a>
+
+    <a class="boton" href="../index.html">
+        ← Regresar al menú principal
+    </a>
+
+    <a class="boton boton-naranja" href="#procedimiento">
+        Consultar procedimiento ↓
+    </a>
+
+    <a class="boton" href="#resultados">
+        Registro de resultados ↓
+    </a>
+
 </nav>
+
+
+<!-- ================================================== -->
+<!-- BLOQUE 05. DATOS GENERALES                          -->
+<!-- ================================================== -->
+
 <div class="datos-generales">
-<div class="dato"><span>Duración total</span><strong>2 sesiones de 1.5 horas</strong></div>
-<div class="dato"><span>Sesión 1</span><strong>Extracción de ARN total</strong></div>
-<div class="dato"><span>Sesión 2</span><strong>Cuantificación e integridad</strong></div>
-<div class="dato"><span>Tipo de práctica</span><strong>Experimental</strong></div>
-<div class="dato"><span>Muestra</span><strong>Tejido de rata</strong></div>
-</div>
-<section class="seccion" id="seguridad"><h2>1. Consideraciones de seguridad</h2><div class="seguridad"><ul><li>Utilizar bata, guantes y lentes de seguridad durante todo el procedimiento.</li>
-  <li>Evitar hablar durante la manipulación de la muestra.</li><li>Manipular cuidadosamente los solventes para evitar salpicaduras y derrames.</li>
-  <li>Manejar el TRIzol y el cloroformo de acuerdo con sus fichas de datos de seguridad y las indicaciones institucionales, utilizando las condiciones de ventilación y protección adecuadas.</li>
-  <li>Disponer los residuos químicos y biológicos de acuerdo con las indicaciones institucionales.</li></ul></div></section><section class="seccion" id="indicaciones">
-    <h2>2. Indicaciones antes de iniciar</h2>
-    <div class="indicaciones">
-      <p><strong>Indicaciones importantes:</strong> Los estudiantes deben estar organizados antes de entrar al laboratorio, 
-        un retraso en el inicio de la práctica afectará directamente al resultado obtenido, y puede sancionarse en la rúbrica de las prácticas parciales y finales.
-      </p>
-      <p>Se espera que en 30 min preparen la muestra y el gel de agarosa, y la muestra corra al rededor de 30 min para finalmente visualizarla en los utlimos 15 min de la sesión.</p>
+
+    <div class="dato">
+        <span>Duración total</span>
+        <strong>2 sesiones de 1.5 horas</strong>
     </div>
+
+    <div class="dato">
+        <span>Sesión 1</span>
+        <strong>Purificación de ADN plasmídico</strong>
+    </div>
+
+    <div class="dato">
+        <span>Sesión 2</span>
+        <strong>Cuantificación e integridad</strong>
+    </div>
+
+    <div class="dato">
+        <span>Tipo de práctica</span>
+        <strong>Experimental</strong>
+    </div>
+
+    <div class="dato">
+        <span>Muestras</span>
+        <strong>STBL3/pGFP y DH5α/pRFP</strong>
+    </div>
+
+</div>
+
+
+<!-- ================================================== -->
+<!-- BLOQUE 06. CONSIDERACIONES DE SEGURIDAD             -->
+<!-- ================================================== -->
+
+<section class="seccion" id="seguridad">
+
+    <h2>1. Consideraciones de seguridad</h2>
+
+    <div class="seguridad">
+
+        <ul>
+
+            <li>
+                Utilizar bata, guantes y lentes de seguridad
+                durante todo el procedimiento.
+            </li>
+
+            <li>
+                Manipular los cultivos bacterianos siguiendo
+                las normas de bioseguridad institucionales.
+            </li>
+
+            <li>
+                Trabajar en el área designada para la manipulación
+                de bacterias y mantener las condiciones de asepsia.
+            </li>
+
+            <li>
+                Manipular las soluciones de lisis y neutralización
+                conforme a sus fichas de seguridad.
+            </li>
+
+            <li>
+                Manipular cuidadosamente el isopropanol y el etanol,
+                evitando salpicaduras y fuentes de ignición.
+            </li>
+
+            <li>
+                Equilibrar correctamente los tubos antes
+                de realizar cualquier centrifugación.
+            </li>
+
+            <li>
+                Disponer los residuos bacterianos y químicos
+                conforme a las indicaciones institucionales.
+            </li>
+
+        </ul>
+
+    </div>
+
 </section>
-  
-  <section class="seccion" id="objetivo">
-        
-<h2>3. Objetivo</h2><p>Obtener ARN total a partir de una muestra de tejido biológico mediante un procedimiento de extracción y purificación, con la finalidad de recuperar material genético de calidad e integridad adecuadas para su posterior análisis molecular.</p></section>
 
-  
-<section class="seccion" id="fundamento"><h2>4. Fundamento teórico</h2><p>La extracción de ARN total es un procedimiento que permite obtener las diferentes moléculas de ARN presentes en una muestra biológica. Para ello, se realiza la ruptura de las células y la liberación de su contenido, seguida de la separación y purificación del ARN mediante reactivos específicos.</p></section>
-<section class="seccion" id="materiales"><h2>5. Materiales y reactivos</h2><h3>Material biológico</h3><ul><li>Tejido de rata.</li></ul><h3>Reactivos</h3><ul><li>TRIzol.</li><li>Cloroformo.</li><li>Isopropanol.</li><li>Etanol al 70–75 % grado biología molecular.</li><li>Agua grado biología molecular (GBM).</li></ul><h3>Material y equipo</h3><ul><li>Tubos de microcentrífuga de 1.5 mL y 200 µL.</li><li>Micropipetas y puntas.</li><li>Pistilo para disgregación de tejidos.</li><li>Mortero previamente congelado.</li><li>Vórtex.</li><li>Centrífuga refrigerada.</li><li>Espectrofotómetro digital.</li><li>Equipo para electroforesis en gel de agarosa.</li><li>Equipo de protección personal.</li></ul></section>
-<section class="seccion" id="procedimiento"><h2>6. Procedimiento experimental</h2>
-<div class="etapa"><h3>6.1. Preparación y homogeneización de la muestra</h3><ol class="procedimiento">
-<li>Anotar qué tejido les tocó: __________.</li>
-<li>Encender la centrífuga con refrigeración, cerrarla y programar que esté a 4 °C.</li>
-<li>Si el tejido es suave y viene en TRIzol, disgregar con un pistilo. Si el tejido es fibroso, utilizar un mortero previamente congelado.</li>
-<li>Adicionar 800 µL de TRIzol.</li>
-<li>Homogeneizar por pipeteo o mediante vórtex.</li>
-<li>Centrifugar a 8,000 rpm por 2 min y recuperar el sobrenadante en un tubo nuevo de 1.5 mL.</li>
-<li>Adicionar TRIzol suficiente para llevar a un volumen final de 1 mL.</li>
-</ol></div>
-<div class="etapa"><h3>6.2. Separación de fases</h3><ol class="procedimiento" start="8">
-<li>Adicionar 200 µL de cloroformo y homogenizar vigorosamente con la mano.</li>
-<li>Incubar 3 min a temperatura ambiente.<div class="nota"><strong>Nota:</strong> La última muestra pone el tiempo.</div></li>
-<li>Centrifugar a 12,000 rpm por 12 min a 4 °C.<div class="nota">
-  <strong>Nota:</strong> Mientras se centrifuga la muestra, rotular un tubo nuevo de 1.5 mL con el siguiente código:<br/>
-  <br/>Parte superior: <strong>Rno_TEJIDO_ARNt</strong><br/>Parte lateral: <strong>Rno_TEJIDO_ARNt</strong> y <strong>Mtb-P1-INICIALES DEL EQUIPO</strong>.<br/>
-  <br/>Sellar la parte lateral con cinta adhesiva.</div>
-<div class="nota"><strong>Nota:</strong> Retirar cuidadosamente de la centrifuga para no alterar las fases.</div></li>
- 
-  <figure class="imagen-paso">
-    <img alt="Fases de extracción de ARN" 
-      loading="lazy" src="Cloroformo.png"/>
-  <figcaption>Figura 1. Se muestra la precipitación de restos tisulares por centrifugación (<strong>A</strong>); la adición de cloroformo (<strong>B</strong>); 
-    la muestra homogeneizada (<strong>C</strong>); y la separación de fases posterior a la centrifugación (<strong>D</strong>), fase acuosa (superior transparente), 
-    interfase (en medio y blanca) y fase orgánica (inferior y rosa).
-    de arriba hacia abajo.
-  </figcaption>
-</figure>
 
-</ol></div>
-<div class="etapa"><h3>6.3. Precipitación del ARN</h3><ol class="procedimiento" start="12">
-<li>Recuperar la fase acuosa en el tubo nuevo etiquetado (fase superior clara).
-  <div class="nota"><strong>Nota:</strong> Utilizar la pipeta de 200 µL, no recuperar todo y entre cada pipeteo
-    observar la punta a contra luz para verificar la ausencia de contaminantes rosas o blancas que pueden contener proteínas o ADNg, respectivamente.</div>
-</li>
-<li>Adicionar 500 µL de isopropanol y mezclar de 6 a 8 veces por inversión suave.<div class="nota"><strong>Nota:</strong> Durante las primeras tres inversiones, se pueden observar unos hilos formados por el ARN y las sales.</div></li>
-<li>Colocar la muestra en la centrífuga fría por 3 min.</li>
-<li>Centrifugar a 12,000 rpm por 8 min a 4 °C.<div class="nota"><strong>Nota:</strong> Verificar si se formó el pellet, en caso que no se haya formado se requiere mezclar y centrifugar nuevamente por 5 min.</div></li>
+<!-- ================================================== -->
+<!-- BLOQUE 07. INDICACIONES ANTES DE INICIAR            -->
+<!-- ================================================== -->
 
-</ol></div>
-<div class="etapa"><h3>6.4. Lavado del ARN</h3><ol class="procedimiento" start="12">
-<li>Descartar el sobrenadante por decantación, procurando no perder de vista el pellet.</li>
-<li>Adicionar 1 mL de etanol al 70–75 % grado biología molecular.<div class="nota"><strong>Nota:</strong> Es un punto de pausa. Se puede almacenar la muestra en congelación a -20 o -80 °C, dependiendo del tiempo de almacenamiento.</div></li>
-<li>Dar un golpe de vórtex para desprender el pellet.<div class="nota"><strong>Nota:</strong> Procurar no excederse para evitar que se disgregue el pellet.</div></li>
-<li>Centrifugar a 7,500 rpm por 5 min; puede ser a temperatura ambiente.</li>
-<li>Descartar el sobrenadante por decantación.
-  <div class="nota"><strong>Nota:</strong> No perder de vista el pellet, porque puede desprenderse y descartarse por error.</div></li>
-<li>Sin voltear el tubo, secarlo en el papel para evitar que la gota regrese y posteriormente secar el exceso dentro del tubo con un papel doblado.
-<div class="nota"><strong>Nota:</strong> La presencia de etanol puede afectar los pasos subsecuentes, incluso no permite cargar la muestra en el gel de agarosa.</div>
-</li>
-<li>Adicionar agua GBM, resuspender suavemente por pipeteo y, si no se utiliza, almacenar a -80 °C hasta su uso.
+<section class="seccion" id="indicaciones">
 
-  <div class="nota"><strong>Nota:</strong> La cantidad de agua GBM dependerá del tamaño del pellet.</div>
-  
-</li>
-  
+    <h2>2. Indicaciones antes de iniciar</h2>
+
+    <div class="indicaciones">
+
+        <p>
+            <strong>Indicaciones importantes:</strong>
+            Los estudiantes deben organizar los materiales,
+            identificar las muestras y verificar la disponibilidad
+            de los reactivos antes de comenzar.
+        </p>
+
+        <p>
+            Se trabajará con la cepa bacteriana
+            <strong>STBL3 portadora de pGFP</strong>
+            y la cepa <strong>DH5α portadora de pRFP</strong>.
+        </p>
+
+        <p>
+            Verificar la disponibilidad de las soluciones
+            1, 2 y 3, así como del isopropanol y etanol
+            grado biología molecular.
+        </p>
+
+        <p>
+            Identificar previamente los tubos para evitar
+            intercambiar las muestras durante la purificación.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================================================== -->
+<!-- BLOQUE 08. OBJETIVO                                -->
+<!-- ================================================== -->
+
+<section class="seccion" id="objetivo">
+
+    <h2>3. Objetivo</h2>
+
+    <p>
+        Purificar ADN plasmídico a partir de cultivos
+        bacterianos mediante lisis alcalina, con la finalidad
+        de recuperar los plásmidos pGFP y pRFP y evaluar
+        su concentración, pureza e integridad para
+        posteriores aplicaciones de biología molecular.
+    </p>
+
+</section>
+
+
+<!-- ================================================== -->
+<!-- BLOQUE 09. FUNDAMENTO TEÓRICO                       -->
+<!-- ================================================== -->
+
+<section class="seccion" id="fundamento">
+
+    <h2>4. Fundamento teórico</h2>
+
+    <p>
+        La lisis alcalina es un procedimiento utilizado
+        para recuperar ADN plasmídico a partir de células
+        bacterianas. Se basa en la ruptura celular,
+        la desnaturalización de macromoléculas y su
+        separación durante la neutralización.
+    </p>
+
+    <p>
+        La solución de resuspensión permite dispersar
+        las bacterias antes de la lisis y contiene RNasa A
+        para reducir la contaminación por ARN.
+    </p>
+
+    <p>
+        La solución de lisis contiene SDS e hidróxido
+        de sodio. El detergente favorece la ruptura
+        de las membranas celulares, mientras que las
+        condiciones alcalinas provocan la desnaturalización
+        de componentes celulares.
+    </p>
+
+    <p>
+        Durante la neutralización con acetato de potasio
+        y ácido acético se favorece la precipitación
+        de proteínas, restos celulares y ADN cromosómico,
+        mientras que una fracción del ADN plasmídico
+        permanece en el sobrenadante.
+    </p>
+
+    <p>
+        Finalmente, el ADN plasmídico se recupera mediante
+        precipitación con isopropanol, lavado con etanol
+        y resuspensión en agua grado biología molecular.
+        Su calidad puede evaluarse mediante espectrofotometría
+        y electroforesis en gel de agarosa.
+    </p>
+
+</section>
+
+
+<!-- ================================================== -->
+<!-- BLOQUE 10. MATERIALES Y REACTIVOS                   -->
+<!-- ================================================== -->
+
+<section class="seccion" id="materiales">
+
+    <h2>5. Materiales, equipo y reactivos</h2>
+
+
+    <!-- ============================================== -->
+    <!-- 5.1 MATERIAL Y EQUIPO POR EQUIPO               -->
+    <!-- ============================================== -->
+
+    <h3>5.1. Material y equipo por equipo</h3>
+
+    <div class="tabla-contenedor">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Cantidad</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr><td>1</td><td>Frasco de tubos de 2 mL</td></tr>
+                <tr><td>1</td><td>Frasco de tubos de 1.5 mL</td></tr>
+                <tr><td>1</td><td>Mechero de gas y encendedor</td></tr>
+                <tr><td>1</td><td>Juego de micropipetas con base</td></tr>
+                <tr><td>No especificada</td><td>Puntas para pipetas</td></tr>
+                <tr><td>1</td><td>Gradilla para tubos de 15 mL</td></tr>
+                <tr><td>1</td><td>Vaso de precipitados de 100 mL</td></tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- 5.2 REACTIVOS POR EQUIPO                       -->
+    <!-- ============================================== -->
+
+    <h3>5.2. Reactivos y soluciones por equipo</h3>
+
+    <div class="tabla-contenedor">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Cantidad</th>
+                    <th>Reactivo o solución</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr><td>1</td><td>Tubo con bacterias RFP</td></tr>
+                <tr><td>1</td><td>Tubo con bacterias GFP</td></tr>
+                <tr><td>1 mL</td><td>Solución 1 (con RNasa A)</td></tr>
+                <tr><td>1 mL</td><td>Solución 2</td></tr>
+                <tr><td>1 mL</td><td>Solución 3</td></tr>
+                <tr><td>2 mL</td><td>Isopropanol GBM</td></tr>
+                <tr><td>4 mL</td><td>Etanol al 75 % GBM</td></tr>
+                <tr><td>1 mL</td><td>Agua grado biología molecular</td></tr>
+                <tr><td>1</td><td>Piseta de etanol al 70 %</td></tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- 5.3 MATERIAL Y EQUIPO POR GRUPO                -->
+    <!-- ============================================== -->
+
+    <h3>5.3. Material y equipo por grupo</h3>
+
+    <div class="tabla-contenedor">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Cantidad</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr><td>1</td><td>Termobloque frío</td></tr>
+                <tr><td>3</td><td>Vórtex</td></tr>
+                <tr><td>1</td><td>Centrífuga refrigerada</td></tr>
+                <tr><td>1</td><td>Centrífuga para tubos de 15 mL</td></tr>
+                <tr><td>2</td><td>Centrífugas sin refrigeración</td></tr>
+                <tr><td>1</td><td>Balanza para nivelar tubos para centrífuga</td></tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- 5.4 REACTIVOS POR GRUPO                        -->
+    <!-- ============================================== -->
+
+    <h3>5.4. Reactivos y soluciones por grupo</h3>
+
+    <div class="tabla-contenedor">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Cantidad</th>
+                    <th>Reactivo o solución</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr><td>200 mL</td><td>Solución de hipoclorito</td></tr>
+                <tr><td>15 mL</td><td>Solución de glicerol al 50 %, estéril</td></tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- OBSERVACIONES DE MATERIALES                    -->
+    <!-- ============================================== -->
+
+    <div class="nota">
+
+        <strong>Observaciones:</strong>
+
+        <ul>
+            <li>El agua se requiere grado biología molecular (GBM).</li>
+            <li>El etanol debe ser grado biología molecular y diluido con agua del mismo grado.</li>
+            <li>Solución 1 con RNasa A (20 µg/µL), concentración pendiente de confirmar.</li>
+        </ul>
+
+    </div>
+
+</section>
+
+
+<!-- ================================================== -->
+<!-- BLOQUE 11. PROCEDIMIENTO EXPERIMENTAL               -->
+<!-- ================================================== -->
+
+<section class="seccion" id="procedimiento">
+
+    <h2>6. Procedimiento experimental</h2>
+
+
+    <!-- ============================================== -->
+    <!-- 6.1 RECUPERACIÓN DE BACTERIAS                  -->
+    <!-- ============================================== -->
+
+    <div class="etapa">
+
+        <h3>6.1. Recuperación de bacterias</h3>
+
+        <ol class="procedimiento">
+
+            <!-- PASO 1 -->
+
+            <li>
+                Un día antes, sembrar una colonia o 20 µL
+                de bacterias en 5 mL de medio LB
+                con ampicilina.
+
+                <div class="nota">
+                    <strong>Nota:</strong>
+                    Se debe trabajar en el área del mechero,
+                    siguiendo las indicaciones de bioseguridad.
+                </div>
+
+                <!-- ===================================== -->
+                <!-- IMAGEN OPCIONAL: CULTIVO BACTERIANO  -->
+                <!-- ===================================== -->
+
+                <!--
+                <figure class="imagen-paso">
+
+                    <img
+                        src="imagenes/Cultivo1.png"
+                        alt="Preparación del cultivo bacteriano"
+                        loading="lazy"
+                    >
+
+                    <figcaption>
+                        Figura 1. Preparación del cultivo bacteriano.
+                    </figcaption>
+
+                </figure>
+                -->
+            </li>
+
+            <!-- PASO 2 -->
+
+            <li>
+                Incubar a 37 °C durante 12 a 16 h
+                en agitación a 250 rpm.
+            </li>
+
+            <!-- PASO 3 -->
+
+            <li>
+                Recuperar 2 mL del cultivo bacteriano
+                en un microtubo de 2 mL por decantación.
+            </li>
+
+            <!-- PASO 4 -->
+
+            <li>
+                Centrifugar a 8,000 rpm durante 3 min.
+            </li>
+
+            <!-- PASO 5 -->
+
+            <li>
+                Descartar el sobrenadante por decantación
+                en un recipiente destinado a la posterior
+                inactivación con hipoclorito.
+
+                <div class="nota">
+                    <strong>Nota:</strong>
+                    Realizar la manipulación en el área
+                    de trabajo indicada por el profesor.
+                </div>
+
+                <!-- ===================================== -->
+                <!-- IMAGEN OPCIONAL: PELLET BACTERIANO   -->
+                <!-- ===================================== -->
+
+                <!--
+                <figure class="imagen-paso">
+
+                    <img
+                        src="imagenes/Pellet2.png"
+                        alt="Pellet bacteriano después de centrifugación"
+                        loading="lazy"
+                    >
+
+                    <figcaption>
+                        Figura 2. Recuperación del pellet bacteriano.
+                    </figcaption>
+
+                </figure>
+                -->
+            </li>
+
+            <!-- PASO 6 -->
+
+            <li>
+                Adicionar 200 µL de solución 1
+                al pellet bacteriano y reunir el material
+                en un tubo de 1.5 mL.
+
+                <div class="nota">
+                    <strong>Nota:</strong>
+                    Adicionar inicialmente 100 µL
+                    en cada tubo y reunir ambas suspensiones.
+                    La solución 1 contiene RNasa A.
+                </div>
+            </li>
+
+        </ol>
+
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- 6.2 SEPARACIÓN DEL ADN PLASMÍDICO              -->
+    <!-- ============================================== -->
+
+    <div class="etapa">
+
+        <h3>6.2. Separación del ADN plasmídico</h3>
+
+        <ol class="procedimiento" start="7">
+
+            <!-- PASO 7 -->
+
+            <li>
+                Mezclar por pipeteo o mediante vórtex
+                hasta deshacer completamente el pellet
+                bacteriano en la solución 1.
+            </li>
+
+            <!-- PASO 8 -->
+
+            <li>
+                Adicionar 200 µL de solución 2,
+                que contiene hidróxido de sodio y SDS.
+
+                <div class="nota">
+                    <strong>Nota:</strong>
+                    Esta etapa corresponde a la lisis alcalina.
+                </div>
+
+                <!-- ===================================== -->
+                <!-- IMAGEN OPCIONAL: LISIS ALCALINA      -->
+                <!-- ===================================== -->
+
+                <!--
+                <figure class="imagen-paso">
+
+                    <img
+                        src="imagenes/Lisis3.png"
+                        alt="Adición de solución de lisis alcalina"
+                        loading="lazy"
+                    >
+
+                    <figcaption>
+                        Figura 3. Adición de la solución 2.
+                    </figcaption>
+
+                </figure>
+                -->
+            </li>
+
+            <!-- PASO 9 -->
+
+            <li>
+                Mezclar mediante inversión de 5 a 8 veces.
+            </li>
+
+            <!-- PASO 10 -->
+
+            <li>
+                Incubar durante 2 min a temperatura ambiente.
+
+                <div class="nota">
+                    <strong>Punto crítico:</strong>
+                    No exceder los 5 min de incubación
+                    indicados en el protocolo.
+                </div>
+            </li>
+
+            <!-- PASO 11 -->
+
+            <li>
+                Adicionar 200 µL de solución 3,
+                que contiene acetato de potasio
+                y ácido acético glacial.
+
+                <div class="nota">
+                    <strong>Nota:</strong>
+                    La solución 3 permite neutralizar
+                    la mezcla y favorecer la separación
+                    de componentes celulares.
+                </div>
+
+                <!-- ===================================== -->
+                <!-- IMAGEN OPCIONAL: NEUTRALIZACIÓN      -->
+                <!-- ===================================== -->
+
+                <!--
+                <figure class="imagen-paso">
+
+                    <img
+                        src="imagenes/Neutralizacion4.png"
+                        alt="Neutralización de la muestra bacteriana"
+                        loading="lazy"
+                    >
+
+                    <figcaption>
+                        Figura 4. Adición de la solución 3.
+                    </figcaption>
+
+                </figure>
+                -->
+            </li>
+
+            <!-- PASO 12 -->
+
+            <li>
+                Mezclar por inversión de 5 a 8 veces.
+            </li>
+
+            <!-- PASO 13 -->
+
+            <li>
+                Incubar durante 5 min en hielo.
+            </li>
+
+            <!-- PASO 14 -->
+
+            <li>
+                Centrifugar a 12,000 rpm durante
+                10 min a 4 °C.
+            </li>
+
+            <!-- PASO 15 -->
+
+            <li>
+                Recuperar el sobrenadante sin arrastrar
+                material precipitado y transferirlo
+                a un tubo nuevo.
+
+                <div class="nota">
+                    <strong>Modificación del protocolo:</strong>
+                    Utilizar 600 µL en lugar de los 700 µL
+                    originalmente indicados, siempre que
+                    el volumen recuperado lo permita.
+
+                    Verificar el volumen disponible antes
+                    de realizar la transferencia.
+                </div>
+
+                <!-- ===================================== -->
+                <!-- IMAGEN OPCIONAL: SEPARACIÓN DE FASES -->
+                <!-- ===================================== -->
+
+                <!--
+                <figure class="imagen-paso">
+
+                    <img
+                        src="imagenes/Sobrenadante5.png"
+                        alt="Recuperación del sobrenadante con ADN plasmídico"
+                        loading="lazy"
+                    >
+
+                    <figcaption>
+                        Figura 5. Separación del sobrenadante
+                        y del precipitado.
+                    </figcaption>
+
+                </figure>
+                -->
+            </li>
+
+        </ol>
+
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- 6.3 PURIFICACIÓN DEL ADN PLASMÍDICO            -->
+    <!-- ============================================== -->
+
+    <div class="etapa">
+
+        <h3>6.3. Purificación del ADN plasmídico</h3>
+
+        <ol class="procedimiento" start="16">
+
+            <!-- PASO 16 -->
+
+            <li>
+                Adicionar 420 µL de isopropanol.
+
+                <div class="nota">
+                    <strong>Modificación del protocolo:</strong>
+                    El volumen original era de 500 µL.
+                    Se utilizarán 420 µL conforme
+                    a la modificación proporcionada.
+                </div>
+            </li>
+
+            <!-- PASO 17 -->
+
+            <li>
+                Mezclar de 5 a 8 veces por inversión suave.
+            </li>
+
+            <!-- PASO 18 -->
+
+            <li>
+                Incubar durante 4 min en hielo.
+            </li>
+
+            <!-- PASO 19 -->
+
+            <li>
+                Centrifugar a 12,000 rpm durante
+                10 min a 4 °C.
+
+                <!-- ===================================== -->
+                <!-- IMAGEN OPCIONAL: PELLET DE ADN       -->
+                <!-- ===================================== -->
+
+                <!--
+                <figure class="imagen-paso">
+
+                    <img
+                        src="imagenes/PelletADN6.png"
+                        alt="Pellet de ADN plasmídico"
+                        loading="lazy"
+                    >
+
+                    <figcaption>
+                        Figura 6. Formación del pellet
+                        de ADN plasmídico.
+                    </figcaption>
+
+                </figure>
+                -->
+            </li>
+
+            <!-- PASO 20 -->
+
+            <li>
+                Descartar el sobrenadante por decantación,
+                procurando conservar el pellet.
+            </li>
+
+            <!-- PASO 21 -->
+
+            <li>
+                Adicionar 1 mL de etanol al 70–75 %
+                grado biología molecular.
+            </li>
+
+            <!-- PASO 22 -->
+
+            <li>
+                Mezclar mediante vórtex hasta
+                desprender el pellet.
+            </li>
+
+            <!-- PASO 23 -->
+
+            <li>
+                Centrifugar a 7,500 rpm durante
+                5 min a temperatura ambiente.
+            </li>
+
+            <!-- PASO 24 -->
+
+            <li>
+                Descartar el sobrenadante por decantación
+                evitando que se desprenda el pellet.
+
+                <div class="nota">
+                    <strong>Punto crítico:</strong>
+                    Mantener el pellet identificado
+                    durante la eliminación del sobrenadante.
+                </div>
+            </li>
+
+            <!-- PASO 25 -->
+
+            <li>
+                Permitir el secado del pellet.
+
+                <div class="nota">
+                    <strong>Nota:</strong>
+                    Consultar al profesor sobre el uso
+                    de papel para retirar el exceso de líquido.
+                </div>
+            </li>
+
+            <!-- PASO 26 -->
+
+            <li>
+                Adicionar agua grado biología molecular.
+
+                <div class="nota">
+                    <strong>Nota:</strong>
+                    El volumen dependerá del tamaño del pellet
+                    y deberá ser indicado por el profesor.
+                </div>
+            </li>
+
+            <!-- PASO 27 -->
+
+            <li>
+                Mezclar por pipeteo hasta resuspender
+                el ADN plasmídico.
+
+                <!-- ===================================== -->
+                <!-- IMAGEN OPCIONAL: ADN RESUSPENDIDO    -->
+                <!-- ===================================== -->
+
+                <!--
+                <figure class="imagen-paso">
+
+                    <img
+                        src="imagenes/ADNFinal7.png"
+                        alt="ADN plasmídico resuspendido"
+                        loading="lazy"
+                    >
+
+                    <figcaption>
+                        Figura 7. ADN plasmídico recuperado
+                        después de la purificación.
+                    </figcaption>
+
+                </figure>
+                -->
+            </li>
+
+        </ol>
+
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- 6.4 CUANTIFICACIÓN E INTEGRIDAD                -->
+    <!-- ============================================== -->
+
+    <div class="etapa">
+
+        <h3>6.4. Cuantificación e integridad del ADN plasmídico</h3>
+
+        <ol class="procedimiento" start="28">
+
+            <!-- PASO 28 -->
+
+            <li>
+                Realizar la lectura de la concentración
+                y pureza del ADN plasmídico mediante
+                espectrofotometría digital.
+
+                <div class="nota">
+                    <strong>Nota:</strong>
+                    Seleccionar el modo de lectura
+                    correspondiente a ADN.
+                </div>
+
+                <div class="formula">
+                    Concentración de ADN plasmídico (ng/µL)
+                </div>
+            </li>
+
+            <!-- PASO 29 -->
+
+            <li>
+                Preparar 1, 2 y 3 µg de ADN plasmídico
+                para evaluar su integridad mediante
+                electroforesis en gel de agarosa.
+
+                <div class="formula">
+                    Volumen de muestra (µL) =
+                    Masa deseada de ADN (ng) /
+                    Concentración obtenida (ng/µL)
+                </div>
+
+                <div class="nota">
+                    <strong>Nota:</strong>
+                    Registrar por separado los resultados
+                    correspondientes a pGFP y pRFP.
+                </div>
+
+                <!-- ===================================== -->
+                <!-- IMAGEN OPCIONAL: GEL DE AGAROSA      -->
+                <!-- ===================================== -->
+
+                <!--
+                <figure class="imagen-paso">
+
+                    <img
+                        src="imagenes/GelADN8.png"
+                        alt="Electroforesis de ADN plasmídico"
+                        loading="lazy"
+                    >
+
+                    <figcaption>
+                        Figura 8. Evaluación de la integridad
+                        de ADN plasmídico mediante electroforesis.
+                    </figcaption>
+
+                </figure>
+                -->
+            </li>
+
+        </ol>
+
+    </div>
+
+</section>
+
+
+<!-- ================================================== -->
+<!-- BLOQUE 12. RECURSO COMPLEMENTARIO                   -->
+<!-- ================================================== -->
+
+<div class="recurso">
+
+    <h3>Recurso complementario</h3>
+
+    <p>
+        Consulta el procedimiento para preparar geles
+        de agarosa y realizar la electroforesis
+        de ácidos nucleicos.
+    </p>
+
+    <!-- ENLACE ORIGINAL CONSERVADO -->
+
+    <a
+        class="boton boton-naranja"
+        href="recursos/preparacion-geles.html"
+    >
+        Consultar elaboración de geles de agarosa →
+    </a>
+
+</div>
+
+
+<!-- ================================================== -->
+<!-- BLOQUE 13. REGISTRO DE RESULTADOS                   -->
+<!-- ================================================== -->
+
+<section class="seccion" id="resultados">
+
+    <h2>7. Registro de resultados</h2>
+
+    <p>
+        Registrar los resultados obtenidos
+        para cada muestra de ADN plasmídico.
+    </p>
+
+
+    <!-- ============================================== -->
+    <!-- TABLA DE RESULTADOS                           -->
+    <!-- ============================================== -->
+
+    <div class="tabla-contenedor">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Parámetro</th>
+                    <th>pGFP / STBL3</th>
+                    <th>pRFP / DH5α</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Volumen final (µL)</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <tr>
+                    <td>Concentración (ng/µL)</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <tr>
+                    <td>Relación A260/A280</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <tr>
+                    <td>Relación A260/A230</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <tr>
+                    <td>Rendimiento total (µg)</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <tr>
+                    <td>Observaciones</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- CÁLCULO DE RENDIMIENTO                         -->
+    <!-- ============================================== -->
+
+    <div class="formula">
+        Rendimiento total (µg) =
+        Concentración (ng/µL) × Volumen final (µL) / 1000
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- EVIDENCIA FOTOGRÁFICA                          -->
+    <!-- ============================================== -->
+
+    <p>
+        Tomar evidencia fotográfica de los resultados
+        de electroforesis, identificando el marcador
+        de peso molecular y los carriles correspondientes
+        a pGFP y pRFP.
+    </p>
+
+    <!-- ============================================== -->
+    <!-- IMAGEN OPCIONAL: RESULTADOS DEL GEL            -->
+    <!-- ============================================== -->
+
+    <!--
     <figure class="imagen-paso">
-    <img alt="Edición de imagen" 
-        loading="lazy" src="FinalRNA.png"/>
-    <figcaption>Figura 2. Se muestra la decantación del etanol al 70 - 75 %(<strong>A</strong>); el retiro del exceso de etanol para evitar su retorno(<strong>B</strong>),
-      el retiro del exceso con papel (<strong>C</strong>); y el ARN resuspendido en agua (<strong>D</strong>).
-    </figcaption></figure>
 
-</ol></div>
-<div class="etapa"><h3>6.4. Obtención de resultados: Cuantificación e integridad del ARN</h3><ol class="procedimiento" start="21">
-<li>En un tubo de 200 µL, realizar una dilución 1:10 en un volumen final de 30 µL y etiquetarlo con las iniciales del equipo.</li>
-<li>Realizar la lectura de la concentración y pureza del material genético obtenido mediante espectrofotometría digital.<div class="nota"><strong>Nota:</strong> Seleccionar el modo de lectura para ARN (factor de conversión 40).</div></li>
-<li>Realizar los cálculos para preparar 500, 1000 y 2000 ng de ARN y realizar el corrimiento electroforético en un gel de agarosa al 1 %.<div class="formula">Volumen a tomar (µL) = Concentración deseada (ng) / Concentración obtenida en espectrofotómetro (ng/µL)</div><div class="nota"><strong>Nota:</strong> Preparar las muestras para cargar en el gel colocando el volumen necesario, aproximadamente 2 µL de buffer de carga y completar hasta 20 µL con TAE de la cámara de electroforesis.</div>
-  <div class="nota"><strong>Nota:</strong> En una gradilla para tubos de 200 µL, colocar Parafilm (la mitad de un cuadro) y presionar sobre los agujeros para formar pozos donde preparar la muestra.</div></li>
- <figure class="imagen-paso">
-    <img alt="Parafilm"
-      loading="lazy" src="Parafilm.png"/>
-    <figcaption>Figura 3. Se muestra la colocación de parafilm, no colocar un tamaño excesivo.
-    </figcaption></figure>
+        <img
+            src="recursos/imagenes/Plasmido.png"
+            alt="Resultados de electroforesis de ADN plasmídico"
+            loading="lazy"
+        >
 
-</ol></div>
-  
+        <figcaption>
+            Figura 9. Evaluación de la integridad
+            del ADN plasmídico purificado.
+        </figcaption>
+
+    </figure>
+    -->
+
+
+    <!-- ============================================== -->
+    <!-- EDITOR DE IMÁGENES                             -->
+    <!-- ============================================== -->
+
+    <div class="recurso-editor">
+
+        <h3>Edición y presentación de imágenes de geles</h3>
+
+        <p>
+            Para preparar la figura de resultados, puedes utilizar
+            <strong>Lab Laps: Gel / Blot</strong>.
+            Permite cargar la imagen del gel,
+            etiquetar carriles, indicar el marcador
+            de peso molecular, recortar y exportar
+            la figura en formato PNG.
+        </p>
+
+        <!-- ENLACE ORIGINAL CONSERVADO -->
+
+        <a
+            class="boton boton-naranja"
+            href="https://www.lablaps.com/es/gel-blot"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Abrir editor de geles Lab Laps ↗
+        </a>
+
+        <small>
+            Conserva también la imagen original sin modificar.
+            Cualquier ajuste o recorte debe documentarse
+            y no debe alterar la interpretación de los resultados.
+        </small>
+
+    </div>
+
 </section>
-<div class="recurso"><h3>Recurso complementario</h3><p>Consulta el procedimiento para preparar geles de agarosa y realizar la electroforesis de ácidos nucleicos.</p><a class="boton boton-naranja" href="recursos/preparacion-geles.html">Consultar elaboración de geles de agarosa →</a></div>
-<section class="seccion" id="resultados"><h2>7. Registro de resultados</h2><p>Registrar los siguientes datos experimentales:</p><ul><li>Volumen final de ARN obtenido.</li><li>Concentración de ARN (ng/µL).</li><li>Relación de absorbancia A260/A280.</li><li>Relación de absorbancia A260/A230.</li><li>Características del material obtenido.</li><li>Observaciones durante el procedimiento.</li></ul>
 
-  <figure class="imagen-paso">
-    <img alt="Resultados de cuantificación, pureza e integridad del ARN" 
-                                loading="lazy" src="REsultado.jpeg"/>
-    <figcaption>Figura 4. Resultados de cuantificación y pureza en espectrofotómetro digital (arriba); e integridad del material genético mediante electroforesis en gel de agarosa (abajo).
-    </figcaption></figure>
-  
-<p>Tomar una captura de la evidencia visual de la integridad del ARN en el gel. Pegar la imagen impresa en la bitácora. 
-  Asegurarse de que la imagen tenga la calidad adecuada para su posterior edición.</p>
 
-    <figure class="imagen-paso">
-    <img alt="Edición de imagen" 
-        loading="lazy" src="edicion.png"/>
-    <figcaption>Figura 5. Figura sin editar en bitácora (<strong>A</strong>) y editada para entrega final (<strong>B</strong>).
-    </figcaption></figure>
-  
-<div class="recurso-editor">
-  <h3>Edición y presentación de imágenes de geles</h3>
-  <p>Para preparar la figura de resultados, puedes utilizar 
-    <strong>Lab Laps: Gel / Blot</strong>. Permite cargar la imagen del gel, 
-    etiquetar carriles, indicar el marcador de peso molecular, recortar y 
-    exportar la figura en formato PNG.</p><a class="boton boton-naranja" 
-                                            
-href="https://www.lablaps.com/es/gel-blot" rel="noopener noreferrer" target="_blank">Abrir editor de geles Lab Laps ↗</a>
-  <small>Conserva también la imagen original sin modificar. Cualquier ajuste o recorte debe documentarse y no debe alterar la interpretación de los resultados.</small></div>
-  
+<!-- ================================================== -->
+<!-- BLOQUE 14. CUESTIONARIO                             -->
+<!-- ================================================== -->
+
+<section class="seccion" id="cuestionario">
+
+    <h2>8. Cuestionario</h2>
+
+    <ol class="cuestionario">
+
+        <li>
+            ¿Cuál es el fundamento de la purificación
+            de ADN plasmídico mediante lisis alcalina?
+        </li>
+
+        <li>
+            ¿Cuál es la función de las soluciones
+            1, 2 y 3 durante el procedimiento?
+        </li>
+
+        <li>
+            ¿Por qué es importante controlar el tiempo
+            de incubación durante la lisis alcalina?
+        </li>
+
+        <li>
+            ¿Cuál es la función del isopropanol
+            durante la recuperación del ADN plasmídico?
+        </li>
+
+        <li>
+            ¿Por qué se utiliza etanol al 70–75 %
+            durante el lavado del ADN?
+        </li>
+
+        <li>
+            ¿Qué información proporcionan las relaciones
+            de absorbancia A260/A280 y A260/A230?
+        </li>
+
+        <li>
+            ¿Qué diferencias pueden observarse entre
+            ADN plasmídico y ADN genómico
+            durante una electroforesis en gel de agarosa?
+        </li>
+
+        <li>
+            ¿Qué importancia tiene la calidad
+            del ADN plasmídico para los procedimientos
+            de producción de proteínas recombinantes?
+        </li>
+
+    </ol>
+
 </section>
-<section class="seccion" id="cuestionario"><h2>8. Cuestionario</h2><ol class="cuestionario"><li>¿Cuál es la función del TRIzol durante la extracción de ARN?</li><li>¿Cuál es la función del cloroformo en el proceso de separación de las fases?</li><li>¿Por qué se utiliza isopropanol durante la extracción de ARN?</li><li>¿Qué indican los valores de absorbancia A260/A280 y A260/A230?</li><li>¿Por qué es importante evitar la degradación del ARN durante el procedimiento?</li><li>¿Cuál es la utilidad de realizar una electroforesis en gel de agarosa para evaluar el ARN obtenido?</li></ol></section>
 
-<nav aria-label="Navegación al finalizar" class="navegacion"><a class="boton" href="../index.html">← Regresar al menú principal</a><a class="boton boton-naranja" href="#procedimiento">↑ Volver al procedimiento</a></nav>
+
+<!-- ================================================== -->
+<!-- BLOQUE 15. NAVEGACIÓN INFERIOR                      -->
+<!-- ================================================== -->
+
+<nav
+    aria-label="Navegación al finalizar"
+    class="navegacion"
+>
+
+    <a class="boton" href="../index.html">
+        ← Regresar al menú principal
+    </a>
+
+    <a class="boton boton-naranja" href="#procedimiento">
+        ↑ Volver al procedimiento
+    </a>
+
+</nav>
+
 </main>
-<footer><strong>Universidad Anáhuac México</strong><br/>Facultad de Ciencias de la Salud<br/>Licenciatura en Biotecnología<br/>Ciencias Ómicas: Metabolómica<br/>Dr. Manuel Lara Lozano</footer>
+
+
+<!-- ================================================== -->
+<!-- BLOQUE 16. PIE DE PÁGINA                            -->
+<!-- ================================================== -->
+
+<footer>
+
+    <strong>Universidad Anáhuac México</strong><br>
+    Facultad de Ciencias de la Salud<br>
+    Licenciatura en Biotecnología<br>
+    Biotecnología de Especies Animales<br>
+    Dr. Manuel Lara Lozano
+
+</footer>
+
 </body>
 </html>
