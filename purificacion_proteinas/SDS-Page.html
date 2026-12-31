@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -19,6 +18,7 @@
   <style>
 
     /* COLORES INSTITUCIONALES */
+
     :root {
       --naranja: #FF5900;
       --naranja-oscuro: #C74600;
@@ -31,6 +31,7 @@
     }
 
     /* ESTILOS GENERALES */
+
     * {
       box-sizing: border-box;
     }
@@ -53,6 +54,7 @@
     }
 
     /* ENCABEZADO */
+
     header {
       background: linear-gradient(135deg, #FFFFFF 0%, #FFF4EB 100%);
       padding: 45px 20px;
@@ -73,6 +75,7 @@
     }
 
     /* CONTENEDORES */
+
     .contenedor {
       max-width: 1050px;
       margin: 30px auto;
@@ -89,6 +92,7 @@
     }
 
     /* TÍTULOS */
+
     h2 {
       color: var(--cafe);
       border-bottom: 3px solid var(--naranja);
@@ -102,6 +106,7 @@
     }
 
     /* RECUADROS */
+
     .nota {
       background: #FFF3EB;
       border-left: 5px solid var(--naranja);
@@ -135,6 +140,7 @@
     }
 
     /* TABLAS */
+
     .tabla-scroll {
       overflow-x: auto;
     }
@@ -172,6 +178,7 @@
     }
 
     /* NAVEGACIÓN */
+
     .navegacion-practicas {
       background: #FFF7F1;
       border: 1px solid #F2D9C7;
@@ -194,7 +201,7 @@
 
     .botones {
       display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 15px;
     }
 
@@ -213,7 +220,7 @@
       font-weight: bold;
       line-height: 1.5;
       box-shadow: 0 3px 10px rgba(0,0,0,.12);
-      transition: background .2s ease,transform .2s ease,box-shadow .2s ease;
+      transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
     }
 
     .boton-menu:hover {
@@ -244,7 +251,14 @@
       margin: 25px 0;
     }
 
+    /* MEJORA VISUAL: DOS BOTONES EN LA NAVEGACIÓN SUPERIOR */
+
+    .navegacion-practicas .botones {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     /* IMÁGENES DEL PROCEDIMIENTO */
+
     .imagen-paso {
       margin: 20px auto;
       text-align: center;
@@ -270,6 +284,7 @@
     }
 
     /* PIE DE PÁGINA */
+
     footer {
       text-align: center;
       padding: 30px 20px;
@@ -280,30 +295,84 @@
     }
 
     /* DISEÑO PARA MÓVILES */
+
     @media(max-width:600px) {
-      .contenedor { padding: 0 15px; }
-      .contenido { padding: 20px; }
-      .navegacion-practicas { padding: 20px; }
-      .botones { grid-template-columns: 1fr; }
-      .boton-menu { min-height: 60px; width: 100%; }
-      .boton-principal { width: 100%; }
-      table { font-size: 13px; }
+
+      .contenedor {
+        padding: 0 15px;
+      }
+
+      .contenido {
+        padding: 20px;
+      }
+
+      .navegacion-practicas {
+        padding: 20px;
+      }
+
+      .botones,
+      .navegacion-practicas .botones {
+        grid-template-columns: 1fr;
+      }
+
+      .boton-menu {
+        min-height: 60px;
+        width: 100%;
+      }
+
+      .boton-principal {
+        width: 100%;
+      }
+
+      table {
+        font-size: 13px;
+      }
     }
 
     /* IMPRESIÓN */
+
     @media print {
-      body { background: white; }
-      .contenedor { margin: 0; max-width: 100%; }
-      .navegacion-practicas,.menu-principal,footer { display: none; }
-      .contenido { box-shadow: none; break-inside: auto; }
-      .imagen-paso { break-inside: avoid; }
+
+      body {
+        background: white;
+      }
+
+      .contenedor {
+        margin: 0;
+        max-width: 100%;
+      }
+
+      .navegacion-practicas,
+      .menu-principal,
+      footer {
+        display: none;
+      }
+
+      .contenido {
+        box-shadow: none;
+        break-inside: auto;
+      }
+
+      .imagen-paso {
+        break-inside: avoid;
+      }
     }
 
     /* MOVIMIENTO REDUCIDO */
+
     @media(prefers-reduced-motion:reduce) {
-      html { scroll-behavior: auto; }
-      .boton-menu { transition: none; }
-      .boton-menu:hover { transform: none; }
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      .boton-menu {
+        transition: none;
+      }
+
+      .boton-menu:hover {
+        transform: none;
+      }
     }
 
   </style>
@@ -322,24 +391,25 @@
 
   <main class="contenedor">
 
-    <!-- NAVEGACIÓN SUPERIOR: ENLACES Y BOTONES ORIGINALES SIN CAMBIOS -->
+    <!-- NAVEGACIÓN SUPERIOR -->
+
     <nav class="navegacion-practicas" aria-label="Regresar a las prácticas">
+
       <h3>Regresar a un evento previo</h3>
 
       <div class="botones">
+
         <a href="practica05.html" class="boton-menu">
           ← Práctica 05: Purificación de proteínas de huevo
         </a>
-        <br>
-      </div>
-   
 
-    <div class="botones">
-      <a href="../index.html">
-        ← Regresar al menú principal
-      </a>
-    </div>
-       </nav>
+        <a href="../index.html" class="boton-menu">
+          ← Regresar al menú principal
+        </a>
+
+      </div>
+
+    </nav>
 
     <!-- ====================================== -->
     <!-- PASO 4. CONSIDERACIONES DE SEGURIDAD   -->
@@ -366,20 +436,24 @@
       <h2>2. Indicaciones antes de iniciar</h2>
 
       <div class="indicaciones">
+
         <p>
           <strong>Indicaciones importantes:</strong>
           Organizar el equipo, identificar los reactivos y verificar que los cristales, espaciadores, bases y peines estén limpios y disponibles antes de comenzar.
         </p>
+
         <p>
-          Revisar que los cristales no tengan astilladuras o fisuras, si es así reportarlo con el profesor y con el técnico de laboratorio para el cambio. En caso de no darse cuenta
-          y estos se rompan, los estudiantes serán responsables de reponerlos.
+          Revisar que los cristales no tengan astilladuras o fisuras, si es así reportarlo con el profesor y con el técnico de laboratorio para el cambio. En caso de no darse cuenta y estos se rompan, los estudiantes serán responsables de reponerlos.
         </p>
-          <p>
+
+        <p>
           Asegurarse que la medida del peine sea igual a la medida de los cristales.
         </p>
+
         <p>
           Preparar primero el gel separador y posteriormente el concentrador. Tener todos los materiales listos antes de añadir TEMED, ya que inicia la polimerización junto con APS.
         </p>
+
       </div>
 
     </section>
@@ -460,10 +534,12 @@
       <h2>6. Formulación de los geles</h2>
 
       <!-- GEL SEPARADOR -->
+
       <h3>Gel separador al 12 %</h3>
 
       <div class="tabla-scroll">
         <table>
+
           <thead>
             <tr>
               <th>Reactivo</th>
@@ -472,39 +548,24 @@
           </thead>
 
           <tbody>
-            <tr>
-              <td>Agua destilada</td>
-              <td>2.5 mL</td>
-            </tr>
-            <tr>
-              <td>Acrilamida/bisacrilamida 30 %</td>
-              <td>3.0 mL</td>
-            </tr>
-            <tr>
-              <td>Tris 1.5 M (pH 8.8)</td>
-              <td>1.9 mL</td>
-            </tr>
-            <tr>
-              <td>SDS 10 %</td>
-              <td>75 µL</td>
-            </tr>
-            <tr>
-              <td>APS/PSA 10 %</td>
-              <td>80 µL</td>
-            </tr>
-            <tr>
-              <td>TEMED, al final</td>
-              <td>10 µL</td>
-            </tr>
+            <tr><td>Agua destilada</td><td>2.5 mL</td></tr>
+            <tr><td>Acrilamida/bisacrilamida 30 %</td><td>3.0 mL</td></tr>
+            <tr><td>Tris 1.5 M (pH 8.8)</td><td>1.9 mL</td></tr>
+            <tr><td>SDS 10 %</td><td>75 µL</td></tr>
+            <tr><td>APS/PSA 10 %</td><td>80 µL</td></tr>
+            <tr><td>TEMED, al final</td><td>10 µL</td></tr>
           </tbody>
+
         </table>
       </div>
 
       <!-- GEL CONCENTRADOR -->
+
       <h3>Gel concentrador</h3>
 
       <div class="tabla-scroll">
         <table>
+
           <thead>
             <tr>
               <th>Reactivo</th>
@@ -513,31 +574,14 @@
           </thead>
 
           <tbody>
-            <tr>
-              <td>Agua destilada</td>
-              <td>3.0 mL</td>
-            </tr>
-            <tr>
-              <td>Acrilamida/bisacrilamida 30 %</td>
-              <td>650 µL</td>
-            </tr>
-            <tr>
-              <td>Tris 0.5 M (pH 6.8)</td>
-              <td>1.25 mL</td>
-            </tr>
-            <tr>
-              <td>SDS 10 %</td>
-              <td>50 µL</td>
-            </tr>
-            <tr>
-              <td>APS/PSA 10 %</td>
-              <td>55 µL</td>
-            </tr>
-            <tr>
-              <td>TEMED, al final</td>
-              <td>5 µL</td>
-            </tr>
+            <tr><td>Agua destilada</td><td>3.0 mL</td></tr>
+            <tr><td>Acrilamida/bisacrilamida 30 %</td><td>650 µL</td></tr>
+            <tr><td>Tris 0.5 M (pH 6.8)</td><td>1.25 mL</td></tr>
+            <tr><td>SDS 10 %</td><td>50 µL</td></tr>
+            <tr><td>APS/PSA 10 %</td><td>55 µL</td></tr>
+            <tr><td>TEMED, al final</td><td>5 µL</td></tr>
           </tbody>
+
         </table>
       </div>
 
@@ -564,14 +608,13 @@
           Montar los cristales con los formadores y fijarlos en la base, asegurando una alineación correcta.
 
           <figure class="imagen-paso">
-             <img
-                        src="imágenes_SDS/Armado1.png"
-                       alt="Recuperación de la yema"
-                        loading="lazy"
+            <img
+              src="imágenes_SDS/Armado1.png"
+              alt="Armado de los cristales del gel SDS-PAGE"
+              loading="lazy"
             >
             <figcaption>Figura 1. Armado del formador.</figcaption>
           </figure>
-
         </li>
 
         <li>
@@ -593,29 +636,34 @@
 
         <li>
           Agregar 10 µL de TEMED y mezclar mediante tres inversiones suaves.
+
+          <div class="nota">
+            <strong>Nota:</strong>
+            Las inversiones rápidas o una agitación excesiva pueden interferir con la preparación de la mezcla.
+          </div>
         </li>
 
         <li>
-          Verter inmediatamente la solución entre los cristales, evitando burbujas.
+          Verter inmediatamente la solución entre los cristales, evitando la formación de burbujas.
 
-              <figure class="imagen-paso">
-                    <img
-                        src="imágenes_SDS/Vaciado 2.png"
-                        alt="Recuperación de la yema"
-                        loading="lazy"
-                    >
-                     <figcaption>Figura 2. Vaciado del gel separador.</figcaption>
-                </figure>
+          <figure class="imagen-paso">
+            <img
+              src="imágenes_SDS/Vaciado 2.png"
+              alt="Vaciado del gel separador entre los cristales"
+              loading="lazy"
+            >
+            <figcaption>Figura 2. Vaciado del gel separador.</figcaption>
+          </figure>
         </li>
 
         <li>
           Detener el llenado en el límite indicado, dejando espacio suficiente para el gel concentrador y los pozos.
 
           <figure class="imagen-paso">
-             <img
-                        src="imágenes_SDS/limite3.png"
-                       alt="Recuperación de la yema"
-                        loading="lazy"
+            <img
+              src="imágenes_SDS/limite3.png"
+              alt="Límite de llenado del gel separador"
+              loading="lazy"
             >
             <figcaption>
               Figura 3. Límite de llenado del gel separador.
@@ -624,7 +672,8 @@
         </li>
 
         <li>
-          Cubrir cuidadosamente la superficie con agua destilada, etanol al 75 % o isopropanol compatible con el procedimiento, sin perturbar la interfaz. Esto ayuda a nivelar la superficie y limitar el contacto con el oxígeno.
+          Cubrir cuidadosamente la superficie con agua destilada, etanol al 75 % o isopropanol (que se encuentre en piseta), sin perturbar la interfaz.
+          Esto ayuda a nivelar la superficie, romper burbujas y limitar el contacto con el oxígeno.
         </li>
 
         <li>
@@ -665,13 +714,13 @@
           Insertar lentamente el peine, evitando salpicaduras y la formación de burbujas en los futuros pozos.
 
           <figure class="imagen-paso">
-             <img
-                        src="imágenes_SDS/Peine4.png"
-                       alt="Recuperación de la yema"
-                        loading="lazy"
+            <img
+              src="imágenes_SDS/Peine4.png"
+              alt="Colocación del peine en el gel concentrador"
+              loading="lazy"
             >
             <figcaption>
-             Figura 4. Colocación del peine.
+              Figura 4. Colocación del peine.
             </figcaption>
           </figure>
         </li>
@@ -683,16 +732,16 @@
         <li>
           Sin retirar el peine, desmontar cuidadosamente el sistema formador.
 
-         <figure class="imagen-paso">
-             <imgfinal5
-                        src="imágenes_SDS/Final5.png"
-                       alt="Recuperación de la yema"
-                        loading="lazy"
+          <figure class="imagen-paso">
+            <img
+              src="imágenes_SDS/Final5.png"
+              alt="Gel de SDS-PAGE terminado"
+              loading="lazy"
             >
             <figcaption>
-             Figura 5. Resultado final del gel de SDS-PAGE.
+              Figura 5. Resultado final del gel de SDS-PAGE.
             </figcaption>
-          </figure> 
+          </figure>
         </li>
 
       </ol>
@@ -710,21 +759,19 @@
         </li>
 
         <li>
-          Envolver el conjunto de cristales con papel y etiquetrlo, colocarlo en una bolsa o tupper y agregar buffer TGS para evitar deshidratación.
+          Envolver el conjunto de cristales con papel y etiquetarlo, colocarlo en una bolsa o tupper y agregar buffer TGS para evitar deshidratación.
 
-                   <figure class="imagen-paso">
-             <imgfinal5
-                        src="imágenes_SDS/Guardado.png"
-                       alt="Recuperación de la yema"
-                        loading="lazy"
+          <figure class="imagen-paso">
+            <img
+              src="imágenes_SDS/Guardado.png"
+              alt="Almacenamiento del gel de poliacrilamida"
+              loading="lazy"
             >
             <figcaption>
-             Figura 6. Procedimiento para almacenar el gel de acrilamida hasta por una semana.
+              Figura 6. Procedimiento para almacenar el gel de acrilamida hasta por una semana.
             </figcaption>
-          </figure> 
-
+          </figure>
         </li>
-        <br>
 
         <li>
           Almacenar a 4 °C hasta su utilización.
@@ -743,10 +790,8 @@
     <!-- PASO 12. NAVEGACIÓN INFERIOR Y FOOTER  -->
     <!-- ====================================== -->
 
-    <!-- NAVEGACIÓN INFERIOR: ENLACES Y BOTONES ORIGINALES SIN CAMBIOS -->
-
     <div class="menu-principal">
-      ../../index.html
+      <a href="../../index.html" class="boton-principal">
         ← Regresar al menú principal
       </a>
     </div>
