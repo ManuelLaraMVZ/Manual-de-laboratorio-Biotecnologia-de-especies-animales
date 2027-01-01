@@ -1,12 +1,30 @@
+
 <!DOCTYPE html>
 <html lang="es">
+
+<!-- ================================================== -->
+<!-- 01. CONFIGURACIÓN GENERAL                           -->
+<!-- ================================================== -->
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Práctica 03. Restricción de ADN plasmídico. Manual de Biotecnología de Especies Animales. Universidad Anáhuac México.">
+
+<meta
+    name="description"
+    content="Práctica 03. Restricción de ADN plasmídico. Manual de Biotecnología de Especies Animales. Universidad Anáhuac México."
+>
+
 <title>Práctica 03 | Restricción de ADN plasmídico</title>
 
+<!-- ================================================== -->
+<!-- 02. ESTILOS CSS                                     -->
+<!-- ================================================== -->
+
 <style>
+
+/* COLORES INSTITUCIONALES */
+
 :root {
     --naranja: #FF5900;
     --naranja-oscuro: #C74600;
@@ -18,8 +36,15 @@
     --borde: #E8E1DA;
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* ESTILOS GENERALES */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
 
 body {
     margin: 0;
@@ -29,7 +54,9 @@ body {
     line-height: 1.7;
 }
 
-h1, h2, h3 { line-height: 1.3; }
+h1, h2, h3 {
+    line-height: 1.3;
+}
 
 a:focus-visible {
     outline: 3px solid var(--naranja);
@@ -37,6 +64,7 @@ a:focus-visible {
 }
 
 /* PORTADA */
+
 .hero {
     background: linear-gradient(135deg, #fff 0%, #FFF0E6 100%);
     padding: 40px 20px;
@@ -85,6 +113,7 @@ a:focus-visible {
 }
 
 /* CONTENIDO Y NAVEGACIÓN */
+
 .contenedor {
     max-width: 1050px;
     margin: 35px auto;
@@ -114,12 +143,20 @@ a:focus-visible {
     transition: background .2s;
 }
 
-.boton:hover { background: var(--naranja-oscuro); }
+.boton:hover {
+    background: var(--naranja-oscuro);
+}
 
-.boton-naranja { background: var(--naranja-oscuro); }
-.boton-naranja:hover { background: var(--cafe); }
+.boton-naranja {
+    background: var(--naranja-oscuro);
+}
+
+.boton-naranja:hover {
+    background: var(--cafe);
+}
 
 /* DATOS GENERALES */
+
 .datos-generales {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -149,6 +186,7 @@ a:focus-visible {
 }
 
 /* SECCIONES */
+
 .seccion {
     background: #fff;
     padding: 30px;
@@ -180,9 +218,12 @@ a:focus-visible {
     margin: 25px 0;
 }
 
-.etapa h3 { margin-top: 0; }
+.etapa h3 {
+    margin-top: 0;
+}
 
 /* PASOS NUMERADOS */
+
 .procedimiento {
     list-style: none;
     padding-left: 0;
@@ -218,6 +259,7 @@ a:focus-visible {
 }
 
 /* RECUADROS */
+
 .nota {
     background: #EAF4FF;
     border-left: 5px solid #2463A5;
@@ -227,7 +269,9 @@ a:focus-visible {
     margin: 20px 0;
 }
 
-.nota strong { color: #164D80; }
+.nota strong {
+    color: #164D80;
+}
 
 .indicaciones {
     background: #F0F7ED;
@@ -243,7 +287,9 @@ a:focus-visible {
     border-radius: 8px;
 }
 
-.seguridad li { margin-bottom: 10px; }
+.seguridad li {
+    margin-bottom: 10px;
+}
 
 .formula {
     background: #F3F4F6;
@@ -258,6 +304,7 @@ a:focus-visible {
 }
 
 /* TABLAS */
+
 .tabla-contenedor {
     overflow-x: auto;
     margin: 20px 0;
@@ -286,6 +333,7 @@ tbody tr:nth-child(even) {
 }
 
 /* RECURSO COMPLEMENTARIO */
+
 .recurso {
     background: #FFF3EB;
     border: 1px solid #FFD8C2;
@@ -300,7 +348,59 @@ tbody tr:nth-child(even) {
     margin-top: 0;
 }
 
+/* IMÁGENES DEL PROCEDIMIENTO Y RESULTADOS */
+
+.imagen-paso {
+    margin: 25px auto;
+    max-width: 650px;
+    text-align: center;
+}
+
+.imagen-paso img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    background: #F8F8F8;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 8px;
+}
+
+.imagen-paso figcaption {
+    color: var(--gris);
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* EDITOR DE IMÁGENES */
+
+.recurso-editor {
+    background: #FFF8F3;
+    border: 1px solid #F4D2BF;
+    border-left: 5px solid var(--naranja);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 25px 0;
+}
+
+.recurso-editor h3 {
+    margin-top: 0;
+}
+
+.recurso-editor .boton {
+    margin-top: 8px;
+}
+
+.recurso-editor small {
+    display: block;
+    margin-top: 12px;
+    color: #61554e;
+}
+
 /* CUESTIONARIO */
+
 .cuestionario {
     counter-reset: pregunta;
     list-style: none;
@@ -323,6 +423,7 @@ tbody tr:nth-child(even) {
 }
 
 /* PIE DE PÁGINA */
+
 footer {
     background: #fff;
     text-align: center;
@@ -333,6 +434,7 @@ footer {
 }
 
 /* MÓVILES */
+
 @media (max-width: 600px) {
     .hero { padding: 30px 15px; }
     .logo-universidad { max-width: 200px; max-height: 95px; }
@@ -343,14 +445,18 @@ footer {
     .etapa { padding: 15px; }
     .procedimiento > li { padding: 65px 15px 18px; }
     .procedimiento > li::before { left: 15px; top: 15px; }
+    .recurso-editor { padding: 18px; }
 }
 
 @media print {
     body { background: #fff; }
     .contenedor { max-width: 100%; margin: 0; }
-    .navegacion, footer { display: none; }
+    .navegacion, footer, .recurso-editor .boton {
+        display: none;
+    }
     .seccion { box-shadow: none; }
-    .dato, .nota, .formula, .procedimiento > li {
+    .dato, .nota, .formula, .procedimiento > li,
+    .imagen-paso {
         break-inside: avoid;
     }
 }
@@ -359,224 +465,457 @@ footer {
     html { scroll-behavior: auto; }
     .boton { transition: none; }
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- PORTADA -->
+<!-- ================================================== -->
+<!-- 03. PORTADA                                         -->
+<!-- ================================================== -->
+
 <header class="hero">
-<img src="logo-anahuac.png"
-     alt="Logotipo Universidad Anáhuac México"
-     class="logo-universidad">
 
-<span class="etiqueta">UNIVERSIDAD ANÁHUAC MÉXICO</span>
+    <img
+        src="logo-anahuac.png"
+        alt="Logotipo Universidad Anáhuac México"
+        class="logo-universidad"
+    >
 
-<h1>Práctica 03<br>Restricción de ADN plasmídico</h1>
+    <span class="etiqueta">
+        UNIVERSIDAD ANÁHUAC MÉXICO
+    </span>
 
-<p class="subtitulo">Producción de proteínas recombinantes</p>
+    <h1>
+        Práctica 03<br>
+        Restricción de ADN plasmídico
+    </h1>
 
-<p class="institucion">
-Facultad de Ciencias de la Salud<br>
-Licenciatura en Biotecnología<br>
-Biotecnología de Especies Animales<br>
-Dr. Manuel Lara Lozano
-</p>
+    <p class="subtitulo">
+        Producción de proteínas recombinantes
+    </p>
+
+    <p class="institucion">
+        Facultad de Ciencias de la Salud<br>
+        Licenciatura en Biotecnología<br>
+        Biotecnología de Especies Animales<br>
+        Dr. Manuel Lara Lozano
+    </p>
+
 </header>
 
 <main class="contenedor">
 
-<!-- NAVEGACIÓN -->
+<!-- ================================================== -->
+<!-- 04. NAVEGACIÓN SUPERIOR                             -->
+<!-- ================================================== -->
+
 <nav class="navegacion" aria-label="Navegación de la práctica">
-<a class="boton boton-naranja" href="#seguridad">Leer precauciones ↓</a>
-<a class="boton" href="../index.html">← Regresar al menú principal</a>
-<a class="boton boton-naranja" href="#procedimiento">Consultar procedimiento ↓</a>
-<a class="boton" href="#resultados">Registro de resultados ↓</a>
+
+    #seguridad
+        Leer precauciones ↓
+    </a>
+
+    ../index.html
+        ← Regresar al menú principal
+    </a>
+
+    #procedimiento
+        Consultar procedimiento ↓
+    </a>
+
+    #resultados
+        Registro de resultados ↓
+    </a>
+
 </nav>
 
-<!-- DATOS GENERALES -->
+<!-- ================================================== -->
+<!-- 05. DATOS GENERALES                                 -->
+<!-- ================================================== -->
+
 <div class="datos-generales">
-<div class="dato"><span>Duración</span><strong>1 hora de incubación</strong></div>
-<div class="dato"><span>Tipo de práctica</span><strong>Experimental</strong></div>
-<div class="dato"><span>Muestra</span><strong>ADN plasmídico</strong></div>
-<div class="dato"><span>Condiciones</span><strong>SD, EcoRI y PstI</strong></div>
-<div class="dato"><span>Volumen final</span><strong>20 µL por reacción</strong></div>
+
+    <div class="dato">
+        <span>Duración</span>
+        <strong>1 hora de incubación</strong>
+    </div>
+
+    <div class="dato">
+        <span>Tipo de práctica</span>
+        <strong>Experimental</strong>
+    </div>
+
+    <div class="dato">
+        <span>Muestra</span>
+        <strong>ADN plasmídico</strong>
+    </div>
+
+    <div class="dato">
+        <span>Condiciones</span>
+        <strong>SD, EcoRI y PstI</strong>
+    </div>
+
+    <div class="dato">
+        <span>Volumen final</span>
+        <strong>20 µL por reacción</strong>
+    </div>
+
 </div>
 
-<!-- 1. SEGURIDAD -->
+<!-- ================================================== -->
+<!-- 06. CONSIDERACIONES DE SEGURIDAD                    -->
+<!-- ================================================== -->
+
 <section class="seccion" id="seguridad">
-<h2>1. Consideraciones de seguridad</h2>
-<div class="seguridad">
-<ul>
-<li>Utilizar bata, guantes y lentes de seguridad.</li>
-<li>Evitar la contaminación cruzada de las muestras.</li>
-<li>Utilizar puntas nuevas para cada reactivo y muestra.</li>
-<li>Manipular las enzimas y el termobloque siguiendo las indicaciones del laboratorio.</li>
-<li>Disponer los residuos conforme a las normas institucionales.</li>
-</ul>
-</div>
+
+    <h2>1. Consideraciones de seguridad</h2>
+
+    <div class="seguridad">
+        <ul>
+            <li>Utilizar bata, guantes y lentes de seguridad.</li>
+            <li>Evitar la contaminación cruzada de las muestras.</li>
+            <li>Utilizar puntas nuevas para cada reactivo y muestra.</li>
+            <li>Manipular las enzimas y el termobloque siguiendo las indicaciones del laboratorio.</li>
+            <li>Disponer los residuos conforme a las normas institucionales.</li>
+        </ul>
+    </div>
+
 </section>
 
-<!-- 2. INDICACIONES -->
+<!-- ================================================== -->
+<!-- 07. INDICACIONES ANTES DE INICIAR                   -->
+<!-- ================================================== -->
+
 <section class="seccion" id="indicaciones">
-<h2>2. Indicaciones antes de iniciar</h2>
-<div class="indicaciones">
-<p><strong>Indicaciones importantes:</strong>
-Organizar los materiales, identificar los tubos y realizar los cálculos de los volúmenes antes de iniciar.</p>
-<p>Se prepararán tres condiciones: plásmido sin digerir (SD), digestión con EcoRI (R1) y digestión con PstI (R2).</p>
-</div>
+
+    <h2>2. Indicaciones antes de iniciar</h2>
+
+    <div class="indicaciones">
+
+        <p>
+            <strong>Indicaciones importantes:</strong>
+            Organizar los materiales, identificar los tubos y realizar
+            los cálculos de los volúmenes antes de iniciar.
+        </p>
+
+        <p>
+            Se prepararán tres condiciones: plásmido sin digerir (SD),
+            digestión con EcoRI (R1) y digestión con PstI (R2).
+        </p>
+
+    </div>
+
 </section>
 
-<!-- 3. OBJETIVO -->
+<!-- ================================================== -->
+<!-- 08. OBJETIVO                                        -->
+<!-- ================================================== -->
+
 <section class="seccion" id="objetivo">
-<h2>3. Objetivo</h2>
-<p>
-Analizar ADN plasmídico mediante digestión con las endonucleasas de restricción EcoRI y PstI, comparando las condiciones de digestión con un control sin digerir para comprender los fundamentos del análisis de ADN recombinante.
-</p>
+
+    <h2>3. Objetivo</h2>
+
+    <p>
+        Analizar ADN plasmídico mediante digestión con las
+        endonucleasas de restricción EcoRI y PstI, comparando
+        las condiciones de digestión con un control sin digerir
+        para comprender los fundamentos del análisis de ADN recombinante.
+    </p>
+
 </section>
 
-<!-- 4. FUNDAMENTO -->
+<!-- ================================================== -->
+<!-- 09. FUNDAMENTO TEÓRICO                              -->
+<!-- ================================================== -->
+
 <section class="seccion" id="fundamento">
-<h2>4. Fundamento teórico</h2>
-<p>
-Las enzimas de restricción son endonucleasas capaces de reconocer secuencias específicas de ADN y realizar cortes en ellas. Se utilizan en ingeniería genética para analizar vectores plasmídicos, verificar construcciones y obtener fragmentos de ADN.
-</p>
-<p>
-EcoRI y PstI reconocen diferentes secuencias de nucleótidos. La comparación entre ADN plasmídico sin digerir y ADN sometido a digestión permite estudiar diferencias en los patrones de fragmentación.
-</p>
+
+    <h2>4. Fundamento teórico</h2>
+
+    <p>
+        Las enzimas de restricción son endonucleasas capaces de
+        reconocer secuencias específicas de ADN y realizar cortes
+        en ellas. Se utilizan en ingeniería genética para analizar
+        vectores plasmídicos, verificar construcciones y obtener
+        fragmentos de ADN.
+    </p>
+
+    <p>
+        EcoRI y PstI reconocen diferentes secuencias de nucleótidos.
+        La comparación entre ADN plasmídico sin digerir y ADN sometido
+        a digestión permite estudiar diferencias en los patrones
+        de fragmentación.
+    </p>
+
 </section>
 
-<!-- 5. MATERIALES -->
+<!-- ================================================== -->
+<!-- 10. MATERIALES, EQUIPO Y REACTIVOS                  -->
+<!-- ================================================== -->
+
 <section class="seccion" id="materiales">
-<h2>5. Materiales, equipo y reactivos</h2>
 
-<h3>5.1. Material y equipo por equipo</h3>
-<div class="tabla-contenedor">
-<table>
-<thead><tr><th>Cantidad</th><th>Descripción</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>Frasco de tubos de 1.5 mL</td></tr>
-<tr><td>Según necesidad</td><td>Puntas para micropipetas</td></tr>
-<tr><td>1</td><td>Juego de micropipetas con base</td></tr>
-<tr><td>1</td><td>Gradilla para tubos de 1.5 mL</td></tr>
-</tbody>
-</table>
-</div>
+    <h2>5. Materiales, equipo y reactivos</h2>
 
-<h3>5.2. Reactivos por equipo</h3>
-<div class="tabla-contenedor">
-<table>
-<thead><tr><th>Cantidad</th><th>Reactivo</th></tr></thead>
-<tbody>
-<tr><td>1 mL</td><td>Agua grado biología molecular</td></tr>
-<tr><td>1.5 µL</td><td>EcoRI</td></tr>
-<tr><td>1.5 µL</td><td>PstI</td></tr>
-<tr><td>30 µL</td><td>Buffer de restricción</td></tr>
-<tr><td>4 µg totales</td><td>ADN plasmídico</td></tr>
-</tbody>
-</table>
-</div>
+    <!-- 5.1 MATERIAL POR EQUIPO -->
 
-<h3>5.3. Equipo por grupo</h3>
-<div class="tabla-contenedor">
-<table>
-<thead><tr><th>Cantidad</th><th>Descripción</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>Termobloque de incubación de muestras</td></tr>
-</tbody>
-</table>
-</div>
+    <h3>5.1. Material y equipo por equipo</h3>
+
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cantidad</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Frasco de tubos de 1.5 mL</td></tr>
+                <tr><td>Según necesidad</td><td>Puntas para micropipetas</td></tr>
+                <tr><td>1</td><td>Juego de micropipetas con base</td></tr>
+                <tr><td>1</td><td>Gradilla para tubos de 1.5 mL</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 5.2 REACTIVOS POR EQUIPO -->
+
+    <h3>5.2. Reactivos por equipo</h3>
+
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cantidad</th>
+                    <th>Reactivo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1 mL</td><td>Agua grado biología molecular</td></tr>
+                <tr><td>1.5 µL</td><td>EcoRI</td></tr>
+                <tr><td>1.5 µL</td><td>PstI</td></tr>
+                <tr><td>30 µL</td><td>Buffer de restricción</td></tr>
+                <tr><td>4 µg totales</td><td>ADN plasmídico</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 5.3 EQUIPO POR GRUPO -->
+
+    <h3>5.3. Equipo por grupo</h3>
+
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cantidad</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Termobloque de incubación de muestras</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
 </section>
 
-<!-- 6. PROCEDIMIENTO -->
+<!-- ================================================== -->
+<!-- 11. PROCEDIMIENTO EXPERIMENTAL                      -->
+<!-- ================================================== -->
+
 <section class="seccion" id="procedimiento">
-<h2>6. Procedimiento experimental</h2>
 
-<div class="etapa">
-<h3>6.1. Preparación de las reacciones de restricción</h3>
+    <h2>6. Procedimiento experimental</h2>
 
-<div class="tabla-contenedor">
-<table>
-<thead>
-<tr>
-<th>Reactivo</th>
-<th>SD</th>
-<th>R1 (EcoRI)</th>
-<th>R2 (PstI)</th>
-</tr>
-</thead>
-<tbody>
-<tr><td>ADNp</td><td>3 µg</td><td>3 µg</td><td>3 µg</td></tr>
-<tr><td>Buffer 2X</td><td>—</td><td>10 µL</td><td>10 µL</td></tr>
-<tr><td>EcoRI</td><td>—</td><td>1 µL</td><td>—</td></tr>
-<tr><td>PstI</td><td>—</td><td>—</td><td>1 µL</td></tr>
-<tr><td>H₂O</td><td>Completar a 20 µL</td><td>Completar a 20 µL</td><td>Completar a 20 µL</td></tr>
-</tbody>
-</table>
-</div>
+    <div class="etapa">
 
-<div class="nota">
-<strong>Nota:</strong> El volumen de ADNp se calculará según la concentración medida de la muestra.
-</div>
+        <h3>6.1. Preparación de las reacciones de restricción</h3>
 
-<div class="formula">
-Volumen de ADNp (µL) = Concentración deseada (ng) / Concentración de ADNp (ng/µL)
-</div>
+        <div class="tabla-contenedor">
+            <table>
 
-<ol class="procedimiento">
-<li>Rotular tres tubos de 1.5 mL como SD, R1 y R2.</li>
-<li>Calcular los volúmenes necesarios de ADNp y agua para cada condición.</li>
-<li>Agregar agua, buffer, ADN plasmídico y, cuando corresponda, la enzima de restricción.</li>
-<li>Mezclar cuidadosamente las reacciones.</li>
-<li>Incubar a 37 °C durante 1 hora en termobloque o baño María.</li>
-<li>Almacenar las muestras a temperatura inferior a −20 °C hasta su uso, conforme al procedimiento del laboratorio.</li>
-</ol>
-</div>
+                <thead>
+                    <tr>
+                        <th>Reactivo</th>
+                        <th>SD</th>
+                        <th>R1 (EcoRI)</th>
+                        <th>R2 (PstI)</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>ADNp</td>
+                        <td>3 µg</td>
+                        <td>3 µg</td>
+                        <td>3 µg</td>
+                    </tr>
+                    <tr>
+                        <td>Buffer 2X</td>
+                        <td>—</td>
+                        <td>10 µL</td>
+                        <td>10 µL</td>
+                    </tr>
+                    <tr>
+                        <td>EcoRI</td>
+                        <td>—</td>
+                        <td>1 µL</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td>PstI</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>1 µL</td>
+                    </tr>
+                    <tr>
+                        <td>H₂O</td>
+                        <td>Completar a 20 µL</td>
+                        <td>Completar a 20 µL</td>
+                        <td>Completar a 20 µL</td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+        <div class="nota">
+            <strong>Nota:</strong>
+            El volumen de ADNp se calculará según la concentración
+            medida de la muestra.
+        </div>
+
+        <div class="formula">
+            Volumen de ADNp (µL) =
+            Concentración deseada (ng) /
+            Concentración de ADNp (ng/µL)
+        </div>
+
+        <div class="nota">
+            <strong>Verificación previa:</strong>
+            La tabla indica 3 µg de ADNp en cada una de las tres
+            reacciones (9 µg en total), mientras que el inventario
+            indica 4 µg totales. Confirmar la cantidad requerida
+            antes de preparar las reacciones.
+        </div>
+
+        <ol class="procedimiento">
+
+            <li>
+                Rotular tres tubos de 1.5 mL como SD, R1 y R2.
+            </li>
+
+            <li>
+                Calcular los volúmenes necesarios de ADNp y agua
+                para cada condición.
+            </li>
+
+            <li>
+                Agregar agua, buffer, ADN plasmídico y, cuando
+                corresponda, la enzima de restricción.
+            </li>
+
+            <li>
+                Mezclar cuidadosamente las reacciones.
+            </li>
+
+            <li>
+                Incubar a 37 °C durante 1 hora en termobloque
+                o baño María.
+            </li>
+
+            <li>
+                Almacenar las muestras a temperatura inferior
+                a −20 °C hasta su uso, conforme al procedimiento
+                del laboratorio.
+            </li>
+
+        </ol>
+
+    </div>
+
 </section>
 
-<!-- RECURSO COMPLEMENTARIO -->
+<!-- ================================================== -->
+<!-- 12. RECURSO COMPLEMENTARIO                          -->
+<!-- ================================================== -->
+
 <div class="recurso">
-<h3>Recurso complementario</h3>
-<p>Consulta el procedimiento para elaborar geles de agarosa y analizar los productos de restricción mediante electroforesis.</p>
 
-<a class="boton boton-naranja"
-   href="recursos/preparacion-geles.html">
-Consultar elaboración de geles de agarosa →
-</a>
+    <h3>Recurso complementario</h3>
+
+    <p>
+        Consulta el procedimiento para elaborar geles de agarosa
+        y analizar los productos de restricción mediante electroforesis.
+    </p>
+
+    recursos/preparacion-geles.html
+        Consultar elaboración de geles de agarosa →
+    </a>
+
 </div>
 
-<!-- 7. RESULTADOS -->
+<!-- ================================================== -->
+<!-- 13. REGISTRO DE RESULTADOS                          -->
+<!-- ================================================== -->
+
 <section class="seccion" id="resultados">
-<h2>7. Registro de resultados</h2>
-<p>Registrar los volúmenes utilizados y las observaciones de las tres condiciones experimentales.</p>
 
-<div class="tabla-contenedor">
-<table>
-<thead>
-<tr><th>Condición</th><th>ADNp (µg)</th><th>Volumen de ADNp (µL)</th><th>Observaciones</th></tr>
-</thead>
-<tbody>
-<tr><td>pRFP</td><td>3</td><td></td><td></td></tr>
-<tr><td>pGFP</td><td>3</td><td></td><td></td></tr>
+    <h2>7. Registro de resultados</h2>
 
-</tbody>
-</table>
-</div>
+    <p>
+        Registrar los volúmenes utilizados y las observaciones
+        de las tres condiciones experimentales.
+    </p>
 
-<p>Comparar posteriormente los patrones de ADN plasmídico mediante electroforesis en gel de agarosa.</p>
-    
-<!-- ============================================== -->
-<!-- IMAGEN OPCIONAL: RESULTADOS DEL GEL            -->
-<!-- ============================================== -->
+    <div class="tabla-contenedor">
+        <table>
 
-    
+            <thead>
+                <tr>
+                    <th>Condición</th>
+                    <th>ADNp (µg)</th>
+                    <th>Volumen de ADNp (µL)</th>
+                    <th>Observaciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>pRFP</td>
+                    <td>3</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>pGFP</td>
+                    <td>3</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+
+    <p>
+        Comparar posteriormente los patrones de ADN plasmídico
+        mediante electroforesis en gel de agarosa.
+    </p>
+
+    <!-- ============================================== -->
+    <!-- FIGURA DE RESULTADOS                           -->
+    <!-- ============================================== -->
+
     <figure class="imagen-paso">
 
-        <img
-            src="recursos/imagenes/restricción.png"
-            alt="Resultados de electroforesis de ADN plasmídico"
-            loading="lazy"
-        >
+        recursos/imagenes/restricción.png
 
         <figcaption>
             Figura 9. Evaluación de la integridad
@@ -585,7 +924,7 @@ Consultar elaboración de geles de agarosa →
 
     </figure>
 
-       <!-- ============================================== -->
+    <!-- ============================================== -->
     <!-- EDITOR DE IMÁGENES                             -->
     <!-- ============================================== -->
 
@@ -596,13 +935,10 @@ Consultar elaboración de geles de agarosa →
         <p>
             Para preparar la figura de resultados, puedes utilizar
             <strong>Lab Laps: Gel / Blot</strong>.
-            Permite cargar la imagen del gel,
-            etiquetar carriles, indicar el marcador
-            de peso molecular, recortar y exportar
-            la figura en formato PNG.
+            Permite cargar la imagen del gel, etiquetar carriles,
+            indicar el marcador de peso molecular, recortar
+            y exportar la figura en formato PNG.
         </p>
-
-        <!-- ENLACE ORIGINAL CONSERVADO -->
 
         <a
             class="boton boton-naranja"
@@ -622,36 +958,77 @@ Consultar elaboración de geles de agarosa →
     </div>
 
 </section>
-</section>
 
-    
+<!-- ================================================== -->
+<!-- 14. CUESTIONARIO                                   -->
+<!-- ================================================== -->
 
-<!-- 8. CUESTIONARIO -->
 <section class="seccion" id="cuestionario">
-<h2>8. Cuestionario</h2>
-<ol class="cuestionario">
-<li>¿Cuál es la función de las enzimas de restricción en ingeniería genética?</li>
-<li>¿Qué secuencias reconocen EcoRI y PstI?</li>
-<li>¿Por qué se incluye un control de ADN plasmídico sin digerir?</li>
-<li>¿Cuál es la función del buffer de restricción?</li>
-<li>¿Cómo pueden interpretarse las diferencias entre los patrones de digestión?</li>
-<li>¿Qué aplicaciones tiene el análisis de restricción en la producción de proteínas recombinantes?</li>
-</ol>
+
+    <h2>8. Cuestionario</h2>
+
+    <ol class="cuestionario">
+
+        <li>
+            ¿Cuál es la función de las enzimas de restricción
+            en ingeniería genética?
+        </li>
+
+        <li>
+            ¿Qué secuencias reconocen EcoRI y PstI?
+        </li>
+
+        <li>
+            ¿Por qué se incluye un control de ADN plasmídico
+            sin digerir?
+        </li>
+
+        <li>
+            ¿Cuál es la función del buffer de restricción?
+        </li>
+
+        <li>
+            ¿Cómo pueden interpretarse las diferencias
+            entre los patrones de digestión?
+        </li>
+
+        <li>
+            ¿Qué aplicaciones tiene el análisis de restricción
+            en la producción de proteínas recombinantes?
+        </li>
+
+    </ol>
+
 </section>
+
+<!-- ================================================== -->
+<!-- 15. NAVEGACIÓN INFERIOR                            -->
+<!-- ================================================== -->
 
 <nav class="navegacion" aria-label="Navegación al finalizar">
-<a class="boton" href="../index.html">← Regresar al menú principal</a>
-<a class="boton boton-naranja" href="#procedimiento">↑ Volver al procedimiento</a>
+
+    ../index.html
+        ← Regresar al menú principal
+    </a>
+
+    #procedimiento
+        ↑ Volver al procedimiento
+    </a>
+
 </nav>
 
 </main>
 
+<!-- ================================================== -->
+<!-- 16. PIE DE PÁGINA                                  -->
+<!-- ================================================== -->
+
 <footer>
-<strong>Universidad Anáhuac México</strong><br>
-Facultad de Ciencias de la Salud<br>
-Licenciatura en Biotecnología<br>
-Biotecnología de Especies Animales<br>
-Dr. Manuel Lara Lozano
+    <strong>Universidad Anáhuac México</strong><br>
+    Facultad de Ciencias de la Salud<br>
+    Licenciatura en Biotecnología<br>
+    Biotecnología de Especies Animales<br>
+    Dr. Manuel Lara Lozano
 </footer>
 
 </body>
