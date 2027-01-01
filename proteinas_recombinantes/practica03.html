@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -61,6 +60,24 @@ h1, h2, h3 {
 a:focus-visible {
     outline: 3px solid var(--naranja);
     outline-offset: 4px;
+}
+
+/* ACCESIBILIDAD: SALTAR AL CONTENIDO */
+
+.saltar-contenido {
+    position: absolute;
+    left: 15px;
+    top: -100px;
+    z-index: 1000;
+    background: var(--cafe);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.saltar-contenido:focus {
+    top: 15px;
 }
 
 /* PORTADA */
@@ -141,6 +158,7 @@ a:focus-visible {
     font-size: 14px;
     text-align: center;
     transition: background .2s;
+    min-height: 44px;
 }
 
 .boton:hover {
@@ -303,7 +321,7 @@ a:focus-visible {
     overflow-wrap: anywhere;
 }
 
-/* TABLAS */
+/* TABLAS ACCESIBLES */
 
 .tabla-contenedor {
     overflow-x: auto;
@@ -348,55 +366,68 @@ tbody tr:nth-child(even) {
     margin-top: 0;
 }
 
-/* IMÁGENES DEL PROCEDIMIENTO Y RESULTADOS */
+/* =====================================
+   IMÁGENES MEJORADAS
+===================================== */
 
 .imagen-paso {
-    margin: 25px auto;
-    max-width: 650px;
+    margin: 30px auto;
+    max-width: 850px;
+    width: 100%;
     text-align: center;
 }
 
 .imagen-paso img {
     display: block;
     width: 100%;
-    max-height: 420px;
+    height: auto;
+    max-height: 650px;
     object-fit: contain;
     background: #F8F8F8;
     border: 1px solid var(--borde);
-    border-radius: 10px;
-    padding: 8px;
+    border-radius: 12px;
+    padding: 10px;
 }
 
 .imagen-paso figcaption {
     color: var(--gris);
-    font-size: 13px;
+    font-size: 14px;
     font-style: italic;
-    margin-top: 10px;
+    margin-top: 12px;
+    line-height: 1.6;
 }
 
-/* EDITOR DE IMÁGENES */
+/* =====================================
+   EDITOR DE IMÁGENES MEJORADO
+===================================== */
 
 .recurso-editor {
     background: #FFF8F3;
     border: 1px solid #F4D2BF;
     border-left: 5px solid var(--naranja);
     border-radius: 12px;
-    padding: 24px;
-    margin: 25px 0;
+    padding: 28px;
+    margin: 30px 0;
 }
 
 .recurso-editor h3 {
     margin-top: 0;
+    color: var(--cafe);
+}
+
+.recurso-editor p {
+    margin-bottom: 18px;
 }
 
 .recurso-editor .boton {
-    margin-top: 8px;
+    margin: 10px 0;
 }
 
 .recurso-editor small {
     display: block;
-    margin-top: 12px;
+    margin-top: 16px;
     color: #61554e;
+    line-height: 1.6;
 }
 
 /* CUESTIONARIO */
@@ -445,8 +476,12 @@ footer {
     .etapa { padding: 15px; }
     .procedimiento > li { padding: 65px 15px 18px; }
     .procedimiento > li::before { left: 15px; top: 15px; }
+    .imagen-paso img { max-height: none; padding: 5px; }
     .recurso-editor { padding: 18px; }
+    .recurso-editor .boton { width: 100%; }
 }
+
+/* IMPRESIÓN */
 
 @media print {
     body { background: #fff; }
@@ -461,6 +496,8 @@ footer {
     }
 }
 
+/* MOVIMIENTO REDUCIDO */
+
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .boton { transition: none; }
@@ -471,6 +508,12 @@ footer {
 
 <body>
 
+<!-- ACCESIBILIDAD -->
+
+<a href="#contenido-principal" class="saltar-contenido">
+    Saltar al contenido principal
+</a>
+
 <!-- ================================================== -->
 <!-- 03. PORTADA                                         -->
 <!-- ================================================== -->
@@ -479,7 +522,7 @@ footer {
 
     <img
         src="logo-anahuac.png"
-        alt="Logotipo Universidad Anáhuac México"
+        alt="Logotipo de la Universidad Anáhuac México"
         class="logo-universidad"
     >
 
@@ -505,7 +548,7 @@ footer {
 
 </header>
 
-<main class="contenedor">
+<main class="contenedor" id="contenido-principal">
 
 <!-- ================================================== -->
 <!-- 04. NAVEGACIÓN SUPERIOR                             -->
@@ -513,19 +556,19 @@ footer {
 
 <nav class="navegacion" aria-label="Navegación de la práctica">
 
-    #seguridad
+    <a class="boton boton-naranja" href="#seguridad">
         Leer precauciones ↓
     </a>
 
-    ../index.html
+    <a class="boton" href="../index.html">
         ← Regresar al menú principal
     </a>
 
-    #procedimiento
+    <a class="boton boton-naranja" href="#procedimiento">
         Consultar procedimiento ↓
     </a>
 
-    #resultados
+    <a class="boton" href="#resultados">
         Registro de resultados ↓
     </a>
 
@@ -596,8 +639,8 @@ footer {
 
         <p>
             <strong>Indicaciones importantes:</strong>
-            Organizar los materiales, identificar los tubos y realizar
-            los cálculos de los volúmenes antes de iniciar.
+            Organizar los materiales, identificar los tubos
+            y realizar los cálculos de los volúmenes antes de iniciar.
         </p>
 
         <p>
@@ -659,18 +702,20 @@ footer {
 
     <h2>5. Materiales, equipo y reactivos</h2>
 
-    <!-- 5.1 MATERIAL POR EQUIPO -->
+    <!-- MATERIAL POR EQUIPO -->
 
     <h3>5.1. Material y equipo por equipo</h3>
 
-    <div class="tabla-contenedor">
+    <div class="tabla-contenedor" role="region" aria-label="Material y equipo por equipo" tabindex="0">
+
         <table>
             <thead>
                 <tr>
-                    <th>Cantidad</th>
-                    <th>Descripción</th>
+                    <th scope="col">Cantidad</th>
+                    <th scope="col">Descripción</th>
                 </tr>
             </thead>
+
             <tbody>
                 <tr><td>1</td><td>Frasco de tubos de 1.5 mL</td></tr>
                 <tr><td>Según necesidad</td><td>Puntas para micropipetas</td></tr>
@@ -678,20 +723,23 @@ footer {
                 <tr><td>1</td><td>Gradilla para tubos de 1.5 mL</td></tr>
             </tbody>
         </table>
+
     </div>
 
-    <!-- 5.2 REACTIVOS POR EQUIPO -->
+    <!-- REACTIVOS POR EQUIPO -->
 
     <h3>5.2. Reactivos por equipo</h3>
 
-    <div class="tabla-contenedor">
+    <div class="tabla-contenedor" role="region" aria-label="Reactivos por equipo" tabindex="0">
+
         <table>
             <thead>
                 <tr>
-                    <th>Cantidad</th>
-                    <th>Reactivo</th>
+                    <th scope="col">Cantidad</th>
+                    <th scope="col">Reactivo</th>
                 </tr>
             </thead>
+
             <tbody>
                 <tr><td>1 mL</td><td>Agua grado biología molecular</td></tr>
                 <tr><td>1.5 µL</td><td>EcoRI</td></tr>
@@ -700,20 +748,23 @@ footer {
                 <tr><td>4 µg totales</td><td>ADN plasmídico</td></tr>
             </tbody>
         </table>
+
     </div>
 
-    <!-- 5.3 EQUIPO POR GRUPO -->
+    <!-- EQUIPO POR GRUPO -->
 
     <h3>5.3. Equipo por grupo</h3>
 
-    <div class="tabla-contenedor">
+    <div class="tabla-contenedor" role="region" aria-label="Equipo por grupo" tabindex="0">
+
         <table>
             <thead>
                 <tr>
-                    <th>Cantidad</th>
-                    <th>Descripción</th>
+                    <th scope="col">Cantidad</th>
+                    <th scope="col">Descripción</th>
                 </tr>
             </thead>
+
             <tbody>
                 <tr>
                     <td>1</td>
@@ -721,6 +772,7 @@ footer {
                 </tr>
             </tbody>
         </table>
+
     </div>
 
 </section>
@@ -737,45 +789,49 @@ footer {
 
         <h3>6.1. Preparación de las reacciones de restricción</h3>
 
-        <div class="tabla-contenedor">
-            <table>
+        <div class="tabla-contenedor" role="region" aria-label="Formulación de reacciones de restricción" tabindex="0">
 
+            <table>
                 <thead>
                     <tr>
-                        <th>Reactivo</th>
-                        <th>SD</th>
-                        <th>R1 (EcoRI)</th>
-                        <th>R2 (PstI)</th>
+                        <th scope="col">Reactivo</th>
+                        <th scope="col">SD</th>
+                        <th scope="col">R1 (EcoRI)</th>
+                        <th scope="col">R2 (PstI)</th>
                     </tr>
                 </thead>
 
                 <tbody>
                     <tr>
-                        <td>ADNp</td>
+                        <th scope="row">ADNp</th>
                         <td>3 µg</td>
                         <td>3 µg</td>
                         <td>3 µg</td>
                     </tr>
+
                     <tr>
-                        <td>Buffer 2X</td>
+                        <th scope="row">Buffer 2X</th>
                         <td>—</td>
                         <td>10 µL</td>
                         <td>10 µL</td>
                     </tr>
+
                     <tr>
-                        <td>EcoRI</td>
+                        <th scope="row">EcoRI</th>
                         <td>—</td>
                         <td>1 µL</td>
                         <td>—</td>
                     </tr>
+
                     <tr>
-                        <td>PstI</td>
+                        <th scope="row">PstI</th>
                         <td>—</td>
                         <td>—</td>
                         <td>1 µL</td>
                     </tr>
+
                     <tr>
-                        <td>H₂O</td>
+                        <th scope="row">H₂O</th>
                         <td>Completar a 20 µL</td>
                         <td>Completar a 20 µL</td>
                         <td>Completar a 20 µL</td>
@@ -783,12 +839,12 @@ footer {
                 </tbody>
 
             </table>
+
         </div>
 
         <div class="nota">
             <strong>Nota:</strong>
-            El volumen de ADNp se calculará según la concentración
-            medida de la muestra.
+            El volumen de ADNp se calculará según la concentración medida de la muestra.
         </div>
 
         <div class="formula">
@@ -807,34 +863,17 @@ footer {
 
         <ol class="procedimiento">
 
-            <li>
-                Rotular tres tubos de 1.5 mL como SD, R1 y R2.
-            </li>
+            <li>Rotular tres tubos de 1.5 mL como SD, R1 y R2.</li>
 
-            <li>
-                Calcular los volúmenes necesarios de ADNp y agua
-                para cada condición.
-            </li>
+            <li>Calcular los volúmenes necesarios de ADNp y agua para cada condición.</li>
 
-            <li>
-                Agregar agua, buffer, ADN plasmídico y, cuando
-                corresponda, la enzima de restricción.
-            </li>
+            <li>Agregar agua, buffer, ADN plasmídico y, cuando corresponda, la enzima de restricción.</li>
 
-            <li>
-                Mezclar cuidadosamente las reacciones.
-            </li>
+            <li>Mezclar cuidadosamente las reacciones.</li>
 
-            <li>
-                Incubar a 37 °C durante 1 hora en termobloque
-                o baño María.
-            </li>
+            <li>Incubar a 37 °C durante 1 hora en termobloque o baño María.</li>
 
-            <li>
-                Almacenar las muestras a temperatura inferior
-                a −20 °C hasta su uso, conforme al procedimiento
-                del laboratorio.
-            </li>
+            <li>Almacenar las muestras a temperatura inferior a −20 °C hasta su uso, conforme al procedimiento del laboratorio.</li>
 
         </ol>
 
@@ -855,7 +894,10 @@ footer {
         y analizar los productos de restricción mediante electroforesis.
     </p>
 
-    recursos/preparacion-geles.html
+    <a
+        class="boton boton-naranja"
+        href="recursos/preparacion-geles.html"
+    >
         Consultar elaboración de geles de agarosa →
     </a>
 
@@ -874,34 +916,35 @@ footer {
         de las tres condiciones experimentales.
     </p>
 
-    <div class="tabla-contenedor">
-        <table>
+    <div class="tabla-contenedor" role="region" aria-label="Registro de resultados de restricción" tabindex="0">
 
+        <table>
             <thead>
                 <tr>
-                    <th>Condición</th>
-                    <th>ADNp (µg)</th>
-                    <th>Volumen de ADNp (µL)</th>
-                    <th>Observaciones</th>
+                    <th scope="col">Condición</th>
+                    <th scope="col">ADNp (µg)</th>
+                    <th scope="col">Volumen de ADNp (µL)</th>
+                    <th scope="col">Observaciones</th>
                 </tr>
             </thead>
 
             <tbody>
                 <tr>
-                    <td>pRFP</td>
+                    <th scope="row">pRFP</th>
                     <td>3</td>
                     <td></td>
                     <td></td>
                 </tr>
+
                 <tr>
-                    <td>pGFP</td>
+                    <th scope="row">pGFP</th>
                     <td>3</td>
                     <td></td>
                     <td></td>
                 </tr>
             </tbody>
-
         </table>
+
     </div>
 
     <p>
@@ -910,12 +953,16 @@ footer {
     </p>
 
     <!-- ============================================== -->
-    <!-- FIGURA DE RESULTADOS                           -->
+    <!-- IMAGEN DE RESULTADOS                           -->
     <!-- ============================================== -->
 
     <figure class="imagen-paso">
 
-        recursos/imagenes/restricción.png
+        <img
+            src="recursos/imagenes/restricción.png"
+            alt="Electroforesis de ADN plasmídico sometido a digestión con enzimas de restricción"
+            loading="lazy"
+        >
 
         <figcaption>
             Figura 9. Evaluación de la integridad
@@ -935,9 +982,10 @@ footer {
         <p>
             Para preparar la figura de resultados, puedes utilizar
             <strong>Lab Laps: Gel / Blot</strong>.
-            Permite cargar la imagen del gel, etiquetar carriles,
-            indicar el marcador de peso molecular, recortar
-            y exportar la figura en formato PNG.
+            Permite cargar la imagen del gel,
+            etiquetar carriles, indicar el marcador
+            de peso molecular, recortar y exportar
+            la figura en formato PNG.
         </p>
 
         <a
@@ -969,33 +1017,17 @@ footer {
 
     <ol class="cuestionario">
 
-        <li>
-            ¿Cuál es la función de las enzimas de restricción
-            en ingeniería genética?
-        </li>
+        <li>¿Cuál es la función de las enzimas de restricción en ingeniería genética?</li>
 
-        <li>
-            ¿Qué secuencias reconocen EcoRI y PstI?
-        </li>
+        <li>¿Qué secuencias reconocen EcoRI y PstI?</li>
 
-        <li>
-            ¿Por qué se incluye un control de ADN plasmídico
-            sin digerir?
-        </li>
+        <li>¿Por qué se incluye un control de ADN plasmídico sin digerir?</li>
 
-        <li>
-            ¿Cuál es la función del buffer de restricción?
-        </li>
+        <li>¿Cuál es la función del buffer de restricción?</li>
 
-        <li>
-            ¿Cómo pueden interpretarse las diferencias
-            entre los patrones de digestión?
-        </li>
+        <li>¿Cómo pueden interpretarse las diferencias entre los patrones de digestión?</li>
 
-        <li>
-            ¿Qué aplicaciones tiene el análisis de restricción
-            en la producción de proteínas recombinantes?
-        </li>
+        <li>¿Qué aplicaciones tiene el análisis de restricción en la producción de proteínas recombinantes?</li>
 
     </ol>
 
@@ -1007,11 +1039,11 @@ footer {
 
 <nav class="navegacion" aria-label="Navegación al finalizar">
 
-    ../index.html
+    <a class="boton" href="../index.html">
         ← Regresar al menú principal
     </a>
 
-    #procedimiento
+    <a class="boton boton-naranja" href="#procedimiento">
         ↑ Volver al procedimiento
     </a>
 
