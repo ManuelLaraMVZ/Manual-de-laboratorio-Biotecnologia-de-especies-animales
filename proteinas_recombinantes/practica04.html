@@ -1,1 +1,1240 @@
+<!DOCTYPE html>
+<html lang="es">
 
+<!-- ================================================== -->
+<!-- 01. CONFIGURACIÓN GENERAL                           -->
+<!-- ================================================== -->
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta
+    name="description"
+    content="Práctica 04. Transfección de células de mamífero. Manual de Biotecnología de Especies Animales. Universidad Anáhuac México."
+>
+
+<title>Práctica 04 | Transfección de células de mamífero</title>
+
+<!-- ================================================== -->
+<!-- 02. ESTILOS CSS                                     -->
+<!-- ================================================== -->
+
+<style>
+
+/* COLORES INSTITUCIONALES */
+
+:root {
+    --naranja: #FF5900;
+    --naranja-oscuro: #C74600;
+    --cafe: #6B3F23;
+    --fondo: #F7F7F7;
+    --blanco: #fff;
+    --texto: #333;
+    --gris: #666;
+    --borde: #E8E1DA;
+}
+
+/* ESTILOS GENERALES */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    line-height: 1.3;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--naranja);
+    outline-offset: 4px;
+}
+
+/* ACCESIBILIDAD */
+
+.saltar-contenido {
+    position: absolute;
+    left: 15px;
+    top: -100px;
+    z-index: 1000;
+    background: var(--cafe);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.saltar-contenido:focus {
+    top: 15px;
+}
+
+/* PORTADA */
+
+.hero {
+    background: linear-gradient(135deg, #fff 0%, #FFF0E6 100%);
+    padding: 40px 20px;
+    border-bottom: 5px solid var(--naranja);
+    text-align: center;
+}
+
+.logo-universidad {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 260px;
+    max-height: 120px;
+    object-fit: contain;
+    margin: 0 auto 25px;
+}
+
+.etiqueta {
+    display: inline-block;
+    background: #FFE4D3;
+    color: var(--cafe);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    color: var(--cafe);
+    font-size: clamp(26px, 5vw, 40px);
+    margin: 20px auto 12px;
+    max-width: 850px;
+}
+
+.subtitulo {
+    color: var(--naranja-oscuro);
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.institucion {
+    color: var(--cafe);
+    font-size: 15px;
+    margin-top: 20px;
+}
+
+/* CONTENIDO Y NAVEGACIÓN */
+
+.contenedor {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.navegacion {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cafe);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    text-align: center;
+    transition: background .2s;
+    min-height: 44px;
+}
+
+.boton:hover {
+    background: var(--naranja-oscuro);
+}
+
+.boton-naranja {
+    background: var(--naranja-oscuro);
+}
+
+.boton-naranja:hover {
+    background: var(--cafe);
+}
+
+/* DATOS GENERALES */
+
+.datos-generales {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 15px;
+    margin: 25px 0 35px;
+}
+
+.dato {
+    background: #fff;
+    padding: 20px;
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--naranja);
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #0000000a;
+}
+
+.dato span {
+    display: block;
+    color: var(--gris);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.dato strong {
+    color: var(--cafe);
+    font-size: 16px;
+}
+
+/* SECCIONES */
+
+.seccion {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #0000000a;
+}
+
+.seccion h2 {
+    color: var(--cafe);
+    border-bottom: 3px solid var(--naranja);
+    padding-bottom: 12px;
+    margin-top: 0;
+    font-size: 23px;
+}
+
+.seccion h3 {
+    color: var(--cafe);
+    margin-top: 25px;
+    font-size: 19px;
+}
+
+.etapa {
+    background: #FFF8F3;
+    border-left: 5px solid var(--naranja);
+    padding: 20px;
+    border-radius: 8px;
+    margin: 25px 0;
+}
+
+.etapa h3 {
+    margin-top: 0;
+}
+
+/* PASOS NUMERADOS */
+
+.procedimiento {
+    list-style: none;
+    padding-left: 0;
+    margin: 20px 0;
+}
+
+.procedimiento > li {
+    position: relative;
+    padding: 20px 20px 20px 70px;
+    margin-bottom: 15px;
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--naranja);
+    border-radius: 10px;
+}
+
+.procedimiento > li::before {
+    content: counter(list-item);
+    position: absolute;
+    left: 18px;
+    top: 18px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--naranja);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: bold;
+    box-shadow: 0 2px 6px #0000001f;
+}
+
+/* RECUADROS */
+
+.nota {
+    background: #EAF4FF;
+    border-left: 5px solid #2463A5;
+    color: #173B60;
+    padding: 16px 20px;
+    border-radius: 6px;
+    margin: 20px 0;
+}
+
+.nota strong {
+    color: #164D80;
+}
+
+.indicaciones {
+    background: #F0F7ED;
+    border-left: 5px solid #438347;
+    padding: 20px 24px;
+    border-radius: 9px;
+}
+
+.seguridad {
+    background: #FFF0F0;
+    border-left: 5px solid #C62828;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.seguridad li {
+    margin-bottom: 10px;
+}
+
+/* TABLAS */
+
+.tabla-contenedor {
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th {
+    background: var(--cafe);
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--borde);
+}
+
+tbody tr:nth-child(even) {
+    background: #FFF8F3;
+}
+
+/* IMÁGENES */
+
+.imagen-paso {
+    margin: 30px auto;
+    max-width: 850px;
+    width: 100%;
+    text-align: center;
+}
+
+.imagen-paso img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 650px;
+    object-fit: contain;
+    background: #F8F8F8;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.imagen-paso figcaption {
+    color: var(--gris);
+    font-size: 14px;
+    font-style: italic;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+/* PANEL DE REFERENCIA ZOE */
+
+.panel-zoe {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.panel-zoe .canal {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+}
+
+.panel-zoe .canal strong {
+    color: var(--cafe);
+}
+
+/* RECURSO COMPLEMENTARIO */
+
+.recurso {
+    background: #FFF3EB;
+    border: 1px solid #FFD8C2;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 30px 0;
+    text-align: center;
+}
+
+.recurso h3 {
+    color: var(--cafe);
+    margin-top: 0;
+}
+
+/* EDITOR DE IMÁGENES */
+
+.recurso-editor {
+    background: #FFF8F3;
+    border: 1px solid #F4D2BF;
+    border-left: 5px solid var(--naranja);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 30px 0;
+}
+
+.recurso-editor h3 {
+    margin-top: 0;
+    color: var(--cafe);
+}
+
+.recurso-editor p {
+    margin-bottom: 18px;
+}
+
+.recurso-editor .boton {
+    margin: 10px 0;
+}
+
+.recurso-editor small {
+    display: block;
+    margin-top: 16px;
+    color: #61554e;
+    line-height: 1.6;
+}
+
+/* CUESTIONARIO */
+
+.cuestionario {
+    counter-reset: pregunta;
+    list-style: none;
+    padding: 0;
+}
+
+.cuestionario li {
+    counter-increment: pregunta;
+    background: #FFF8F3;
+    border-left: 4px solid var(--naranja);
+    border-radius: 7px;
+    padding: 15px 18px;
+    margin-bottom: 12px;
+}
+
+.cuestionario li::before {
+    content: counter(pregunta) '. ';
+    color: var(--naranja-oscuro);
+    font-weight: bold;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background: #fff;
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--gris);
+    font-size: 14px;
+    border-top: 3px solid var(--naranja);
+}
+
+/* MÓVILES */
+
+@media (max-width: 600px) {
+    .hero { padding: 30px 15px; }
+    .logo-universidad { max-width: 200px; max-height: 95px; }
+    .contenedor { margin: 20px auto; padding: 0 15px; }
+    .seccion { padding: 20px; }
+    .datos-generales { grid-template-columns: 1fr; }
+    .boton { width: 100%; }
+    .etapa { padding: 15px; }
+    .procedimiento > li { padding: 65px 15px 18px; }
+    .procedimiento > li::before { left: 15px; top: 15px; }
+    .panel-zoe { grid-template-columns: 1fr; }
+    .recurso-editor { padding: 18px; }
+    .recurso-editor .boton { width: 100%; }
+}
+
+/* IMPRESIÓN */
+
+@media print {
+    body { background: #fff; }
+    .contenedor { max-width: 100%; margin: 0; }
+    .navegacion, footer, .recurso-editor .boton {
+        display: none;
+    }
+    .seccion { box-shadow: none; }
+    .dato, .nota, .procedimiento > li, .imagen-paso {
+        break-inside: avoid;
+    }
+}
+
+/* MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .boton { transition: none; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ACCESIBILIDAD -->
+
+<a href="#contenido-principal" class="saltar-contenido">
+    Saltar al contenido principal
+</a>
+
+<!-- ================================================== -->
+<!-- 03. PORTADA                                         -->
+<!-- ================================================== -->
+
+<header class="hero">
+
+    <img
+        src="logo-anahuac.png"
+        alt="Logotipo de la Universidad Anáhuac México"
+        class="logo-universidad"
+    >
+
+    <span class="etiqueta">
+        UNIVERSIDAD ANÁHUAC MÉXICO
+    </span>
+
+    <h1>
+        Práctica 04<br>
+        Transfección de células de mamífero
+    </h1>
+
+    <p class="subtitulo">
+        Producción de proteínas recombinantes
+    </p>
+
+    <p class="institucion">
+        Facultad de Ciencias de la Salud<br>
+        Licenciatura en Biotecnología<br>
+        Biotecnología de Especies Animales<br>
+        Dr. Manuel Lara Lozano
+    </p>
+
+</header>
+
+<main class="contenedor" id="contenido-principal">
+
+<!-- ================================================== -->
+<!-- 04. NAVEGACIÓN SUPERIOR                             -->
+<!-- ================================================== -->
+
+<nav class="navegacion" aria-label="Navegación de la práctica">
+
+    <a class="boton boton-naranja" href="#seguridad">
+        Leer precauciones ↓
+    </a>
+
+    <a class="boton" href="../index.html">
+        ← Regresar al menú principal
+    </a>
+
+    <a class="boton boton-naranja" href="#procedimiento">
+        Consultar procedimiento ↓
+    </a>
+
+    <a class="boton" href="#resultados">
+        Registro de resultados ↓
+    </a>
+
+</nav>
+
+<!-- ================================================== -->
+<!-- 05. DATOS GENERALES                                 -->
+<!-- ================================================== -->
+
+<div class="datos-generales">
+
+    <div class="dato">
+        <span>Tipo de práctica</span>
+        <strong>Experimental</strong>
+    </div>
+
+    <div class="dato">
+        <span>Modelo celular</span>
+        <strong>Células HEK</strong>
+    </div>
+
+    <div class="dato">
+        <span>Recipiente</span>
+        <strong>Placa de 6 pozos</strong>
+    </div>
+
+    <div class="dato">
+        <span>Plásmidos</span>
+        <strong>pGFP y pRFP</strong>
+    </div>
+
+    <div class="dato">
+        <span>Incubación</span>
+        <strong>37 °C y 5 % de CO₂</strong>
+    </div>
+
+</div>
+
+<!-- ================================================== -->
+<!-- 06. CONSIDERACIONES DE SEGURIDAD                    -->
+<!-- ================================================== -->
+
+<section class="seccion" id="seguridad">
+
+    <h2>1. Consideraciones de seguridad</h2>
+
+    <div class="seguridad">
+
+        <ul>
+            <li>Lavarse las manos antes de entrar al área de cultivo celular y después de finalizar el trabajo.</li>
+            <li>Utilizar bata, guantes y lentes de seguridad.</li>
+            <li>Manipular los cultivos celulares en una cabina de bioseguridad clase II, conforme a las normas institucionales.</li>
+            <li>Desinfectar con etanol al 70–75 % la superficie de trabajo y el exterior del material que ingrese a la cabina, cuando sea compatible.</li>
+            <li>Mantener las puntas y materiales estériles para evitar contaminación de los cultivos.</li>
+            <li>Manipular los reactivos de transfección siguiendo las instrucciones del fabricante.</li>
+            <li>Desechar el medio de cultivo y los residuos biológicos conforme al procedimiento institucional.</li>
+        </ul>
+
+    </div>
+
+</section>
+
+<!-- ================================================== -->
+<!-- 07. INDICACIONES ANTES DE INICIAR                   -->
+<!-- ================================================== -->
+
+<section class="seccion" id="indicaciones">
+
+    <h2>2. Indicaciones antes de iniciar</h2>
+
+    <div class="indicaciones">
+
+        <p>
+            <strong>Indicaciones importantes:</strong>
+            Organizar los materiales, identificar los tubos
+            y verificar la disponibilidad de los reactivos
+            antes de iniciar la transfección.
+        </p>
+
+        <p>
+            Cada equipo debe contar previamente con un tubo
+            que contenga una mezcla de los plásmidos
+            <strong>pGFP (4 µg)</strong> y
+            <strong>pRFP (4 µg)</strong>,
+            equivalente a 8 µg totales de ADN plasmídico.
+        </p>
+
+        <p>
+            Registrar la confluencia inicial del cultivo celular.
+            El procedimiento se realizará en una placa de 6 pozos
+            con una confluencia aproximada del 60 %.
+        </p>
+
+        <p>
+            Preparar alícuotas de 50 µL de Lipofectamina y P3000
+            y mantenerlas en frío, siguiendo las indicaciones
+            del fabricante y del laboratorio.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================================================== -->
+<!-- 08. OBJETIVO                                        -->
+<!-- ================================================== -->
+
+<section class="seccion" id="objetivo">
+
+    <h2>3. Objetivo</h2>
+
+    <p>
+        Introducir ADN plasmídico que codifica proteínas
+        fluorescentes GFP y RFP en células de mamífero
+        mediante transfección mediada por lípidos,
+        y evaluar posteriormente su expresión mediante
+        microscopía de fluorescencia con el equipo ZOE.
+    </p>
+
+</section>
+
+<!-- ================================================== -->
+<!-- 09. FUNDAMENTO TEÓRICO                              -->
+<!-- ================================================== -->
+
+<section class="seccion" id="fundamento">
+
+    <h2>4. Fundamento teórico</h2>
+
+    <p>
+        La transfección es un procedimiento mediante el cual
+        se introduce material genético exógeno en células
+        eucariotas. En los sistemas de transfección mediados
+        por lípidos, los reactivos forman complejos con el ADN
+        que favorecen su entrada a las células.
+    </p>
+
+    <p>
+        Los plásmidos pGFP y pRFP contienen construcciones
+        destinadas a la expresión de proteínas fluorescentes.
+        Su expresión puede evaluarse mediante filtros de
+        fluorescencia verde y roja, respectivamente.
+    </p>
+
+    <p>
+        El análisis mediante campo claro y fluorescencia
+        permite documentar la morfología celular,
+        la confluencia del cultivo y la presencia
+        de señales asociadas a la expresión
+        de las proteínas reporteras.
+    </p>
+
+</section>
+
+<!-- ================================================== -->
+<!-- 10. MATERIALES, EQUIPO Y REACTIVOS                  -->
+<!-- ================================================== -->
+
+<section class="seccion" id="materiales">
+
+    <h2>5. Materiales, equipo y reactivos</h2>
+
+    <!-- MATERIAL POR EQUIPO -->
+
+    <h3>5.1. Material y equipo por equipo</h3>
+
+    <div class="tabla-contenedor" role="region" aria-label="Material por equipo" tabindex="0">
+
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Cantidad</th>
+                    <th scope="col">Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Juego de micropipetas</td></tr>
+                <tr><td>Según necesidad</td><td>Puntas estériles</td></tr>
+                <tr><td>1</td><td>Frasco de tubos de 1.5 mL</td></tr>
+                <tr><td>1</td><td>Gradilla para tubos de 1.5 mL</td></tr>
+                <tr><td>1</td><td>Gradilla para tubos de 50 mL</td></tr>
+                <tr><td>Según necesidad</td><td>Recipiente para desecho líquido</td></tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <!-- REACTIVOS POR EQUIPO -->
+
+    <h3>5.2. Reactivos y soluciones por equipo</h3>
+
+    <div class="tabla-contenedor" role="region" aria-label="Reactivos por equipo" tabindex="0">
+
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Cantidad</th>
+                    <th scope="col">Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Piseta para limpiar campanas</td></tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <!-- MATERIAL POR GRUPO -->
+
+    <h3>5.3. Material y equipo por grupo</h3>
+
+    <div class="tabla-contenedor" role="region" aria-label="Material por grupo" tabindex="0">
+
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Cantidad</th>
+                    <th scope="col">Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>4</td><td>Campanas de flujo laminar</td></tr>
+                <tr><td>Según necesidad</td><td>Papel para limpiar</td></tr>
+                <tr><td>1</td><td>Incubadora de células de mamífero</td></tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <!-- REACTIVOS POR GRUPO -->
+
+    <h3>5.4. Reactivos y soluciones por grupo</h3>
+
+    <div class="tabla-contenedor" role="region" aria-label="Reactivos por grupo" tabindex="0">
+
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Cantidad</th>
+                    <th scope="col">Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>20 mL</td><td>Medio de cultivo sin suplementar</td></tr>
+                <tr><td>1</td><td>Placa de 6 pozos con células HEK</td></tr>
+                <tr><td>20 mL</td><td>Medio de cultivo suplementado</td></tr>
+                <tr><td>50 mL</td><td>PBS 1X estéril</td></tr>
+                <tr><td>50 µL</td><td>Lipofectamina y P3000</td></tr>
+                <tr><td>20 mL</td><td>Medio de cultivo sin suplementar</td></tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <div class="nota">
+        <strong>Observación:</strong>
+        Se solicita preparar alícuotas de 50 µL
+        de Lipofectamina y P3000 y mantenerlas en frío
+        para evitar pérdida de su función.
+    </div>
+
+</section>
+
+<!-- ================================================== -->
+<!-- 11. PROCEDIMIENTO EXPERIMENTAL                      -->
+<!-- ================================================== -->
+
+<section class="seccion" id="procedimiento">
+
+    <h2>6. Procedimiento experimental</h2>
+
+    <!-- ============================================== -->
+    <!-- 6.1 PREPARACIÓN DE LA CABINA                   -->
+    <!-- ============================================== -->
+
+    <div class="etapa">
+
+        <h3>6.1. Preparación de la cabina de bioseguridad clase II</h3>
+
+        <ol class="procedimiento">
+
+            <li>
+                Lavarse las manos y colocarse el equipo
+                de protección personal antes de iniciar.
+            </li>
+
+            <li>
+                Verificar que la cabina de bioseguridad
+                clase II esté funcionando correctamente
+                y preparada para el trabajo.
+            </li>
+
+            <li>
+                Limpiar y desinfectar la superficie
+                de trabajo con etanol al 70–75 %,
+                de acuerdo con el procedimiento institucional.
+            </li>
+
+            <li>
+                Desinfectar el exterior de los materiales
+                y recipientes que ingresen a la cabina,
+                siempre que sean compatibles con el desinfectante.
+            </li>
+
+            <li>
+                Organizar el material dentro de la cabina,
+                separando las áreas limpias de los residuos
+                y evitando obstruir las rejillas de ventilación.
+            </li>
+
+        </ol>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- 6.2 PREPARACIÓN DE COMPLEJOS                   -->
+    <!-- ============================================== -->
+
+    <div class="etapa">
+
+        <h3>6.2. Preparación de los complejos de transfección</h3>
+
+        <ol class="procedimiento" start="6">
+
+            <li>
+                Verificar que el tubo de ADN plasmídico
+                contenga 4 µg de pGFP y 4 µg de pRFP.
+            </li>
+
+            <li>
+                En el tubo que contiene el ADN plasmídico,
+                adicionar 200 µL de medio sin suero
+                y 16 µL de P3000.
+                Mezclar suavemente.
+            </li>
+
+            <li>
+                En un segundo tubo, colocar 200 µL
+                de medio sin suero y 20 µL de Lipofectamina.
+                Mezclar suavemente.
+            </li>
+
+            <li>
+                Adicionar el contenido del primer tubo
+                al segundo y mezclar suavemente.
+            </li>
+
+            <li>
+                Incubar la mezcla durante 10 a 15 minutos,
+                conforme al protocolo de transfección.
+            </li>
+
+        </ol>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- 6.3 PREPARACIÓN DEL CULTIVO                    -->
+    <!-- ============================================== -->
+
+    <div class="etapa">
+
+        <h3>6.3. Preparación del cultivo celular</h3>
+
+        <ol class="procedimiento" start="11">
+
+            <li>
+                Observar la placa de 6 pozos con células HEK
+                y registrar la confluencia inicial,
+                aproximadamente del 60 %.
+            </li>
+
+            <li>
+                Retirar cuidadosamente el medio de cultivo
+                del pozo correspondiente.
+            </li>
+
+            <li>
+                Enjuagar con 1 mL de PBS 1X estéril.
+            </li>
+
+            <li>
+                Adicionar 2 mL de medio de cultivo
+                completo y nuevo al pozo.
+            </li>
+
+        </ol>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- 6.4 TRANSFECCIÓN                              -->
+    <!-- ============================================== -->
+
+    <div class="etapa">
+
+        <h3>6.4. Transfección e incubación</h3>
+
+        <ol class="procedimiento" start="15">
+
+            <li>
+                Transcurrido el tiempo de incubación,
+                adicionar la mezcla de transfección
+                mediante goteo suave, distribuyéndola
+                sobre la superficie del medio
+                del pozo correspondiente.
+            </li>
+
+            <li>
+                Etiquetar la placa con la identificación
+                del equipo, fecha y condición experimental.
+            </li>
+
+            <li>
+                Colocar la placa en la incubadora
+                a 37 °C y 5 % de CO₂.
+            </li>
+
+        </ol>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- 6.5 EVALUACIÓN DE EXPRESIÓN                    -->
+    <!-- ============================================== -->
+
+    <div class="etapa">
+
+        <h3>6.5. Evaluación de la expresión de GFP y RFP</h3>
+
+        <ol class="procedimiento" start="18">
+
+            <li>
+                En el tiempo de evaluación indicado
+                por el profesor, observar el cultivo
+                mediante el equipo ZOE.
+            </li>
+
+            <li>
+                Registrar la confluencia y adquirir
+                una imagen en campo claro.
+            </li>
+
+            <li>
+                Adquirir una imagen utilizando
+                el filtro de fluorescencia rojo.
+            </li>
+
+            <li>
+                Adquirir una imagen utilizando
+                el filtro de fluorescencia verde.
+            </li>
+
+            <li>
+                Obtener la composición de los canales
+                mediante la función merge.
+            </li>
+
+        </ol>
+
+    </div>
+
+</section>
+
+<!-- ================================================== -->
+<!-- 12. RECURSO COMPLEMENTARIO                          -->
+<!-- ================================================== -->
+
+<div class="recurso">
+
+    <h3>Recurso complementario</h3>
+
+    <p>
+        Consulta el procedimiento para preparar geles de agarosa
+        y realizar electroforesis de ácidos nucleicos.
+    </p>
+
+    <a
+        class="boton boton-naranja"
+        href="recursos/preparacion-geles.html"
+    >
+        Consultar elaboración de geles de agarosa →
+    </a>
+
+</div>
+
+<!-- ================================================== -->
+<!-- 13. REGISTRO DE RESULTADOS                          -->
+<!-- ================================================== -->
+
+<section class="seccion" id="resultados">
+
+    <h2>7. Registro de resultados</h2>
+
+    <p>
+        Registrar la confluencia inicial y final
+        y documentar las imágenes obtenidas con ZOE.
+    </p>
+
+    <div class="tabla-contenedor" role="region" aria-label="Registro de resultados de transfección" tabindex="0">
+
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Parámetro</th>
+                    <th scope="col">Registro</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><th scope="row">Confluencia inicial (%)</th><td></td></tr>
+                <tr><th scope="row">Confluencia final (%)</th><td></td></tr>
+                <tr><th scope="row">Señal GFP</th><td></td></tr>
+                <tr><th scope="row">Señal RFP</th><td></td></tr>
+                <tr><th scope="row">Observaciones</th><td></td></tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- FIGURA DE REFERENCIA ZOE                       -->
+    <!-- ============================================== -->
+
+    <h3>Figura de referencia: adquisición de imágenes con ZOE</h3>
+
+    <p>
+        Organizar las imágenes de la misma región
+        del cultivo en los cuatro canales siguientes:
+    </p>
+
+    <div class="panel-zoe">
+
+        <div class="canal">
+            <strong>A. Campo claro</strong>
+            <p>Morfología y confluencia celular.</p>
+        </div>
+
+        <div class="canal">
+            <strong>B. Filtro rojo</strong>
+            <p>Señal de fluorescencia RFP.</p>
+        </div>
+
+        <div class="canal">
+            <strong>C. Filtro verde</strong>
+            <p>Señal de fluorescencia GFP.</p>
+        </div>
+
+        <div class="canal">
+            <strong>D. Merge</strong>
+            <p>Superposición de los canales adquiridos.</p>
+        </div>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- IMAGEN OPCIONAL DE RESULTADOS                  -->
+    <!-- ============================================== -->
+
+    <!--
+    <figure class="imagen-paso">
+
+        <img
+            src="imagenes/TransfeccionZOE.png"
+            alt="Imágenes de células HEK en campo claro, fluorescencia roja, verde y merge"
+            loading="lazy"
+        >
+
+        <figcaption>
+            Figura 1. Evaluación de la expresión
+            de GFP y RFP mediante microscopía ZOE.
+        </figcaption>
+
+    </figure>
+    -->
+
+    <!-- ============================================== -->
+    <!-- EDITOR DE IMÁGENES                             -->
+    <!-- ============================================== -->
+
+    <div class="recurso-editor">
+
+        <h3>Edición y presentación de imágenes</h3>
+
+        <p>
+            Preparar una figura compuesta con las imágenes
+            obtenidas mediante ZOE, identificando
+            campo claro, filtro rojo, filtro verde
+            y merge. Conservar la misma escala
+            y documentar cualquier ajuste realizado.
+        </p>
+
+        <a
+            class="boton boton-naranja"
+            href="https://www.lablaps.com/es/gel-blot"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Abrir editor Lab Laps ↗
+        </a>
+
+        <small>
+            Conservar las imágenes originales sin modificar.
+            Los ajustes de contraste y brillo deben aplicarse
+            de manera documentada y no deben alterar
+            la interpretación de los resultados.
+        </small>
+
+    </div>
+
+</section>
+
+<!-- ================================================== -->
+<!-- 14. CUESTIONARIO                                   -->
+<!-- ================================================== -->
+
+<section class="seccion" id="cuestionario">
+
+    <h2>8. Cuestionario</h2>
+
+    <ol class="cuestionario">
+
+        <li>¿Cuál es el fundamento de la transfección mediada por lípidos?</li>
+        <li>¿Cuál es la función de P3000 y Lipofectamina durante la transfección?</li>
+        <li>¿Por qué es importante conocer la confluencia celular antes de transfectar?</li>
+        <li>¿Qué permiten evaluar las proteínas fluorescentes GFP y RFP?</li>
+        <li>¿Cuál es la utilidad de registrar campo claro, filtro rojo, filtro verde y merge?</li>
+        <li>¿Qué factores pueden influir en la eficiencia de transfección?</li>
+
+    </ol>
+
+</section>
+
+<!-- ================================================== -->
+<!-- 15. NAVEGACIÓN INFERIOR                            -->
+<!-- ================================================== -->
+
+<nav class="navegacion" aria-label="Navegación al finalizar">
+
+    <a class="boton" href="../index.html">
+        ← Regresar al menú principal
+    </a>
+
+    <a class="boton boton-naranja" href="#procedimiento">
+        ↑ Volver al procedimiento
+    </a>
+
+</nav>
+
+</main>
+
+<!-- ================================================== -->
+<!-- 16. PIE DE PÁGINA                                  -->
+<!-- ================================================== -->
+
+<footer>
+    <strong>Universidad Anáhuac México</strong><br>
+    Facultad de Ciencias de la Salud<br>
+    Licenciatura en Biotecnología<br>
+    Biotecnología de Especies Animales<br>
+    Dr. Manuel Lara Lozano
+</footer>
+
+</body>
+</html>
